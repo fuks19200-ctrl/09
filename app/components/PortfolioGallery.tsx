@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { MouseEvent } from "react";
+import type { MouseEvent, CSSProperties } from "react";
 
 const categories = [
   {id:"all", label:"Все работы"},
@@ -12,6 +12,8 @@ const categories = [
 ] as const;
 type Category = Exclude<(typeof categories)[number]["id"],"all">;
 type Card = {src:string;title:string;category:Category;moving:boolean};
+const guideKey="multum-portfolio-guide-v1";
+type Spotlight={x:number;y:number;w:number;h:number;above:boolean;panelX:number;panelY:number};
 const labelFor=(id:Category)=>categories.find(item=>item.id===id)?.label||"MULTUM AI";
 
 export default function PortfolioGallery({cards}:{cards:Card[]}) {
@@ -19,6 +21,67 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
   const [selected,setSelected]=useState<string|null>(null);
   const dialog=useRef<HTMLDialogElement>(null);
   const track=useRef<HTMLDivElement>(null);
+  const guide=useRef<HTMLDialogElement>(null);
+  const guideCard=useRef<HTMLAnchorElement|null>(null);
+  const seenGuide=useRef(false);
+  const [spotlight,setSpotlight]=useState<Spotlight|null>(null);
+  function rememberGuide() {
+    seenGuide.current=true;
+    try{sessionStorage.setItem(guideKey,"1");}catch{}
+  }
+  function measureSpotlight(card:HTMLAnchorElement):Spotlight {
+    const rect=card.getBoundingClientRect();
+    const width=window.innerWidth,height=window.innerHeight;
+    const x=Math.max(8,rect.left),y=Math.max(8,rect.top);
+    const w=Math.max(0,Math.min(rect.right,width-8)-x);
+    const h=Math.max(0,Math.min(rect.bottom,height-8)-y);
+    const panelWidth=Math.min(300,width-32);
+    const above=y>height-(y+h);
+    const panelX=Math.max(16,Math.min(width-panelWidth-16,x+w/2-panelWidth/2));
+    const panelY=above?Math.max(16,y-16):Math.min(height-16,y+h+16);
+    return {x,y,w,h,above,panelX,panelY};
+  }
+  useEffect(()=>{
+    try{if(sessionStorage.getItem(guideKey)==="1")seenGuide.current=true;}catch{}
+    if(seenGuide.current||filter!=="all"||!cards.length)return;
+    const card=track.current?.querySelector<HTMLAnchorElement>(".portfolio-gallery-card");
+    if(!card||!guide.current||typeof guide.current.showModal!=="function")return;
+    let timer=0;
+    const observer=new IntersectionObserver(entries=>{
+      window.clearTimeout(timer);
+      if(!entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=.78))return;
+      timer=window.setTimeout(()=>{
+        if(seenGuide.current||dialog.current?.open||!card.isConnected)return;
+        const rect=card.getBoundingClientRect();
+        if(rect.top<8||rect.bottom>window.innerHeight+8)return;
+        guideCard.current=card;
+        setSpotlight(measureSpotlight(card));
+        observer.disconnect();
+      },350);
+    },{threshold:[0,.78,1]});
+    observer.observe(card);
+    return()=>{window.clearTimeout(timer);observer.disconnect();};
+  },[filter,cards.length]);
+  useEffect(()=>{
+    if(!spotlight||!guide.current)return;
+    if(!guide.current.open)guide.current.showModal();
+    const update=()=>{if(guideCard.current)setSpotlight(measureSpotlight(guideCard.current));};
+    window.addEventListener("resize",update);
+    window.addEventListener("scroll",update,{passive:true,capture:true});
+    return()=>{window.removeEventListener("resize",update);window.removeEventListener("scroll",update,true);};
+  },[Boolean(spotlight)]);
+  function dismissGuide(openWork=false) {
+    rememberGuide();
+    guide.current?.close();
+    setSpotlight(null);
+    if(openWork&&cards[0]&&dialog.current){
+      trigger.current=guideCard.current;
+      setSelected(cards[0].src);
+      dialog.current.showModal();
+    }else{
+      guideCard.current?.focus({preventScroll:true});
+    }
+  }
   const [edges,setEdges]=useState({prev:false,next:false});
   useEffect(()=>{
     const node=track.current;
@@ -56,16 +119,18 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
     if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     if(!dialog.current||typeof dialog.current.showModal!=="function")return;
     e.preventDefault();
+    rememberGuide();
     trigger.current=e.currentTarget;
     setSelected(src);
     dialog.current.showModal();
   }
+  const modalOpen=Boolean(selected)||Boolean(spotlight);
   useEffect(()=>{
-    if(!selected)return;
+    if(!modalOpen)return;
     const previous=document.body.style.overflow;
     document.body.style.overflow="hidden";
     return()=>{document.body.style.overflow=previous;};
-  },[selected]);
+  },[modalOpen]);
   function close() {dialog.current?.close();}
   return <div id="all-projects" className="portfolio-gallery">
     <header className="portfolio-gallery-heading">
@@ -76,7 +141,7 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
       <p>От визуальной идеи до цифрового продукта. Исследуйте возможности искусственного интеллекта через наши проекты.</p>
     </header>
     <nav className="portfolio-gallery-filters" aria-label="Фильтр работ">
-      {categories.map(item=><button key={item.id} type="button" data-glass={filter===item.id?"orange":"white"} aria-pressed={filter===item.id} onClick={()=>setFilter(item.id)}>{item.label}</button>)}
+      {categories.map(item=><button key={item.id} type="button" data-glass={filter===item.id?"orange":"white"} aria-pressed={filter===item.id} onClick={()=>{rememberGuide();setFilter(item.id);}}>{item.label}</button>)}
     </nav>
     <div className="portfolio-gallery-carousel" role="region" aria-roledescription="карусель" aria-label="Галерея проектов">
       <div className="portfolio-gallery-carousel-nav">
@@ -99,6 +164,21 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
       <div><p className="portfolio-gallery-kicker">CREATE WITH MULTUM</p><h2>Создавайте <em>своё.</em></h2><p>Освойте инструменты, с которыми идея превращается в результат.</p></div>
       <a className="portfolio-live-cta portfolio-live-cta--dark" data-glass="orange" href="/courses/#directions">Выбрать направление <span aria-hidden="true">↗</span></a>
     </footer>
+    <dialog ref={guide} className="portfolio-guide" aria-label="Подсказка по портфолио" onCancel={e=>{e.preventDefault();dismissGuide();}} onClick={e=>{if(e.target===e.currentTarget)dismissGuide();}}>
+      {spotlight&&cards[0]&&<>
+        <button type="button" className="portfolio-guide-spot" aria-label="Открыть работу" onClick={()=>dismissGuide(true)} style={{left:spotlight.x,top:spotlight.y,width:spotlight.w,height:spotlight.h} as CSSProperties}>
+          <span className="portfolio-guide-spot-border"/>
+        </button>
+        <div className="portfolio-guide-panel" data-glass="white" data-above={spotlight.above?"true":"false"} style={{left:spotlight.panelX,top:spotlight.panelY,"--guide-arrow-x":Math.max(20,Math.min(Math.min(300,typeof window==="undefined"?300:window.innerWidth-32)-20,spotlight.x+spotlight.w/2-spotlight.panelX))+"px"} as CSSProperties}>
+          <button type="button" className="portfolio-guide-close" aria-label="Закрыть подсказку" onClick={()=>dismissGuide()}>×</button>
+          <p className="portfolio-guide-kicker">MULTUM AI / PORTFOLIO</p>
+          <h3>Нажми на работу</h3>
+          <p>Рассмотри детали в полном размере. Листай карусель, чтобы увидеть другие проекты.</p>
+          <button type="button" data-glass="orange" className="portfolio-guide-action" onClick={()=>dismissGuide(true)} autoFocus>Нажми <span aria-hidden="true">↗</span></button>
+          <button type="button" className="portfolio-guide-skip" onClick={()=>dismissGuide()}>Пропустить</button>
+        </div>
+      </>}
+    </dialog>
     <dialog ref={dialog} className="portfolio-gallery-dialog" data-glass="white" aria-label={active?.title||"Просмотр работы"} onClose={()=>{setSelected(null);trigger.current?.focus({preventScroll:true});}} onClick={e=>{if(e.target===e.currentTarget)close();}} onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1);}}}>
       {active&&<div className="portfolio-gallery-viewer">
         <div className="portfolio-gallery-viewer-top"><div><p>{labelFor(active.category)}</p><h3>{active.title}</h3></div><button type="button" data-glass="white" onClick={close} aria-label="Закрыть просмотр" autoFocus>×</button></div>

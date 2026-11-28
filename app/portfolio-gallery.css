@@ -214,3 +214,55 @@
  .site-background .portfolio-gallery-track {gap:12px;}
 }
 @media(prefers-reduced-motion:reduce) {.site-background .portfolio-gallery-track {scroll-behavior:auto;}}
+
+
+/* First-visit coachmark: native top layer, one illuminated card and a
+   dismissible Liquid Glass pointer. No changes to gallery artwork. */
+.portfolio-guide {
+ position:fixed!important;inset:0!important;margin:0!important;padding:0!important;
+ width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ color:var(--brand-carbon);overflow:hidden;box-shadow:none!important;
+}
+.portfolio-guide::backdrop {background:transparent;}
+.portfolio-guide[open] {animation:portfolio-guide-in .28s ease both;}
+.portfolio-guide .portfolio-guide-spot {
+ position:absolute;display:block;padding:0;min-height:0;border:0!important;
+ border-radius:var(--glass-radius)!important;background:transparent!important;
+ box-shadow:0 0 0 200vmax rgba(17,17,17,.68)!important;cursor:pointer;
+}
+.portfolio-guide-spot-border {
+ position:absolute;inset:-2px;border:2px solid var(--brand-bright-orange);
+ border-radius:inherit;pointer-events:none;box-shadow:0 0 18px rgba(255,85,0,.45);
+}
+.portfolio-guide .portfolio-guide-panel[data-glass] {
+ position:absolute;width:min(300px,calc(100vw - 32px));padding:22px;
+ --glass-density:.94;--glass-fill:rgba(255,255,255,.86);
+ --glass-border:rgba(255,255,255,.94);--glass-component-radius:var(--glass-radius);
+ z-index:2;box-sizing:border-box;
+}
+.portfolio-guide-panel[data-above="true"] {transform:translateY(-100%);}
+.portfolio-guide-panel::before {
+ content:"";position:absolute;left:var(--guide-arrow-x);width:14px;height:14px;
+ background:#fff;transform:translateX(-50%) rotate(45deg);top:-7px;
+}
+.portfolio-guide-panel[data-above="true"]::before {top:auto;bottom:-7px;}
+.portfolio-guide .portfolio-guide-close {
+ position:absolute;top:8px;right:8px;width:32px;height:32px;min-height:32px;padding:0;
+ border:0;border-radius:50%;background:transparent;color:var(--brand-carbon);box-shadow:none;font-size:23px;
+}
+.portfolio-guide-kicker {font-size:9px!important;letter-spacing:.13em;font-weight:600;margin:0 22px 10px 0!important;color:var(--brand-graphite);}
+.portfolio-guide-panel h3 {font-size:22px;line-height:1.12;font-weight:600;letter-spacing:-.035em;margin:0 0 9px;color:var(--brand-carbon);}
+.portfolio-guide-panel>p:not(.portfolio-guide-kicker) {font-size:13px;line-height:1.5;color:var(--brand-graphite);margin:0 0 15px;}
+.portfolio-guide .portfolio-guide-action[data-glass] {
+ display:inline-flex;align-items:center;justify-content:center;gap:15px;
+ min-height:43px;padding:9px 20px;--glass-component-radius:999px;
+ --glass-fill:var(--brand-bright-orange);--glass-density:0;
+ background-image:linear-gradient(180deg,var(--brand-bright-orange),var(--brand-orange))!important;
+ font-size:14px;font-weight:600;
+}
+.portfolio-guide .portfolio-guide-skip {min-height:43px;padding:7px 9px;font-size:11px;background:transparent;border:0;box-shadow:none;color:var(--brand-graphite);}
+.portfolio-guide :is(button):focus-visible {outline:2px solid #B63C00;outline-offset:3px;}
+@keyframes portfolio-guide-in {from{opacity:0}to{opacity:1}}
+@media(max-height:550px){.portfolio-guide .portfolio-guide-panel[data-glass]{padding:14px;}.portfolio-guide-panel h3{font-size:18px;}.portfolio-guide-panel>p:not(.portfolio-guide-kicker){font-size:12px;margin-bottom:8px;}}
+@media(prefers-reduced-motion:reduce){.portfolio-guide[open]{animation:none;}}
