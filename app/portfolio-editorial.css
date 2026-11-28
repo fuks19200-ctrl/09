@@ -75,3 +75,16 @@
 }
 @media(max-width:400px){.portfolio-live-actions{gap:8px;}.portfolio-live-cta{font-size:12px;padding:10px 14px;}}
 @media(prefers-reduced-motion:reduce){.portfolio-live-track{animation-play-state:paused!important;}}
+
+
+/* Brand material parity with the home hero; moving wall remains the artwork. */
+.site-background .portfolio-live-hero {font-family:var(--font-montserrat),sans-serif;color:var(--brand-carbon);}
+.site-background .portfolio-live-actions .portfolio-live-cta[data-glass],
+.site-background .portfolio-live-status .portfolio-live-toggle[data-glass] {
+ --glass-component-radius:999px;--glass-density:.72;
+ --glass-border:rgba(255,255,255,.8);font-weight:550;
+}
+.site-background .portfolio-live-cta[data-glass="orange"] {
+ --glass-fill:var(--brand-bright-orange);--glass-density:0;
+ background-image:linear-gradient(180deg,var(--brand-bright-orange),var(--brand-orange))!important;
+}

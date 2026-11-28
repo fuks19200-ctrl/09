@@ -65,3 +65,94 @@
 }
 @media(max-width:480px){.portfolio-gallery-grid .portfolio-gallery-card:nth-child(n){grid-column:1/-1;}.portfolio-gallery-media{height:auto;aspect-ratio:4/3;}.portfolio-gallery-meta h3{font-size:17px;}.portfolio-gallery-meta{display:flex;align-items:center;}}
 @media(prefers-reduced-motion:reduce){.portfolio-gallery-grid{animation:none;}.portfolio-gallery-media img,.portfolio-gallery-arrow{transition:none;}.portfolio-gallery-card:hover .portfolio-gallery-media img{transform:none;}}
+
+
+/* Shared MULTUM system — align to the exact same rails, heading scale,
+   typography and optical materials as the course chapters. */
+.site-background .portfolio-gallery {
+ box-sizing:border-box;width:100%;max-width:none;min-width:0;margin:0;
+ padding:calc(var(--layout-section-space) + 50px) var(--layout-edge) calc(var(--layout-section-space) + 40px);
+ scroll-margin-top:var(--layout-top);
+ font-family:var(--font-montserrat),sans-serif;color:var(--brand-carbon);
+ background:transparent;
+}
+.site-background .portfolio-gallery-heading,
+.site-background .portfolio-gallery-filters,
+.site-background .portfolio-gallery-grid,
+.site-background .portfolio-gallery-footer {
+ width:100%;max-width:var(--layout-max);min-width:0;margin-inline:auto;
+}
+.site-background .portfolio-gallery-heading {
+ grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--layout-gap);
+ margin-bottom:var(--layout-section-space);
+}
+.portfolio-gallery-heading>div {grid-column:1/8;min-width:0;}
+.portfolio-gallery-heading>p {grid-column:8/-1;justify-self:start;max-width:40ch;font-weight:400;}
+.site-background .portfolio-gallery :is(.portfolio-gallery-heading,.portfolio-gallery-footer) h2 {
+ font-family:var(--font-montserrat),sans-serif;
+ font-size:var(--section-heading-size);line-height:var(--section-heading-leading);
+ font-weight:var(--heading-weight,500);letter-spacing:var(--heading-tracking,-.045em);
+ color:var(--brand-carbon);
+}
+.site-background .portfolio-gallery h2 em {color:#B63C00;}
+.site-background .portfolio-gallery-kicker {color:var(--brand-graphite);font-size:11px;font-weight:550;letter-spacing:.17em;}
+.site-background .portfolio-gallery-heading>p,
+.site-background .portfolio-gallery-footer p:not(.portfolio-gallery-kicker) {color:var(--brand-graphite);font-size:clamp(15px,1.2vw,19px);line-height:1.55;}
+/* Same light glass controls as account/navigation/course actions, without
+   inventing a separate black UI palette for the gallery. */
+.site-background .portfolio-gallery-filters {
+ gap:10px;padding:0 0 var(--layout-gap);border-bottom:0;
+ margin-bottom:var(--layout-section-space);
+}
+.site-background .portfolio-gallery-filters button[data-glass] {
+ --glass-component-radius:999px;--glass-density:.68;--glass-blur:12px;
+ --glass-border:rgba(255,255,255,.75);
+ min-height:44px;padding:10px 20px;font-weight:550;
+}
+.site-background .portfolio-gallery-filters button[data-glass="orange"] {
+ --glass-fill:var(--brand-bright-orange);--glass-density:0;
+ --glass-border:rgba(255,255,255,.7);
+ background-image:linear-gradient(180deg,var(--brand-bright-orange),var(--brand-orange))!important;
+}
+.site-background .portfolio-gallery-grid {
+ gap:clamp(20px,3vw,42px) var(--layout-gap);
+}
+/* Pure photographic surfaces: image-first, no frosted effect over artwork.
+   Same white inset frames and corner geometry as BASIC / ULTRA. */
+.site-background .portfolio-gallery-card {
+ display:flex;flex-direction:column;
+ padding:7px 7px 0;border:1px solid rgba(255,255,255,.88);
+ border-radius:var(--glass-radius);background:rgba(255,255,255,.95);
+ box-shadow:0 12px 36px rgba(17,17,17,.07),inset 0 1px 0 #fff;
+ transition:box-shadow .3s ease,border-color .3s ease;
+}
+.site-background .portfolio-gallery-media {
+ border-radius:calc(var(--glass-radius) - 7px);
+ box-shadow:none;background:var(--brand-soft-white);
+}
+.site-background .portfolio-gallery-meta {padding:15px 13px 18px;gap:8px;}
+.site-background .portfolio-gallery-meta h3 {font-size:clamp(17px,1.55vw,23px);font-weight:500;color:var(--brand-carbon);}
+.site-background .portfolio-gallery-meta>span {background:transparent;color:var(--brand-graphite);padding:0;font-size:11px;}
+.site-background .portfolio-gallery-arrow {background:rgba(255,255,255,.91);border:1px solid rgba(255,255,255,.8);box-shadow:var(--glass-shadow);color:var(--brand-carbon);}
+.site-background .portfolio-gallery-card:hover .portfolio-gallery-arrow {background:var(--brand-bright-orange);color:var(--brand-carbon);}
+.site-background .portfolio-gallery-motion {background:rgba(255,255,255,.92);color:var(--brand-carbon);border:1px solid rgba(255,255,255,.7);}
+.site-background .portfolio-gallery-footer {margin-top:calc(var(--layout-section-space) + 35px);border:0;padding-block:var(--layout-section-space);}
+.site-background .portfolio-gallery-footer .portfolio-live-cta[data-glass] {min-height:48px;font-weight:550;--glass-component-radius:999px;}
+.portfolio-gallery-dialog[data-glass="white"] {
+ --glass-fill:var(--brand-pearl);--glass-density:.9;--glass-component-radius:var(--glass-radius);
+ --glass-border:rgba(255,255,255,.8);
+}
+.portfolio-gallery-viewer button[data-glass] {--glass-component-radius:50%;--glass-density:.8;--glass-border:rgba(17,17,17,.1);}
+.portfolio-gallery-viewer-media {border-radius:calc(var(--glass-radius) - 7px);background:var(--ribbon-paper);}
+@media(max-width:800px){
+ .site-background .portfolio-gallery {padding-block:var(--layout-section-space) 70px;}
+ .site-background .portfolio-gallery-heading {grid-template-columns:minmax(0,1fr);gap:14px;}
+ .portfolio-gallery-heading>div,.portfolio-gallery-heading>p {grid-column:1/-1;}
+ .site-background .portfolio-gallery-filters {padding:4px 2px 12px;margin-bottom:20px;}
+ .site-background .portfolio-gallery-filters button[data-glass] {padding:9px 14px;font-size:12px;}
+ .site-background .portfolio-gallery-card {padding:5px 5px 0;border-radius:20px;}
+ .site-background .portfolio-gallery-media {border-radius:15px;}
+ .site-background .portfolio-gallery-meta {padding:12px 8px 14px;}
+ .site-background .portfolio-gallery-meta h3 {font-size:16px;}
+}
+@media(prefers-reduced-motion:reduce){.site-background .portfolio-gallery-card{transition:none;}}

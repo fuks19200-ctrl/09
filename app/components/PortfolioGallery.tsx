@@ -50,7 +50,7 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
       <p>От визуальной идеи до цифрового продукта. Исследуйте возможности искусственного интеллекта через наши проекты.</p>
     </header>
     <nav className="portfolio-gallery-filters" aria-label="Фильтр работ">
-      {categories.map(item=><button key={item.id} type="button" aria-pressed={filter===item.id} onClick={()=>setFilter(item.id)}>{item.label}</button>)}
+      {categories.map(item=><button key={item.id} type="button" data-glass={filter===item.id?"orange":"white"} aria-pressed={filter===item.id} onClick={()=>setFilter(item.id)}>{item.label}</button>)}
     </nav>
     <div className={"portfolio-gallery-grid"+(filter==="all"?" portfolio-gallery-grid--editorial":"")} key={filter}>
       {visible.map(card=><a className="portfolio-gallery-card" key={card.src} href={card.src} target="_blank" rel="noopener noreferrer" onClick={e=>open(e,card.src)} aria-label={"Открыть: "+card.title}>
@@ -65,16 +65,16 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
     </div>
     <footer className="portfolio-gallery-footer">
       <div><p className="portfolio-gallery-kicker">CREATE WITH MULTUM</p><h2>Создавайте <em>своё.</em></h2><p>Освойте инструменты, с которыми идея превращается в результат.</p></div>
-      <a className="portfolio-live-cta portfolio-live-cta--dark" href="/courses/#directions">Выбрать направление <span aria-hidden="true">↗</span></a>
+      <a className="portfolio-live-cta portfolio-live-cta--dark" data-glass="orange" href="/courses/#directions">Выбрать направление <span aria-hidden="true">↗</span></a>
     </footer>
-    <dialog ref={dialog} className="portfolio-gallery-dialog" aria-label={active?.title||"Просмотр работы"} onClose={()=>{setSelected(null);trigger.current?.focus({preventScroll:true});}} onClick={e=>{if(e.target===e.currentTarget)close();}} onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1);}}}>
+    <dialog ref={dialog} className="portfolio-gallery-dialog" data-glass="white" aria-label={active?.title||"Просмотр работы"} onClose={()=>{setSelected(null);trigger.current?.focus({preventScroll:true});}} onClick={e=>{if(e.target===e.currentTarget)close();}} onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1);}}}>
       {active&&<div className="portfolio-gallery-viewer">
-        <div className="portfolio-gallery-viewer-top"><div><p>{labelFor(active.category)}</p><h3>{active.title}</h3></div><button type="button" onClick={close} aria-label="Закрыть просмотр" autoFocus>×</button></div>
+        <div className="portfolio-gallery-viewer-top"><div><p>{labelFor(active.category)}</p><h3>{active.title}</h3></div><button type="button" data-glass="white" onClick={close} aria-label="Закрыть просмотр" autoFocus>×</button></div>
         <div className="portfolio-gallery-viewer-media"><img src={active.src} alt={active.title}/></div>
         <div className="portfolio-gallery-viewer-bottom">
-          <button type="button" disabled={visible.length<2} onClick={()=>move(-1)} aria-label="Предыдущая работа">←</button>
+          <button type="button" data-glass="white" disabled={visible.length<2} onClick={()=>move(-1)} aria-label="Предыдущая работа">←</button>
           <a href={active.src} target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a>
-          <button type="button" disabled={visible.length<2} onClick={()=>move(1)} aria-label="Следующая работа">→</button>
+          <button type="button" data-glass="white" disabled={visible.length<2} onClick={()=>move(1)} aria-label="Следующая работа">→</button>
         </div>
       </div>}
     </dialog>
