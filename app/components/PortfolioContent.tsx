@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import PortfolioCarousel from "./PortfolioCarousel";
 import PortfolioGallery from "./PortfolioGallery";
+import { uploadedPortfolioAssets } from "../data/portfolio-upload";
 
 const portfolioAssets = [
   ["Ноутбук с лендингом MULTUM.AI.png","Лендинг MULTUM.AI","digital"],
@@ -22,10 +23,16 @@ const portfolioAssets = [
 ] as const;
 
 export default function PortfolioContent({ standalone = false }: { standalone?: boolean }) {
-  const cards = portfolioAssets.filter(([file])=>existsSync(join(process.cwd(),"public","images",file)))
+  const existingCards = portfolioAssets.filter(([file])=>existsSync(join(process.cwd(),"public","images",file)))
     .map(([file,title,category])=>({src:"/images/"+encodeURIComponent(file),title,category,moving:file.endsWith(".gif")}));
+  // Only render assets present in the deployment. Missing uploads never break the page.
+  const uploads = uploadedPortfolioAssets.filter(({file})=>existsSync(join(process.cwd(),"public","images",file)))
+    .map(({file,title,category,featured})=>({src:"/images/"+encodeURIComponent(file),title,category,featured,moving:false}));
+  const featured = uploads.filter(card=>card.featured);
+  const cards = [...uploads,...existingCards];
+  const showcase = featured.length ? featured : existingCards;
   return <section id="portfolio" className={"portfolio-section portfolio-section--live"+(standalone?" portfolio-section--standalone":"")} aria-labelledby="portfolio-title">
-      <PortfolioCarousel cards={cards} standalone={standalone}/>
+      <PortfolioCarousel cards={showcase} standalone={standalone}/>
       {standalone && <PortfolioGallery cards={cards}/>}
     </section>;
 }
