@@ -1,0 +1,57 @@
+/* MULTUM — Continuous optical silk ribbon canvas.
+ * One background for the complete public page, no independent section images.
+ * Original art, glass material and content remain separate layers.
+ */
+:root {
+  --ribbon-paper:#FFFFFF;
+  --ribbon-paper-soft:#F5F5F5;
+  --ribbon-asset:url("/images/multum-ribbon-flow.svg");
+  --ribbon-scale:100% clamp(1200px,140vw,2400px);
+  --section-background:#FFFFFF;
+  --brand-atmosphere:#FFFFFF;
+}
+html,body {background:#FFFFFF;}
+body:has(main.site-background)::before {background:#FFFFFF;}
+main.site-background:is(.home-page,.about-page,.courses-page,.portfolio-page,.direction-page--gallery) {
+  background:#FFFFFF!important;
+  isolation:isolate;
+}
+/* On home, the ribbon field starts directly below the unmodified hero photo.
+   On standalone routes, use the same shared field from the top of the page. */
+main.site-background:not(.home-page),
+.site-background.home-page .ribbon-flow {
+  position:relative;isolation:isolate;
+  --ribbon-background:var(--ribbon-asset);
+  background-color:var(--ribbon-paper)!important;
+  background-image:var(--ribbon-background)!important;
+  background-size:var(--ribbon-scale)!important;
+  background-position:center top!important;
+  background-repeat:repeat-y!important;
+  background-attachment:scroll!important;
+}
+.site-background.home-page .ribbon-flow {width:100%;max-width:100%;min-width:0;}
+/* Allow the same artwork to show through the entire section sequence. */
+main.site-background :is(.home-about,.courses-embedded,.about-hero,.about-details,.creative-manifesto,.creative-philosophy,.courses-intro.courses-screen,.courses-directions.courses-screen,.portfolio-section,.direction-page-screen) {
+  background:transparent!important;border-top-color:transparent!important;border-bottom-color:transparent!important;
+}
+main.site-background :is(.home-about,.courses-embedded,.about-details,.courses-intro.courses-screen,.courses-directions.courses-screen,.portfolio-section)::before,
+main.site-background .portfolio-section::after {
+  content:none!important;
+}
+/* Retain true photographic backgrounds on content images and the first screen. */
+main.site-background.home-page .home-hero--editorial {background:#FAFAFA!important;}
+/* No extra gradients on the shared section canvas; optical depth stays on actual glass cards. */
+.site-background .portfolio-section .portfolio-heading #portfolio-title {color:#111111;}
+.site-background .portfolio-section .portfolio-heading #portfolio-title span {color:#FF5500;}
+.site-background .portfolio-section .portfolio-arc-full {color:#262626;}
+.site-background .portfolio-section .portfolio-arc-caption {color:#262626;}
+.site-background .portfolio-section .portfolio-arc-progress button:not([aria-current="true"])::after {background:#bcbcbc;}
+/* Calm, white glass-backed call to action; keep a readable inset. */
+.site-background .courses-directions .courses-help {padding:20px clamp(18px,2.4vw,34px);}
+@media(max-width:800px) {
+  :root {--ribbon-scale:165% clamp(1150px,200vw,1800px);}
+  main.site-background:not(.home-page),.site-background.home-page .ribbon-flow {background-position:center top!important;}
+}
+@media(prefers-contrast:more) {
+  main.site-background:not(.home-page),.site-background.home-page .ribbon-flow {background-image:none!important;background-color:#FFFFFF!important;}
+}
