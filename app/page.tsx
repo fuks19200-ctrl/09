@@ -5,11 +5,20 @@ import CoursesContent from "./components/CoursesContent";
 export default function Home() {
   return (
     <main className="site-background home-page">
-      <section className="home-hero" aria-labelledby="home-title">
+      <section className="home-hero home-hero--editorial" aria-labelledby="home-title">
         <SiteNav active="home" />
-        <div className="brand-lockup">
-          <h1 id="home-title" className="brand-lockup__title">MULTUM{" "}<span>AI</span></h1>
-          <p className="home-school-label">Школа нейросетей</p>
+        <div className="home-hero-art" aria-hidden="true" />
+        <div className="home-hero-inner">
+          <div className="brand-lockup">
+            <h1 id="home-title" className="brand-lockup__title">MULTUM{" "}<span>AI</span></h1>
+            <p className="home-school-label">Школа нейросетей</p>
+            <p className="home-hero-motto"><span>Мыслить</span><span>Создавать</span><span>Опережать</span></p>
+            <p className="home-hero-description">Образовательная платформа по нейросетям, автоматизациям и AI-продуктам</p>
+            <div className="home-hero-actions">
+              <a className="button home-hero-primary" data-glass="orange" href="#programs">Выбрать программу <span className="home-hero-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+              <a className="button home-hero-secondary" data-glass="white" href="#portfolio"><span className="home-hero-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></svg></span><span>Смотреть<br/> возможности</span></a>
+            </div>
+          </div>
         </div>
       </section>
       <div className="home-about" id="about" aria-labelledby="about-title">

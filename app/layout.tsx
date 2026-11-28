@@ -3,6 +3,7 @@ import { Montserrat } from 'next/font/google';
 import './globals.css';
 import './liquid-glass.css';
 import './brand-layout.css';
+import './home-hero.css';
 import SpatialMotion from './components/SpatialMotion';
 import { AccountProvider } from './components/Account';
 import { CourseCartProvider } from './components/CourseCart';

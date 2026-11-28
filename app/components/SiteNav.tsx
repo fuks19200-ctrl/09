@@ -2,7 +2,8 @@ import { AccountNavButton } from "./Account";
 
 export default function SiteNav({ active, directionBack = false }: { active: "home" | "about" | "courses" | "portfolio"; directionBack?: boolean }) {
   return (
-      <header className={"site-header" + (directionBack ? " site-header--direction" : "")}>
+      <header className={"site-header" + (directionBack ? " site-header--direction" : active === "home" ? " site-header--home" : "")}>
+        {active === "home" && <a className="home-nav-wordmark" href="/" aria-label="MULTUM AI — главная">MULTUM <span>AI</span></a>}
         {directionBack && <a className="direction-back" href="/courses/#directions"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5-5 5 5 5"/></svg>Все направления</a>}
         <nav className="site-nav" data-glass="white" aria-label="Main navigation">
           <button className="site-nav__item site-nav__search" type="button" aria-label="Search" disabled title="Search coming soon">
