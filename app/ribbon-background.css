@@ -1,61 +1,68 @@
-/* One uninterrupted ribbon field on each public canvas. The home field
-   begins INSIDE the photographic hero and never resets at section boundaries. */
-:root {--ribbon-paper:#E5E1E0;--ribbon-asset:url("/images/multum-ribbon-flow.svg");--section-background:#E5E1E0;--brand-atmosphere:#E5E1E0;}
-html,body {background:#E5E1E0;}
-body:has(main.site-background)::before {background:#E5E1E0;}
+/* Shared atmospheric canvas: the artwork is static in document space.
+   A fixed, viewport-sized veil reveals it naturally as the page scrolls.
+   No scroll-driven mask, per-section fade reset or full-page repaint. */
+:root {
+  --ribbon-paper:#E5E1E0;
+  --ribbon-paper-light:#F0EEED;
+  --ribbon-asset:url("/images/multum-ribbon-flow.svg?v=2");
+  --section-background:var(--ribbon-paper);
+  --brand-atmosphere:var(--ribbon-paper);
+}
+html,body {background:var(--ribbon-paper);}
+body:has(main.site-background)::before {background:var(--ribbon-paper);}
 main.site-background {
-  position:relative;isolation:isolate;background:#E5E1E0!important;
+  position:relative;isolation:isolate;background:var(--ribbon-paper)!important;
   --ribbon-entry:0px;
   --ribbon-overlap:clamp(100px,13vw,190px);
 }
 main.site-background.home-page {--ribbon-entry:max(0px,calc(100svh - var(--ribbon-overlap)));}
 main.site-background::before {
   content:"";position:absolute;inset:var(--ribbon-entry) 0 0;
-  z-index:-1;pointer-events:none;
+  z-index:-2;pointer-events:none;
   background:var(--ribbon-asset) center top / 100% 100% no-repeat;
+}
+/* This veil occupies one viewport, behind every content element.
+   Continuous transparency: the incoming ribbons fade in at the bottom,
+   retain their original colour in the middle and soften at the top.
+   The photo and its text are above this layer. */
+@media(prefers-reduced-motion:no-preference) and (prefers-contrast:no-preference) {
+  main.site-background::after {
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(to bottom,
+      rgba(229,225,224,.64) 0%,
+      rgba(229,225,224,.40) 10%,
+      rgba(229,225,224,.12) 22%,
+      rgba(229,225,224,0) 36%,
+      rgba(229,225,224,0) 65%,
+      rgba(229,225,224,.12) 76%,
+      rgba(229,225,224,.39) 88%,
+      rgba(229,225,224,.67) 100%);
+    transform:translateZ(0);
+  }
 }
 main.site-background .ribbon-flow {position:relative;width:100%;max-width:100%;min-width:0;background:transparent!important;}
 main.site-background :is(.home-about,.courses-embedded,.about-hero,.about-details,.creative-manifesto,.creative-philosophy,.courses-intro.courses-screen,.courses-directions.courses-screen,.portfolio-section,.direction-page-screen) {
   background:transparent!important;border-top-color:transparent!important;border-bottom-color:transparent!important;
 }
-main.site-background :is(.home-about,.courses-embedded,.about-hero,.about-details,.courses-intro.courses-screen,.courses-directions.courses-screen,.portfolio-section)::before,
+main.site-background :is(.home-about,.courses-embedded,.about-details,.courses-intro.courses-screen,.courses-directions.courses-screen,.portfolio-section)::before,
 main.site-background .portfolio-section::after {content:none!important;}
-/* Fade only the photograph's bottom edge into the same underlying ribbon
-   field. No overlay, blur, white halo or changes to faces. */
+/* Original hero artwork is unchanged; only its bottom seam fades. */
 main.site-background.home-page .home-hero--editorial {background:transparent!important;}
 main.site-background.home-page .home-hero--editorial .home-hero-art {
   -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - var(--ribbon-overlap)),transparent 100%);
   mask-image:linear-gradient(to bottom,#000 calc(100% - var(--ribbon-overlap)),transparent 100%);
 }
 .site-background .courses-directions .courses-help {padding:20px clamp(18px,2.4vw,34px);}
-/* Continuous scroll-linked gradient changes only decoration visibility.
-   A partially visible base keeps the ribbon connection intact. */
-@media (prefers-reduced-motion:no-preference) and (prefers-contrast:no-preference) {
- main.site-background[data-ribbon-motion]::before {
-  --ribbon-reveal:linear-gradient(to bottom,
-   rgba(0,0,0,.42) var(--ribbon-view-start),
-   rgba(0,0,0,.72) calc(var(--ribbon-view-start) + var(--ribbon-view-height)*.16),
-   #000 calc(var(--ribbon-view-start) + var(--ribbon-view-height)*.38),
-   #000 calc(var(--ribbon-view-start) + var(--ribbon-view-height)*.70),
-   rgba(0,0,0,.72) calc(var(--ribbon-view-start) + var(--ribbon-view-height)*.88),
-   rgba(0,0,0,.42) calc(var(--ribbon-view-start) + var(--ribbon-view-height)));
-  -webkit-mask-image:var(--ribbon-reveal);mask-image:var(--ribbon-reveal);
- }
-}
 @media(max-width:800px) {
- main.site-background {--ribbon-overlap:95px;}
- main.site-background::before {background-size:145% 100%;}
+  main.site-background {--ribbon-overlap:95px;}
+  main.site-background::before {background-size:145% 100%;}
+  main.site-background::after {background:linear-gradient(to bottom,
+    rgba(229,225,224,.55),rgba(229,225,224,0) 25%,
+    rgba(229,225,224,0) 73%,rgba(229,225,224,.55));}
 }
+@media(prefers-reduced-motion:reduce){main.site-background::after{content:none;}}
 @media(prefers-contrast:more) {
- main.site-background::before {display:none;}
- main.site-background.home-page .home-hero--editorial .home-hero-art {-webkit-mask-image:none;mask-image:none;}
+  main.site-background{background:#fff!important;}
+  main.site-background::before,main.site-background::after{display:none;}
+  main.site-background.home-page .home-hero--editorial .home-hero-art {-webkit-mask-image:none;mask-image:none;}
 }
-
-/* Colour sampled from the original opening photograph, rather than flat white.
-   Keep UI materials independently white; only the atmospheric canvas changes. */
-:root {--ribbon-paper:#E5E1E0;--ribbon-paper-light:#F0EDEC;}
-main.site-background {
- background:radial-gradient(ellipse at 12% 10%,#F0EEED 0%,transparent 48%),linear-gradient(115deg,#E5E1E0,#EEEAE8 48%,#E2DDDA 100%)!important;
-}
-body:has(main.site-background)::before {background:#E5E1E0;}
-@media(prefers-contrast:more){main.site-background{background:#fff!important;}}
