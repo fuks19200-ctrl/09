@@ -1,10 +1,10 @@
 /* One uninterrupted ribbon field on each public canvas. The home field
    begins INSIDE the photographic hero and never resets at section boundaries. */
-:root {--ribbon-paper:#fff;--ribbon-asset:url("/images/multum-ribbon-flow.svg");--section-background:#fff;--brand-atmosphere:#fff;}
-html,body {background:#fff;}
-body:has(main.site-background)::before {background:#fff;}
+:root {--ribbon-paper:#E5E1E0;--ribbon-asset:url("/images/multum-ribbon-flow.svg");--section-background:#E5E1E0;--brand-atmosphere:#E5E1E0;}
+html,body {background:#E5E1E0;}
+body:has(main.site-background)::before {background:#E5E1E0;}
 main.site-background {
-  position:relative;isolation:isolate;background:#fff!important;
+  position:relative;isolation:isolate;background:#E5E1E0!important;
   --ribbon-entry:0px;
   --ribbon-overlap:clamp(100px,13vw,190px);
 }
@@ -50,3 +50,12 @@ main.site-background.home-page .home-hero--editorial .home-hero-art {
  main.site-background::before {display:none;}
  main.site-background.home-page .home-hero--editorial .home-hero-art {-webkit-mask-image:none;mask-image:none;}
 }
+
+/* Colour sampled from the original opening photograph, rather than flat white.
+   Keep UI materials independently white; only the atmospheric canvas changes. */
+:root {--ribbon-paper:#E5E1E0;--ribbon-paper-light:#F0EDEC;}
+main.site-background {
+ background:radial-gradient(ellipse at 12% 10%,#F0EEED 0%,transparent 48%),linear-gradient(115deg,#E5E1E0,#EEEAE8 48%,#E2DDDA 100%)!important;
+}
+body:has(main.site-background)::before {background:#E5E1E0;}
+@media(prefers-contrast:more){main.site-background{background:#fff!important;}}

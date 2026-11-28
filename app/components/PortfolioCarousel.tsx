@@ -1,53 +1,60 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-type Card = {src:string;title:string};
-export default function PortfolioCarousel({cards}:{cards:Card[]}) {
-  const [active,setActive] = useState(0);
-  const count = cards.length;
-  const stage = useRef<HTMLDivElement>(null);
-  const gesture = useRef<{x:number;y:number}|null>(null);
-  const change = (index:number) => {if(count) setActive(((index%count)+count)%count);};
+import type { CSSProperties } from "react";
+type Card={src:string;title:string;moving:boolean};
+const durations=[54,63,58,69,60];
+const phases=[.12,.43,.23,.58,.34];
+export default function PortfolioCarousel({cards,standalone=false}:{cards:Card[];standalone?:boolean}) {
+  const [paused,setPaused]=useState(false);
+  const [visible,setVisible]=useState(false);
+  const [reduced,setReduced]=useState(false);
+  const [hidden,setHidden]=useState(false);
+  const root=useRef<HTMLDivElement>(null);
   useEffect(()=>{
-    const node=stage.current;if(!node||count<2)return;
-    let last=0,delta=0;
-    const onWheel=(event:WheelEvent)=>{
-      // Horizontal trackpad/shift-wheel gestures only; never trap page scrolling.
-      if(event.ctrlKey||event.metaKey||(!event.shiftKey&&Math.abs(event.deltaX)<=Math.abs(event.deltaY)))return;
-      if(!event.cancelable)return;
-      event.preventDefault();
-      const now=performance.now();if(now-last>200)delta=0;
-      delta+=(event.shiftKey?event.deltaY:event.deltaX)*(event.deltaMode===1?16:1);
-      if(Math.abs(delta)>35&&now-last>250){const direction=delta>0?1:-1;setActive(i=>(i+direction+count)%count);last=now;delta=0;}
-    };
-    node.addEventListener("wheel",onWheel,{passive:false});
-    return ()=>node.removeEventListener("wheel",onWheel);
-  },[count]);
-  if(!count)return null;
-  const card=cards[active];
-  return <div className="portfolio-editorial" role="region" aria-roledescription="карусель" aria-label="Работы MULTUM"
-      onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();change(active+(e.key==="ArrowRight"?1:-1));}}}>
-    <div className="portfolio-editorial-layout">
-      <div className="portfolio-editorial-copy">
-        <p className="portfolio-editorial-index">{String(active+1).padStart(2,"0")} <span>/ {String(count).padStart(2,"0")}</span></p>
-        <h3 aria-live="polite">{card.title}</h3>
-        {card.src&&<a data-glass="orange" className="portfolio-editorial-open" href={card.src} target="_blank" rel="noopener noreferrer">Смотреть работу <span aria-hidden="true">↗</span></a>}
-        <div className="portfolio-editorial-controls">
-          <button type="button" data-glass="white" aria-label="Предыдущая работа" onClick={()=>change(active-1)}>←</button>
-          <button type="button" data-glass="white" aria-label="Следующая работа" onClick={()=>change(active+1)}>→</button>
+    const node=root.current;if(!node)return;
+    const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync=()=>setReduced(preference.matches);
+    const syncHidden=()=>setHidden(document.hidden);
+    sync();syncHidden();
+    preference.addEventListener("change",sync);
+    document.addEventListener("visibilitychange",syncHidden);
+    const observer=new IntersectionObserver(entries=>setVisible(entries.some(entry=>entry.isIntersecting)),{rootMargin:"80px"});
+    observer.observe(node);
+    return()=>{observer.disconnect();preference.removeEventListener("change",sync);document.removeEventListener("visibilitychange",syncHidden);};
+  },[]);
+  const stills=cards.filter(card=>!card.moving);
+  const Heading=standalone?"h1":"h2";
+  const lanes=Array.from({length:5},(_,lane)=>Array.from({length:6},(_,i)=>stills[(lane*2+i*5)%stills.length]).filter(Boolean));
+  const running=!paused&&!reduced&&visible&&!hidden;
+  return <div className="portfolio-live-hero" ref={root} data-running={running?"true":"false"}>
+    <div className="portfolio-live-wall" aria-hidden="true">
+      {lanes.map((lane,index)=><div className="portfolio-live-lane" key={index} style={{"--lane-duration":durations[index]+"s","--lane-delay":(-durations[index]*phases[index])+"s"} as CSSProperties}>
+        <div className="portfolio-live-track">
+          {[0,1].map(copy=><div className="portfolio-live-group" key={copy}>
+            {lane.map((card,i)=><a key={card.src+"-"+i} className="portfolio-live-tile" href={card.src} target="_blank" rel="noopener noreferrer" tabIndex={-1} title={card.title}>
+              <img src={card.src} alt="" draggable={false} decoding="async" loading="lazy"/>
+              <span>{card.title}</span>
+            </a>)}
+          </div>)}
         </div>
-      </div>
-      <div className="portfolio-editorial-stage" ref={stage} tabIndex={0} aria-label="Активная работа, листайте горизонтально или стрелками"
-        onPointerDown={e=>{if(e.isPrimary&&e.button===0)gesture.current={x:e.clientX,y:e.clientY};}}
-        onPointerUp={e=>{const start=gesture.current;gesture.current=null;if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))change(active+(dx<0?1:-1));}}
-        onPointerCancel={()=>{gesture.current=null;}} onPointerLeave={()=>{gesture.current=null;}}>
-        {card.src?<img key={card.src} src={card.src} alt={card.title} draggable={false} decoding="async"/>:<span>{card.title}</span>}
+      </div>)}
+    </div>
+    <div className="portfolio-live-veil" aria-hidden="true"/>
+    <div className="portfolio-live-copy">
+      <p className="portfolio-live-kicker"><i aria-hidden="true"/> MULTUM AI — PORTFOLIO</p>
+      <Heading id="portfolio-title">Идеи становятся<br/><span>реальностью.</span></Heading>
+      <p className="portfolio-live-subtitle">От первого промпта до готового продукта.</p>
+      <div className="portfolio-live-actions">
+        <a className="portfolio-live-cta portfolio-live-cta--dark" href={standalone?"#all-projects":"/portfolio/#all-projects"}>Все работы <span aria-hidden="true">↗</span></a>
+        <a className="portfolio-live-cta portfolio-live-cta--light" href="/courses/#directions">Направления обучения</a>
       </div>
     </div>
-    <div className="portfolio-editorial-thumbs" role="group" aria-label="Выбрать проект">
-      {cards.map((item,index)=><button key={item.title} type="button" className="portfolio-editorial-thumb" aria-current={active===index?"true":undefined} aria-label={item.title} onClick={()=>change(index)}>
-        {item.src?<img src={item.src} alt="" loading="lazy" decoding="async" draggable={false}/>:<span>{item.title}</span>}
-        <span className="portfolio-editorial-thumb-index">{String(index+1).padStart(2,"0")}</span>
-      </button>)}
+    <div className="portfolio-live-status">
+      <span className="portfolio-live-count">Портфолио <b>{cards.length}</b> работ</span>
+      <button className="portfolio-live-toggle" type="button" onClick={()=>setPaused(value=>!value)} aria-pressed={paused} disabled={reduced}>
+        {paused||reduced?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z" fill="currentColor"/></svg>:<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"/></svg>}
+        {reduced?"Движение отключено":paused?"Возобновить движение":"Остановить движение"}
+      </button>
     </div>
   </div>;
 }
