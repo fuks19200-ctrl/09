@@ -45,7 +45,11 @@ export default function PortfolioContent({ standalone = false }: { standalone?: 
     const group=candidates.find(g=>!recent.includes(g[0].theme))||candidates.find(g=>g[0].theme!==recent[recent.length-1])||candidates[0];
     const item=group.shift();if(item)cards.push(item);
   }
-  const showcase = featured.length ? order.flatMap(theme=>featured.filter(card=>card.theme===theme)) : existingCards;
+  const covers = featured.length ? order.flatMap(theme=>featured.filter(card=>card.theme===theme)) : existingCards;
+  // Keep the selected covers first, supplement with distinct stills to fill
+  // a complete animated viewport without recycling the same images nearby.
+  const coverSet=new Set(covers.map(card=>card.src));
+  const showcase=[...covers.filter(card=>!card.moving),...cards.filter(card=>!card.moving&&!coverSet.has(card.src))].slice(0,30);
   return <section id="portfolio" className={"portfolio-section portfolio-section--live"+(standalone?" portfolio-section--standalone":"")} aria-labelledby="portfolio-title">
       <PortfolioCarousel cards={showcase} standalone={standalone}/>
       {standalone && <PortfolioGallery cards={cards}/>}

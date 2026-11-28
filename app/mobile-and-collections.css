@@ -78,3 +78,28 @@
  .site-background .courses-intro .program-footer{flex-wrap:wrap;}
 }
 @media(prefers-reduced-motion:reduce){.portfolio-collections-track{scroll-behavior:auto;}}
+
+/* Fill the stable visible viewport in mobile Safari and in embedded browsers.
+   The moving art extends to the edges; the fixed site nav stays above it. */
+.portfolio-live-arrow{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.site-background .portfolio-section.portfolio-section--live{padding:0!important;border:0!important;max-width:100%;width:100%;min-width:0;}
+@media(max-width:800px){
+ .site-background .portfolio-section.portfolio-section--live{scroll-margin-top:0!important;}
+ .site-background .portfolio-section--live .portfolio-live-hero{
+  box-sizing:border-box;width:100%;min-height:100vh;min-height:100svh;height:auto;
+  padding:max(86px,calc(env(safe-area-inset-top) + 68px)) 16px max(100px,calc(env(safe-area-inset-bottom) + 76px));
+  place-items:center;overflow:hidden;
+ }
+ .portfolio-live-wall{inset:-18% -22%;grid-auto-rows:minmax(0,1fr);}
+ .portfolio-live-lane,.portfolio-live-track{min-height:0;}
+ .portfolio-live-copy{width:100%;max-width:100%;min-width:0;}
+ .site-background .portfolio-section--live .portfolio-live-copy #portfolio-title{font-size:clamp(28px,8.6vw,58px);line-height:1.06;overflow-wrap:normal;letter-spacing:-.065em;}
+ .portfolio-live-kicker{font-size:10px;letter-spacing:.14em;margin-bottom:13px;}
+ .portfolio-live-subtitle{font-size:14px;line-height:1.4;margin:20px 0;}
+ .portfolio-live-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+ .portfolio-live-actions .portfolio-live-cta{font-size:12px;min-height:46px;gap:7px;padding:10px 14px;white-space:normal;}
+ .portfolio-live-status{bottom:max(21px,calc(env(safe-area-inset-bottom) + 14px));left:16px;right:80px;justify-content:flex-start;}
+ .portfolio-live-status .portfolio-live-toggle{min-height:44px;font-size:11px;padding:10px 13px;}
+ .site-background .site-header.site-header--responsive{z-index:60;}
+}
+@media(max-width:380px){.portfolio-live-actions .portfolio-live-cta{flex-basis:100%;max-width:270px;}.portfolio-live-copy{padding-inline:2px;}}
