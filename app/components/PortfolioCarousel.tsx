@@ -50,7 +50,6 @@ export default function PortfolioCarousel({cards,standalone=false}:{cards:Card[]
       </div>
     </div>
     <div className="portfolio-live-status">
-      <span className="portfolio-live-count">Портфолио <b>{cards.length}</b> работ</span>
       <button className="portfolio-live-toggle" type="button" onClick={()=>setPaused(value=>!value)} aria-pressed={paused} disabled={reduced}>
         {paused||reduced?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z" fill="currentColor"/></svg>:<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"/></svg>}
         {reduced?"Движение отключено":paused?"Возобновить движение":"Остановить движение"}
