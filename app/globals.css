@@ -3537,29 +3537,21 @@ body:has(.portfolio-page) {overflow-x:hidden;overflow-y:auto;}
 .site-background .portfolio-section {
   position:relative;isolation:isolate;overflow:hidden;scroll-margin-top:0;
   padding:clamp(48px,6vw,92px) clamp(14px,2.5vw,44px) clamp(42px,5vw,76px);
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(43,84,82,.44),transparent 57%),
-    radial-gradient(ellipse at 0% 37%,rgba(103,42,41,.60),transparent 55%),
-    radial-gradient(ellipse at 100% 37%,rgba(103,42,41,.60),transparent 55%),
-    linear-gradient(180deg,#211a1c 0%,#1c2222 52%,#211817 100%);
-  color:#f0e3d6;border-top:1px solid #674b40;
+  background:#f7f3f0 url("/images/portfolio-architecture.svg") center center / 100% 100% no-repeat;
+  color:#17171c;border-top:1px solid rgba(239,118,43,.18);
 }
 .site-background .portfolio-section::before {
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.12;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.45' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 75%);
 }
-.site-background .portfolio-section::after {
-  content:"";position:absolute;z-index:-1;pointer-events:none;
-  left:7%;right:7%;bottom:-17%;height:44%;border:1px solid rgba(193,139,98,.24);
-  border-radius:50%;background:radial-gradient(ellipse,rgba(91,65,49,.18),transparent 65%);
-}
+.site-background .portfolio-section::after {content:none;}
 .site-background .portfolio-inner {max-width:1540px;width:100%;min-width:0;text-align:center;}
 .site-background .portfolio-heading {justify-content:center;align-items:center;text-align:center;margin:0 0 10px;}
-.portfolio-eyebrow {font-size:10px;font-weight:500;letter-spacing:.27em;color:#bba997;margin:0 0 14px;}
+.portfolio-eyebrow {font-size:10px;font-weight:500;letter-spacing:.27em;color:#665b56;margin:0 0 14px;}
 .site-background .portfolio-section .portfolio-heading #portfolio-title {
   font-size:var(--section-heading-size);font-weight:var(--heading-weight);
   letter-spacing:var(--heading-tracking);line-height:var(--section-heading-leading);
-  color:#f1dfce;margin:0;
+  color:#17171c;margin:0;
 }
 .site-background .portfolio-arc {
   --arc-card-width:13.6%;height:clamp(290px,34vw,510px);
@@ -3568,8 +3560,8 @@ body:has(.portfolio-page) {overflow-x:hidden;overflow-y:auto;}
 }
 .site-background .portfolio-arc .portfolio-arc-card {
   top:50%;left:var(--arc-left,50%);width:var(--arc-card-width);aspect-ratio:3/4;
-  border-radius:13px;border:1px solid rgba(210,171,132,.57);
-  background:#241b19;box-shadow:0 14px 30px rgba(0,0,0,.34),inset 0 0 0 1px rgba(255,229,201,.08);
+  border-radius:13px;border:1px solid rgba(255,255,255,.95);
+  background:#242124;box-shadow:0 13px 28px rgba(64,39,23,.19),0 0 0 1px rgba(239,118,43,.32),inset 0 0 0 1px rgba(255,255,255,.55);
   transform-origin:center;transition:left .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1),opacity .3s ease;
   backface-visibility:hidden;
 }
@@ -3587,31 +3579,31 @@ body:has(.portfolio-page) {overflow-x:hidden;overflow-y:auto;}
   background:linear-gradient(0deg,rgba(19,15,14,.93),rgba(19,15,14,.67) 54%,transparent);
   font-size:clamp(9px,.85vw,13px);font-weight:450;line-height:1.25;pointer-events:none;
 }
-.portfolio-card-caption small {grid-column:1/-1;font-size:9px;color:#dda16e;letter-spacing:.12em;}
-.portfolio-card-arrow {align-self:end;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;border:1px solid #ab8263;font-size:11px;}
+.portfolio-card-caption small {grid-column:1/-1;font-size:9px;color:#ff9b4a;letter-spacing:.12em;}
+.portfolio-card-arrow {align-self:end;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;border:1px solid rgba(255,255,255,.68);font-size:11px;}
 .site-background .portfolio-arc-controls {gap:clamp(16px,3vw,42px);}
 .site-background .portfolio-arc-controls > button,
 .site-background .portfolio-arc-controls > button:not(:disabled):hover,
 .site-background .portfolio-arc-controls > button:not(:disabled):active {
-  color:#efdece;border:1px solid #9c795c;background:transparent;box-shadow:none;transform:none;
+  color:#17171c;border:1px solid rgba(23,23,28,.20);background:rgba(255,255,255,.48);box-shadow:none;transform:none;
 }
-.site-background .portfolio-arc-controls > button:not(:disabled):hover {background:rgba(206,163,120,.1);}
-.site-background .portfolio-arc-caption {color:#bcaa98;min-width:180px;}
-.site-background .portfolio-arc-caption strong {color:#f1e3d7;font-size:12px;font-weight:450;}
+.site-background .portfolio-arc-controls > button:not(:disabled):hover {background:rgba(239,118,43,.12);}
+.site-background .portfolio-arc-caption {color:#6e6560;min-width:180px;}
+.site-background .portfolio-arc-caption strong {color:#17171c;font-size:12px;font-weight:450;}
 .portfolio-arc-progress {display:flex;justify-content:center;gap:4px;margin-top:4px;}
 .site-background .portfolio-arc-controls .portfolio-arc-progress button,
 .site-background .portfolio-arc-controls .portfolio-arc-progress button:not(:disabled):hover,
 .site-background .portfolio-arc-controls .portfolio-arc-progress button:not(:disabled):active {
   position:relative;width:23px;height:16px;min-height:16px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;transform:none;
 }
-.portfolio-arc-progress button::after {content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:#7a695c;}
-.portfolio-arc-progress button[aria-current="true"]::after {background:#f0a66c;height:2px;}
-.site-background .portfolio-section .portfolio-arc-full {color:#dac1a9;}
-.site-background .portfolio-section .portfolio-link {color:#f1dfce;border:1px solid #a17b5c;padding:0 24px;border-radius:999px;justify-content:center;}
+.portfolio-arc-progress button::after {content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:#b8ada7;}
+.portfolio-arc-progress button[aria-current="true"]::after {background:#ef762b;height:2px;}
+.site-background .portfolio-section .portfolio-arc-full {color:#9d400c;}
+.site-background .portfolio-section .portfolio-link {color:#17171c;border:1px solid rgba(239,118,43,.55);padding:0 24px;border-radius:999px;justify-content:center;}
 .site-background .portfolio-section .portfolio-all-projects {margin-top:16px;}
 .site-background .portfolio-page .portfolio-heading {justify-content:center;}
-.site-background.portfolio-page {background:#211a1c;}
-.site-background.portfolio-page .site-nav .site-nav__item {color:#f1dfce;}
+.site-background.portfolio-page {background:#f7f3f0;}
+.site-background.portfolio-page .site-nav .site-nav__item {color:#17171c;}
 .site-background.portfolio-page .site-nav .site-nav__login {color:#17171c;}
 @media(min-width:651px) {
   .site-background.portfolio-page .portfolio-heading {justify-content:center;align-items:center;}
@@ -3630,3 +3622,21 @@ body:has(.portfolio-page) {overflow-x:hidden;overflow-y:auto;}
   .site-background .portfolio-arc-controls .portfolio-arc-progress button {width:18px;}
 }
 @media(prefers-reduced-motion:reduce){.site-background .portfolio-arc .portfolio-arc-card {transition:none;}}
+
+
+/* Light editorial scene: reference typography and illuminated architectural floor. */
+.site-background .portfolio-section .portfolio-heading #portfolio-title span {color:var(--color-orange);font:inherit;}
+.site-background .portfolio-section--standalone {padding-top:max(var(--layout-top),110px);}
+.site-background .portfolio-section .portfolio-link {background:rgba(255,255,255,.52);}
+.site-background .portfolio-section .portfolio-link:hover {background:#fff;text-decoration:none;}
+.site-background .portfolio-section .portfolio-arc-full:hover {text-decoration:underline;}
+.site-background .portfolio-arc {perspective:1400px;}
+@media(min-width:651px) {
+  .site-background .portfolio-arc {height:clamp(310px,36vw,535px);--arc-card-width:13.3%;}
+  .site-background .portfolio-arc .portfolio-arc-card[data-position="-3"] {--arc-left:10.2%;}
+  .site-background .portfolio-arc .portfolio-arc-card[data-position="3"] {--arc-left:89.8%;}
+}
+@media(max-width:650px) {
+  .site-background .portfolio-section {background-size:auto 100%;}
+  .site-background .portfolio-section--standalone {padding-top:132px;}
+}

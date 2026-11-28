@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eee7e4"/><stop offset=".42" stop-color="#fdfbf9"/><stop offset=".76" stop-color="#e8e3e0"/><stop offset="1" stop-color="#c5bbb5"/></linearGradient>
+  <radialGradient id="orange"><stop stop-color="#fa873f" stop-opacity=".60"/><stop offset=".55" stop-color="#ffac76" stop-opacity=".26"/><stop offset="1" stop-color="#ffc29f" stop-opacity="0"/></radialGradient>
+  <radialGradient id="ceiling"><stop stop-color="#fff"/><stop offset=".7" stop-color="#f7f1ef"/><stop offset="1" stop-color="#f4e2d7"/></radialGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c5bbb5"/><stop offset=".16" stop-color="#e4ddd8"/><stop offset=".47" stop-color="#f9f5f2"/><stop offset="1" stop-color="#ded4cd"/></linearGradient>
+  <linearGradient id="rim"><stop stop-color="#fff"/><stop offset=".2" stop-color="#f29b60"/><stop offset=".5" stop-color="#fff8f1"/><stop offset=".8" stop-color="#f29b60"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="19"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#wall)"/>
+<ellipse cx="150" cy="340" rx="410" ry="440" fill="url(#orange)"/>
+<ellipse cx="1450" cy="340" rx="410" ry="440" fill="url(#orange)"/>
+<ellipse cx="800" cy="-175" rx="655" ry="438" fill="#ed8a4c" opacity=".23" filter="url(#blur)"/>
+<ellipse cx="800" cy="-200" rx="657" ry="447" fill="url(#ceiling)" stroke="#fff9f2" stroke-width="2"/>
+<path d="M0 632 Q800 698 1600 632 V900 H0Z" fill="url(#floor)"/>
+<ellipse cx="250" cy="765" rx="395" ry="180" fill="url(#orange)" opacity=".8"/>
+<ellipse cx="1350" cy="765" rx="395" ry="180" fill="url(#orange)" opacity=".8"/>
+<ellipse cx="800" cy="790" rx="590" ry="95" fill="none" stroke="#ff974b" stroke-width="8" opacity=".25" filter="url(#soft)"/>
+<ellipse cx="800" cy="790" rx="590" ry="95" fill="none" stroke="url(#rim)" stroke-width="2"/>
+<path d="M0 853 Q244 953 462 875 T940 879 T1600 839 V900 H0Z" fill="#fff" opacity=".34"/>
+<path d="M1030 900 Q1340 799 1600 822 V900Z" fill="#ef762b" opacity=".09"/>
+</svg>
