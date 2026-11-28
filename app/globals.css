@@ -3640,3 +3640,59 @@ body:has(.portfolio-page) {overflow-x:hidden;overflow-y:auto;}
   .site-background .portfolio-section {background-size:auto 100%;}
   .site-background .portfolio-section--standalone {padding-top:132px;}
 }
+
+
+/* Portfolio uses the same master rails as Programs; only the backdrop is full bleed.
+   Size the panorama from available container width, never from the full viewport. */
+.site-background .portfolio-section {
+  box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+  padding-inline:var(--layout-edge);
+  padding-block:clamp(28px,5svh,64px);
+  overflow:hidden;
+}
+.site-background .portfolio-section .portfolio-inner {
+  box-sizing:border-box;width:100%;max-width:var(--layout-max);min-width:0;
+  margin-inline:auto;
+}
+.site-background .portfolio-section .portfolio-carousel {
+  width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr);
+  gap:8px;
+}
+.site-background .portfolio-section .portfolio-arc {
+  box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+  overflow:hidden;container-type:inline-size;
+}
+.site-background .portfolio-section .portfolio-heading {margin-bottom:8px;}
+.site-background .portfolio-section .portfolio-all-projects {margin-top:10px;}
+.site-background .portfolio-section .portfolio-arc-full {min-height:26px;}
+.site-background.portfolio-page .portfolio-section--standalone {
+  padding-top:max(var(--layout-top),100px);
+}
+@media(min-width:651px) {
+  .site-background .portfolio-section .portfolio-arc {
+    --arc-card-width:12.5%;
+    height:clamp(225px,min(32vw,calc(100svh - 260px)),450px);
+  }
+  .site-background .portfolio-section .portfolio-arc .portfolio-arc-card {
+    width:min(var(--arc-card-width),calc((100svh - 220px) * .43));
+  }
+  .site-background .portfolio-section .portfolio-arc .portfolio-arc-card[data-position="-3"] {
+    --arc-left:11%;--arc-transform:translate(-50%,-50%) rotateY(35deg) scale(1.4);
+  }
+  .site-background .portfolio-section .portfolio-arc .portfolio-arc-card[data-position="3"] {
+    --arc-left:89%;--arc-transform:translate(-50%,-50%) rotateY(-35deg) scale(1.4);
+  }
+}
+@media(min-width:651px) and (max-height:540px) {
+  .site-background .portfolio-section .portfolio-arc .portfolio-arc-card {width:min(12.5%,120px);}
+}
+@media(max-width:650px) {
+  .site-background .portfolio-section {padding-inline:var(--layout-edge);padding-block:36px;}
+  .site-background.portfolio-page .portfolio-section--standalone {padding-top:132px;}
+  .site-background .portfolio-section .portfolio-arc {height:clamp(235px,74vw,365px);}
+  .site-background .portfolio-section .portfolio-arc .portfolio-arc-card[data-position="-1"] {--arc-left:12%;}
+  .site-background .portfolio-section .portfolio-arc .portfolio-arc-card[data-position="1"] {--arc-left:88%;}
+  .site-background .portfolio-section .portfolio-arc-controls {gap:clamp(4px,2vw,12px);max-width:100%;}
+  .site-background .portfolio-section .portfolio-arc-caption {min-width:0;}
+  .site-background .portfolio-section .portfolio-arc-controls .portfolio-arc-progress button {width:clamp(9px,3.5vw,18px);}
+}
