@@ -22,10 +22,10 @@ export default function PortfolioContent({ standalone = false }: { standalone?: 
     <section id="portfolio" className={"portfolio-section" + (standalone ? " portfolio-section--standalone" : "")} aria-labelledby="portfolio-title">
       <div className="portfolio-inner">
         <header className="portfolio-heading">
-          <div><Heading id="portfolio-title">Портфолио</Heading></div>
-          {!standalone && <a className="portfolio-link" href="/portfolio/">Все работы <span aria-hidden="true">↗</span></a>}
+          <div><p className="portfolio-eyebrow">MULTUM AI</p><Heading id="portfolio-title">Портфолио</Heading></div>
         </header>
         <PortfolioCarousel cards={cards}/>
+        {!standalone && <a className="portfolio-link portfolio-all-projects" href="/portfolio/">Все работы <span aria-hidden="true">↗</span></a>}
         {standalone && <a href="/courses/#directions" className="portfolio-link">Выбрать направление обучения <span aria-hidden="true">→</span></a>}
       </div>
     </section>
