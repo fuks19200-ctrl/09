@@ -9,13 +9,20 @@ export default function CoursesContent({ embedded = false }: { embedded?: boolea
       <section className="creative-manifesto creative-manifesto--centered" id="manifesto" aria-labelledby="manifesto-title">
         <div className="creative-manifesto__copy">
           <Heading id="manifesto-title">
-            Курсы по нейросетям
+            <span>Мыслить</span>
+            <span>Создавать</span>
+            <span>Опережать</span>
           </Heading>
           <div className="creative-manifesto__actions">
             <a className="creative-manifesto__primary" data-glass="orange" href="#programs">Выбрать курс</a>
           </div>
         </div>
         <div className="creative-philosophy-image creative-manifesto__portrait" aria-hidden="true" />
+        <section className="creative-philosophy" id="philosophy" aria-labelledby="philosophy-heading">
+          <div className="creative-philosophy-copy">
+            <h2 id="philosophy-heading">Технологии меняют мир<br />Мы учим <span>менять его вместе с ними</span></h2>
+          </div>
+        </section>
       </section>
       <section className="courses-screen courses-intro" id="programs" aria-labelledby="courses-title">
         <div className="courses-container">
