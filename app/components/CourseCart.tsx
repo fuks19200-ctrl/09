@@ -102,14 +102,14 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
   return (
     <CartContext.Provider value={{ ids, regularIds, customIds, mode, ready, add, open, setMode: switchMode }}>
       {children}
-      <button type="button" className="course-cart-trigger" aria-label={"Корзина, курсов: " + items.length} aria-haspopup="dialog" onClick={open}>
+      <button type="button" className="course-cart-trigger" data-glass="white" aria-label={"Корзина, курсов: " + items.length} aria-haspopup="dialog" onClick={open}>
         <CartIcon />
         {items.length > 0 && <span className="course-cart-badge" aria-hidden="true">{items.length}</span>}
       </button>
       <span className="course-cart-sr" role="status" aria-live="polite">{announcement}</span>
-      <dialog className="course-cart-dialog" ref={dialog} aria-labelledby="course-cart-title" onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
+      <dialog className="course-cart-dialog" data-glass="white" ref={dialog} aria-labelledby="course-cart-title" onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
         <div className="course-cart-panel">
-          <div className="course-cart-heading"><h2 id="course-cart-title">Корзина</h2><button type="button" className="course-cart-close" aria-label="Закрыть корзину" onClick={() => dialog.current?.close()}><CloseIcon /></button></div>
+          <div className="course-cart-heading"><h2 id="course-cart-title">Корзина</h2><button type="button" className="course-cart-close" data-glass="white" aria-label="Закрыть корзину" onClick={() => dialog.current?.close()}><CloseIcon /></button></div>
           <div className="course-cart-tabs" aria-label="Тип корзины">
             <button type="button" aria-pressed={!custom} onClick={() => switchMode("regular")}>Обычная{regularIds.length > 0 ? " · " + regularIds.length : ""}</button>
             <button type="button" aria-pressed={custom} onClick={() => switchMode("custom")}>Своя программа{customIds.length > 0 ? " · " + customIds.length : ""}</button>
@@ -126,16 +126,16 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
                   <div><h3>{item.name}</h3>{item.id === creativeBundle.theme && <p className="course-cart-bundle-note">Создание контента · Дизайн и брендинг · Видео и анимация</p>}
                     {custom ? <div className="custom-price"><del>{money(item.price)}</del><strong>{money(customCoursePrice(item.price))}</strong></div> : <p>{money(item.price)}</p>}
                   </div>
-                  <button className="course-cart-remove" type="button" aria-label={"Удалить " + item.name} onClick={() => remove(item.id)}><CloseIcon /></button>
+                  <button className="course-cart-remove" data-glass="white" type="button" aria-label={"Удалить " + item.name} onClick={() => remove(item.id)}><CloseIcon /></button>
                 </li>
               ))}
             </ul>
           )}
           {custom && items.length > 0 && <div className="custom-cart-savings"><span>Экономия при выборе от 3 курсов</span><span>{money(originalTotal-total)}</span></div>}
           <div className="course-cart-total" aria-live="polite"><span>{custom && remaining > 0 ? "Предварительно" : "Итого"}</span><strong>{money(total)}</strong></div>
-          {custom && <button type="button" className="course-cart-continue" disabled={!canConfirm} onClick={() => { if (canConfirm) setConfirmed(true); }}>Сформировать программу</button>}
+          {custom && <button type="button" className="course-cart-continue" data-glass="orange" disabled={!canConfirm} onClick={() => { if (canConfirm) setConfirmed(true); }}>Сформировать программу</button>}
           {custom && confirmed && canConfirm && <div className="custom-cart-confirmed" role="status">Программа собрана. Для оформления свяжитесь с нами.<a href={contact} target="_blank" rel="noopener noreferrer">Связаться в Telegram</a></div>}
-          {custom ? <a className="custom-cart-more" href="/courses/#directions" onClick={() => dialog.current?.close()}>Продолжить выбор</a> : <button type="button" className="course-cart-continue" onClick={() => dialog.current?.close()}>Продолжить выбор</button>}
+          {custom ? <a className="custom-cart-more" href="/courses/#directions" onClick={() => dialog.current?.close()}>Продолжить выбор</a> : <button type="button" className="course-cart-continue" data-glass="orange" onClick={() => dialog.current?.close()}>Продолжить выбор</button>}
         </div>
       </dialog>
     </CartContext.Provider>
@@ -148,11 +148,11 @@ export function AddCourseButton({ courseId, className, label = "Выбрать �
   const included = cart.mode === "regular" && cart.ids.includes(creativeBundle.theme) && coveredByCreative(courseId);
   const selected = cart.ids.includes(courseId) || included;
   const name = catalogue.find((item) => item.id === courseId)?.name || "курс";
-  return <button type="button" className={(className || "") + " course-cart-add"} disabled={!cart.ready} aria-label={(selected ? "Открыть корзину: " : "Добавить в корзину: ") + name} data-selected={selected} onClick={() => { if (!allowed) { cart.setMode("regular"); return; } if (selected) cart.open(); else cart.add(courseId); }}>{!allowed ? "Обычная покупка" : included ? "В составе Творчество и дизайн" : selected ? "В корзине ✓" : label}</button>;
+  return <button type="button" className={(className || "") + " course-cart-add"} data-glass={selected ? "black" : "orange"} disabled={!cart.ready} aria-label={(selected ? "Открыть корзину: " : "Добавить в корзину: ") + name} data-selected={selected} onClick={() => { if (!allowed) { cart.setMode("regular"); return; } if (selected) cart.open(); else cart.add(courseId); }}>{!allowed ? "Обычная покупка" : included ? "В составе Творчество и дизайн" : selected ? "В корзине ✓" : label}</button>;
 }
 export function StartCustomProgram() {
   const cart = useCart();
-  return <a className="course-action" href="#directions" onClick={() => cart.setMode("custom")}>Собрать программу</a>;
+  return <a className="course-action" data-glass="orange" href="#directions" onClick={() => cart.setMode("custom")}>Собрать программу</a>;
 }
 export function RegularModeOnly({ children }: { children: ReactNode }) {
   return useCart().mode === "regular" ? <>{children}</> : null;

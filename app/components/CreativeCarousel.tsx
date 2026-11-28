@@ -50,7 +50,7 @@ export default function CreativeCarousel({ direction = "Творчество и 
           move(event.key === "ArrowUp" ? -1 : 1);
         }
       }}>
-      <button type="button" className="creative-carousel-button" aria-label="Предыдущая карточка" disabled={count < 2} onClick={() => move(-1)}><Chevron up /></button>
+      <button type="button" className="creative-carousel-button" data-glass="white" aria-label="Предыдущая карточка" disabled={count < 2} onClick={() => move(-1)}><Chevron up /></button>
       <div className="creative-carousel-stage" ref={stage} tabIndex={0} aria-label="Прокручивайте колесом или стрелками"
         onPointerDown={(event) => { pointerStart.current = event.clientY; }}
         onPointerUp={(event) => {
@@ -70,7 +70,7 @@ export default function CreativeCarousel({ direction = "Творчество и 
           );
         })}
       </div>
-      <button type="button" className="creative-carousel-button" aria-label="Следующая карточка" disabled={count < 2} onClick={() => move(1)}><Chevron /></button>
+      <button type="button" className="creative-carousel-button" data-glass="white" aria-label="Следующая карточка" disabled={count < 2} onClick={() => move(1)}><Chevron /></button>
       <span className="creative-carousel-announcement" aria-live="polite" aria-atomic="true">{"Карточка " + (active + 1) + " из " + count}</span>
     </div>
   );

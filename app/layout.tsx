@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Montserrat } from 'next/font/google';
 import './globals.css';
+import './liquid-glass.css';
 import { AccountProvider } from './components/Account';
 import { CourseCartProvider } from './components/CourseCart';
 

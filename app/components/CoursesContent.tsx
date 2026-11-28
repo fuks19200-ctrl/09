@@ -12,7 +12,7 @@ export default function CoursesContent({ embedded = false }: { embedded?: boolea
             Курсы по нейросетям
           </Heading>
           <div className="creative-manifesto__actions">
-            <a className="creative-manifesto__primary" href="#programs">Выбрать курс</a>
+            <a className="creative-manifesto__primary" data-glass="orange" href="#programs">Выбрать курс</a>
           </div>
         </div>
         <div className="creative-philosophy-image creative-manifesto__portrait" aria-hidden="true" />
@@ -27,7 +27,7 @@ export default function CoursesContent({ embedded = false }: { embedded?: boolea
             </header>
             <div className="program-grid">
             {programs.map((program) => (
-              <article className={"program-card program-card--" + program.theme} key={program.name}>
+              <article className={"program-card program-card--" + program.theme} data-glass={program.theme === "ultra" ? "black" : "white"} key={program.name}>
                 <div className="program-card-copy">
                 <div className="program-topline">
                   <p className="program-label">{program.label}</p>
@@ -37,13 +37,13 @@ export default function CoursesContent({ embedded = false }: { embedded?: boolea
                 <p className="program-description">{program.description}</p>
                 <div className="program-footer">
                   <strong aria-label={program.price + " рублей"}>{program.price}</strong>
-                  <AddCourseButton courseId={program.theme} className="course-action" />
+                  <AddCourseButton courseId={program.theme} className="course-action" data-glass="orange" />
                 </div>
                 </div>
                 <div className="program-card-media"></div>
               </article>
             ))}
-              <article className="program-card program-card--custom">
+              <article className="program-card program-card--custom" data-glass="clear">
                 <div className="program-card-copy">
                   <div className="program-topline">
                     <p className="program-label">Индивидуальная программа</p>
@@ -76,7 +76,7 @@ export default function CoursesContent({ embedded = false }: { embedded?: boolea
             {directions.map((direction) => {
               const modules = courses.filter((course) => direction.modules.includes(course.name));
               return (
-                <a className={"specialty-card specialty-card--direction specialty-card--" + direction.theme + " direction-theme--" + direction.slug} key={direction.name} href={"/courses/" + direction.slug + "/"} aria-label={"Подробнее: " + direction.name}>
+                <a className={"specialty-card specialty-card--direction specialty-card--" + direction.theme + " direction-theme--" + direction.slug} data-glass="white" key={direction.name} href={"/courses/" + direction.slug + "/"} aria-label={"Подробнее: " + direction.name}>
                   <div className="specialty-content">
                     <div className="folder-meta"><span>{direction.code}</span><span aria-hidden="true">↗</span></div>
                     <h3>{direction.name}</h3>
@@ -89,7 +89,7 @@ export default function CoursesContent({ embedded = false }: { embedded?: boolea
               );
             })}
           </div>
-          <div className="courses-help"><p>Нужна помощь с выбором курса?</p><a className="course-action" href={contact}>Консультация</a></div>
+          <div className="courses-help"><p>Нужна помощь с выбором курса?</p><a className="course-action" data-glass="orange" href={contact}>Консультация</a></div>
         </div>
       </section>
     </>

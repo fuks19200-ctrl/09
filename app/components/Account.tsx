@@ -27,7 +27,7 @@ function CartSummary({close}:{close:()=>void}) {
       </div>;
     })}
     {!cart.regularIds.length&&!cart.customIds.length&&<p className="account-muted">Корзина пока пуста.</p>}
-    <button className="account-secondary" type="button" onClick={()=>{close();cart.open();}}>Открыть корзину</button>
+    <button className="account-secondary" data-glass="white" type="button" onClick={()=>{close();cart.open();}}>Открыть корзину</button>
     <a className="account-link" href="/courses/#directions">Все направления</a>
   </div>;
 }
@@ -133,35 +133,35 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const recs=recommendations(displayProfile);
   const name=[answerText(displayProfile,"firstName"),answerText(displayProfile,"lastName")].filter(Boolean).join(" ");
   return <AccountContext.Provider value={{open,user}}>{children}
-    <dialog ref={dialog} className={"account-dialog"+(isProfile?" account-dialog--wide":"")} aria-labelledby="account-title" onClose={()=>setPassword("")} onClick={e=>{if(e.target===e.currentTarget)close();}}>
+    <dialog ref={dialog} className={"account-dialog"+(isProfile?" account-dialog--wide":"")} data-glass="white" aria-labelledby="account-title" onClose={()=>setPassword("")} onClick={e=>{if(e.target===e.currentTarget)close();}}>
       <div className="account-panel">
-        <div className="account-header"><span>MULTUM AI</span><button type="button" onClick={close} className="account-close" aria-label="Закрыть">×</button></div>
+        <div className="account-header"><span>MULTUM AI</span><button type="button" onClick={close} className="account-close" data-glass="white" aria-label="Закрыть">×</button></div>
         {isQuestion?<><div className="account-step"><span>Ваш профиль</span><span>{step+1} / {questions.length}</span></div><progress max={questions.length} value={step+1}/><h2 id="account-title">{current.title}</h2>
           {current.hint&&<p className="account-muted">{current.hint}</p>}
           {current.kind==="choice"||current.kind==="multiple"?<div className="account-choices">{current.options?.map(option=>{
             const selected=Array.isArray(value)?value.includes(option):value===option;
             return <button key={option} type="button" aria-pressed={selected} onClick={()=>update(current.kind==="multiple"?(Array.isArray(value)?selected?value.filter(x=>x!==option):[...value,option]:[option]):option)}>{optionLabel(option)}<span aria-hidden="true">{selected?"✓":""}</span></button>;
           })}</div>:<label className="account-field"><span>{current.kind==="number"?"Возраст":"Ваш ответ"}</span><input key={current.key} type={current.kind==="number"?"number":"text"} min={current.kind==="number"?1:undefined} max={current.kind==="number"?120:undefined} maxLength={current.key==="firstName"||current.key==="lastName"?80:500} value={typeof value==="string"?value:""} onChange={e=>update(e.target.value)} placeholder={current.hint||"Введите ответ"}/></label>}
-          <div className="account-controls"><button type="button" className="account-secondary" disabled={busy} onClick={()=>step>0?(setStep(step-1),setNotice("")):change(editing?"account":"login")}>Назад</button><button type="button" className="account-primary" disabled={busy||!(Array.isArray(value)?value.length:typeof value==="string"&&value.trim())} onClick={()=>void advance()}>{step===questions.length-1?"Готово":"Далее"}</button></div>
+          <div className="account-controls"><button type="button" className="account-secondary" data-glass="white" disabled={busy} onClick={()=>step>0?(setStep(step-1),setNotice("")):change(editing?"account":"login")}>Назад</button><button type="button" className="account-primary" data-glass="orange" disabled={busy||!(Array.isArray(value)?value.length:typeof value==="string"&&value.trim())} onClick={()=>void advance()}>{step===questions.length-1?"Готово":"Далее"}</button></div>
         </>:isProfile?<><p className="account-eyebrow">{screen==="preview"?"Предпросмотр анкеты":"Личный кабинет"}</p><h2 id="account-title">{name||"Ваш профиль"}</h2>{screen==="preview"?<p className="account-muted">Это предварительный профиль, аккаунт ещё не создан.</p>:<p className="account-muted">{user?.email}</p>}
           <div className="account-profile-grid">{[["Уровень","level"],["Сфера","work"],["Цель","goal"],["Желаемый доход","income"],["Интересы","interests"],["Что мешает","barrier"]].map(([label,key])=>answerText(displayProfile,key)?<div key={key}><small>{label}</small><p>{answerText(displayProfile,key)}</p></div>:null)}</div>
-          <button type="button" className="account-secondary" onClick={()=>{if(screen==="preview"){setStep(0);change("questions");}else begin(true);}}>Изменить ответы</button>
+          <button type="button" className="account-secondary" data-glass="white" onClick={()=>{if(screen==="preview"){setStep(0);change("questions");}else begin(true);}}>Изменить ответы</button>
           <section className="account-section"><h3>Рекомендуем вам</h3><p className="account-muted">Подбор по вашим интересам, уровню и задачам. Доход не гарантируется.</p>
             {recs.map(r=><a className="account-recommendation" key={r.id} href={r.href}><div><strong>{r.name}</strong><p>{r.reason}</p></div><span>{r.price} →</span></a>)}
           </section>
           {screen==="account"?<><section className="account-section"><h3>Купленные продукты</h3>{purchaseStatus==="loading"?<p>Загрузка…</p>:purchaseStatus==="error"?<p className="account-muted">Не удалось загрузить покупки.</p>:!purchases.length?<p className="account-muted">Подтверждённых покупок пока нет.</p>:purchases.map(p=><div className="account-line" key={p.id}><div><strong>{p.product_name}</strong><p>{p.description}</p></div><span>{money(p.amount)}</span></div>)}</section>
-          <section className="account-section"><h3>В корзине</h3><p className="account-muted">Выбранные курсы в этом браузере.</p><CartSummary close={close}/></section><button className="account-secondary" type="button" disabled={busy} onClick={()=>void signOut()}>Выйти</button></>:<button className="account-primary" type="button" onClick={()=>change("signup")}>Продолжить регистрацию</button>}
-        </>:screen==="confirm"?<><h2 id="account-title">Подтвердите почту</h2><p>Откройте письмо со ссылкой для подтверждения. После этого войдите в кабинет.</p><button type="button" className="account-primary" onClick={()=>change("login")}>Ко входу</button></>:<>
+          <section className="account-section"><h3>В корзине</h3><p className="account-muted">Выбранные курсы в этом браузере.</p><CartSummary close={close}/></section><button className="account-secondary" data-glass="white" type="button" disabled={busy} onClick={()=>void signOut()}>Выйти</button></>:<button className="account-primary" data-glass="orange" type="button" onClick={()=>change("signup")}>Продолжить регистрацию</button>}
+        </>:screen==="confirm"?<><h2 id="account-title">Подтвердите почту</h2><p>Откройте письмо со ссылкой для подтверждения. После этого войдите в кабинет.</p><button type="button" className="account-primary" data-glass="orange" onClick={()=>change("login")}>Ко входу</button></>:<>
           <p className="account-eyebrow">{screen==="signup"?"Завершение регистрации":"Личный кабинет"}</p><h2 id="account-title">{screen==="forgot"?"Восстановление пароля":screen==="reset"?"Новый пароль":screen==="signup"?"Создайте аккаунт":"Вход"}</h2>
           {!client&&<p className="account-muted">Авторизация пока не подключена. Анкету можно пройти в режиме предварительного просмотра.</p>}
           <form className="account-form" onSubmit={submit}>
             {screen!=="reset"&&<label className="account-field"><span>Email</span><input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com"/></label>}
             {screen!=="forgot"&&<label className="account-field"><span>{screen==="reset"?"Новый пароль":"Пароль"}</span><input type="password" required minLength={screen==="login"?1:8} autoComplete={screen==="login"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)}/></label>}
             {screen==="signup"&&<p className="account-muted">Ответы сохранятся в вашем профиле после регистрации. Пароль не входит в анкету.</p>}
-            <button className="account-primary" type="submit" disabled={busy||!client}>{busy?"Загрузка…":screen==="forgot"?"Отправить ссылку":screen==="reset"?"Сохранить пароль":screen==="signup"?"Зарегистрироваться":"Войти"}</button>
+            <button className="account-primary" data-glass="orange" type="submit" disabled={busy||!client}>{busy?"Загрузка…":screen==="forgot"?"Отправить ссылку":screen==="reset"?"Сохранить пароль":screen==="signup"?"Зарегистрироваться":"Войти"}</button>
           </form>
           {screen==="login"?<div className="account-auth-links"><button type="button" className="account-link" onClick={()=>begin()}>Регистрация</button><button type="button" className="account-link" onClick={()=>change("forgot")}>Забыли пароль?</button></div>:<button type="button" className="account-link" onClick={()=>change(screen==="signup"?"questions":"login")}>Назад</button>}
-          {screen==="signup"&&<button className="account-secondary" type="button" onClick={()=>change("preview")}>Посмотреть мой профиль и рекомендации</button>}
+          {screen==="signup"&&<button className="account-secondary" data-glass="white" type="button" onClick={()=>change("preview")}>Посмотреть мой профиль и рекомендации</button>}
         </>}
         {notice&&<p className="account-notice" role="status">{notice}</p>}
       </div>

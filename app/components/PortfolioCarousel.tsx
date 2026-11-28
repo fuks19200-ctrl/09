@@ -72,9 +72,9 @@ export default function PortfolioCarousel({cards}:{cards:Card[]}) {
       })}
     </div>
     <div className="portfolio-arc-controls">
-      <button type="button" aria-label="Предыдущая работа" onClick={()=>move(-1)}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" data-glass="white" aria-label="Предыдущая работа" onClick={()=>move(-1)}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <div className="portfolio-arc-caption" aria-live="polite" aria-atomic="true"><span>{String(active+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span><strong>{cards[active]?.title}</strong><div className="portfolio-arc-progress" role="group" aria-label="Выбор работы">{cards.map((card,index)=><button key={card.title} type="button" aria-label={"Работа "+(index+1)} aria-current={index===active?"true":undefined} onClick={()=>select(index)}/>)}</div></div>
-      <button type="button" aria-label="Следующая работа" onClick={()=>move(1)}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button type="button" data-glass="white" aria-label="Следующая работа" onClick={()=>move(1)}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
     {cards[active]?.src&&<a className="portfolio-arc-full" href={cards[active].src} target="_blank" rel="noopener noreferrer">Открыть изображение ↗</a>}
   </div>;

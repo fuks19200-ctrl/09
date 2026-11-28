@@ -42,7 +42,7 @@ export default async function DirectionPage({ params }: Props) {
               <h1 id="direction-title"><span>{direction.name}</span></h1>
               <p className="direction-editorial-description">{direction.description}</p>
               {isCreative ? (
-                <RegularModeOnly><div className="creative-bundle-offer">
+                <RegularModeOnly><div className="creative-bundle-offer" data-glass="black">
                   <p className="creative-bundle-caption">Полный курс</p>
                   <div className="creative-bundle-price">
                     <strong>{creativeBundle.price}</strong>
@@ -60,7 +60,7 @@ export default async function DirectionPage({ params }: Props) {
             </div>
             <div className="direction-page-grid">
               {modules.map((course) => (
-                <article className="direction-page-module" key={course.name}>
+                <article className="direction-page-module" data-glass="white" key={course.name}>
                   <span className="direction-module-index" aria-hidden="true">{String(modules.indexOf(course) + 1).padStart(2,"0")}</span>
                   <div className="direction-module-copy">
                     <h3>{course.name}</h3>
@@ -74,13 +74,13 @@ export default async function DirectionPage({ params }: Props) {
               ))}
             </div>
           </section>
-          <section className="direction-support" aria-labelledby="direction-support-title">
+          <section className="direction-support" data-glass="black" aria-labelledby="direction-support-title">
             <div className="direction-support-copy">
               <p className="direction-support-label">Консультация</p>
               <h2 id="direction-support-title">Нужна помощь с выбором?</h2>
               <p>Ответим на вопросы о курсах и стоимости.</p>
             </div>
-            <a className="course-action direction-support-action" href={contact}>Консультация <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></a>
+            <a className="course-action direction-support-action" data-glass="orange" href={contact}>Консультация <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></a>
           </section>
           <nav className="direction-related" aria-label="Другие направления обучения">
             <h2>Другие <span>направления</span></h2>

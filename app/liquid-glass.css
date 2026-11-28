@@ -1,0 +1,151 @@
+/* MULTUM.ONLINE — Liquid Glass 1.0
+ * Material API: data-glass="white|black|orange|clear" or .glass--<material>.
+ * Aliases support existing UI and future GlassCard / GlassModal / Bento / FAQ.
+ * This file follows globals.css. Important declarations are limited to material
+ * properties to override historic high-specificity page palettes.
+ */
+:root {
+  --multum-white:#FFFFFF;
+  --multum-orange:#FF5500;
+  --multum-carbon:#111111;
+  --color-orange:var(--multum-orange);
+  --color-orange-readable:#A93800;
+  --color-black:var(--multum-carbon);
+  --glass-white:rgba(255, 255, 255, 0.18);
+  --glass-black:rgba(17, 17, 17, 0.65);
+  --glass-orange:rgba(255, 85, 0, 0.75);
+  --glass-clear:rgba(255, 255, 255, 0.06);
+  --glass-edge:rgba(255,255,255,0.3);
+  --glass-edge-dark:rgba(255,255,255,0.15);
+  --glass-blur:20px;
+  --glass-radius:27px;
+  --glass-shadow:0 8px 32px rgba(0,0,0,0.08),inset 0 1px 0 rgba(255,255,255,0.6),inset 0 -1px 0 rgba(255,255,255,0.1);
+  --glass-hover-shadow:0 12px 36px rgba(0,0,0,.12),inset 0 1px 1px rgba(255,255,255,.85),inset 1px 0 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.16);
+  --glass-transition:background .3s ease,box-shadow .3s ease,transform .3s ease,border-color .3s ease;
+}
+:is([data-glass="white"],.glass--white,.site-nav__login,.account-choices button,.account-field input,.account-profile-grid>div,.account-recommendation,.course-cart-tabs,.course-cart-tabs button[aria-pressed='true'],.direction-related-grid a,.portfolio-link,.courses-help,.glass-card,.glass-modal,.glass-menu,.glass-header,.bento-card,.faq-item) {
+  --glass-fill:var(--glass-white);--glass-border:var(--glass-edge);
+  --glass-ink:var(--multum-carbon);--glass-density:.0;--glass-fallback:#F8F8F8;
+}
+:is([data-glass="black"],.glass--black,.glass-card--contrast,.button--contrast) {
+  --glass-fill:var(--glass-black);--glass-border:var(--glass-edge-dark);
+  --glass-ink:#FFFFFF;--glass-density:0;--glass-fallback:#262626;
+}
+:is([data-glass="orange"],.glass--orange,.button--primary,.glass-button--primary) {
+  --glass-fill:var(--glass-orange);--glass-border:var(--glass-edge);
+  --glass-ink:#111111;--glass-density:0;--glass-fallback:#FF8038;
+}
+:is([data-glass="clear"],.glass--clear,.glass-card--clear,.glass-button--clear) {
+  --glass-fill:var(--glass-clear);--glass-border:var(--glass-edge);
+  --glass-ink:var(--multum-carbon);--glass-density:0;--glass-fallback:#F5F5F5;
+}
+:is([data-glass="white"],.glass--white,.site-nav__login,.account-choices button,.account-field input,.account-profile-grid>div,.account-recommendation,.course-cart-tabs,.course-cart-tabs button[aria-pressed='true'],.direction-related-grid a,.portfolio-link,.courses-help,.glass-card,.glass-modal,.glass-menu,.glass-header,.bento-card,.faq-item,[data-glass="black"],.glass--black,.glass-card--contrast,.button--contrast,[data-glass="orange"],.glass--orange,.button--primary,.glass-button--primary,[data-glass="clear"],.glass--clear,.glass-card--clear,.glass-button--clear) {
+  background-color:var(--glass-fill)!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.24),transparent 36%),linear-gradient(180deg,rgba(255,255,255,.1),transparent 45%),linear-gradient(rgba(255,255,255,var(--glass-density,0)),rgba(255,255,255,var(--glass-density,0)))!important;
+  -webkit-backdrop-filter:blur(var(--glass-blur))!important;
+  backdrop-filter:blur(var(--glass-blur))!important;
+  border:1px solid var(--glass-border)!important;
+  border-radius:var(--glass-component-radius,var(--glass-radius))!important;
+  box-shadow:var(--glass-shadow)!important;
+  color:var(--glass-ink)!important;
+  transition:var(--glass-transition)!important;
+}
+:is([data-glass="black"],.glass--black,.glass-card--contrast,.button--contrast) {
+  background-image:linear-gradient(140deg,rgba(255,255,255,.14),transparent 45%),linear-gradient(180deg,rgba(0,0,0,.23),rgba(0,0,0,.33))!important;
+}
+:is([data-glass="orange"],.glass--orange,.button--primary,.glass-button--primary) {
+  background-image:linear-gradient(155deg,rgba(255,255,255,.30),rgba(255,255,255,.03) 50%,rgba(255,85,0,.12)),linear-gradient(0deg,rgba(255,85,0,.15),transparent 65%)!important;
+  /* Stable orange beneath the translucent material: text remains legible over any backdrop. */
+  background-blend-mode:normal;
+}
+:is(button,a)[data-glass],.site-nav__login,.glass-button,.button--primary,.button--contrast,.course-cart-trigger,.account-choices button,.course-cart-tabs button[aria-pressed="true"] {--glass-component-radius:999px;}
+:is(.course-cart-trigger,.course-cart-close,.course-cart-remove,.account-close,.creative-carousel-button,.portfolio-arc-controls>button) {--glass-component-radius:50%;}
+.account-field input,.account-choices button,.account-profile-grid>div,.account-recommendation,.course-cart-tabs,.direction-related-grid a {--glass-component-radius:14px;}
+/* Use density, not container opacity, for readable typography on complex scenes. */
+.site-nav[data-glass],.site-nav__login {--glass-density:.74;}
+.account-dialog[data-glass],.course-cart-dialog[data-glass],.glass-modal,.glass-menu,[data-glass].glass-menu {--glass-density:.90;}
+.account-field input,.account-choices button,.account-profile-grid>div,.account-recommendation {--glass-density:.76;}
+.program-card[data-glass="white"],.program-card[data-glass="clear"],.direction-page-module[data-glass],.courses-help {--glass-density:.43;}
+.site-background .courses-directions .specialty-card--direction[data-glass] {--glass-density:.44;--glass-component-radius:8px 15px 15px 15px;}
+/* Preserve the small folder tab and thematic optical tint; keep the front pane neutral. */
+.site-background .courses-directions .specialty-card--direction[data-glass]::before {
+  background:linear-gradient(135deg,rgba(255,255,255,.95),var(--direction-tint))!important;
+  border-color:rgba(255,255,255,.65)!important;
+}
+.site-background .courses-directions .specialty-card--direction[data-glass]::after {
+  content:"";display:block;position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(138deg,rgba(255,255,255,.50),transparent 24%,transparent 85%,rgba(255,255,255,.13));
+}
+.site-background .courses-directions .specialty-card--direction[data-glass] .specialty-content {position:relative;z-index:1;}
+/* Separate optical reflections from content: no opacity on the container. */
+:is(.program-card[data-glass],.direction-page-module[data-glass],.direction-support[data-glass],.about-course-banner[data-glass],.glass-card,.bento-card,.faq-item) {position:relative;}
+:is(.program-card[data-glass],.direction-page-module[data-glass],.direction-support[data-glass],.about-course-banner[data-glass],.glass-card,.bento-card,.faq-item)::after {
+  content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.31),transparent 22%,transparent 76%,rgba(255,255,255,.09));
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.23);
+}
+.program-card[data-glass]::after {z-index:2;}
+/* Maintain existing program images; remove the old decorative background only. */
+.program-card--custom[data-glass]::before {background:none!important;}
+.site-background .courses-intro .program-card[data-glass="black"] :is(.program-name,.program-label,.program-description,.program-footer strong) {color:#FFFFFF!important;}
+.site-background .courses-intro .program-card[data-glass="black"] .program-index {color:#FFB58E!important;}
+.site-background .courses-intro .program-card[data-glass="white"] :is(.program-name,.program-label,.program-description,.program-footer strong),
+.site-background .courses-intro .program-card[data-glass="clear"] :is(.program-name,.program-label,.program-description,.program-footer strong) {color:#111111!important;}
+.site-background .courses-intro .program-card[data-glass="black"] .course-action[data-glass="black"] {--glass-fill:rgba(17,17,17,.85);}
+.site-background .direction-page--gallery .direction-support[data-glass="black"] :is(h2,p),
+.site-background.direction-page--gallery .direction-support[data-glass="black"] :is(h2,p,.direction-support-copy>p:not(.direction-support-label)),
+.site-background.direction-page--gallery .creative-bundle-offer[data-glass="black"] :is(.creative-bundle-caption,.creative-bundle-price strong,.creative-bundle-price del,.creative-bundle-saving),
+.about-course-banner[data-glass="black"] :is(p,h2,h3) {color:#FFFFFF!important;}
+/* Navigation is a shared optical pill, including on thematic pages. */
+.site-background .site-nav[data-glass] {
+  padding:8px 14px;gap:clamp(10px,1.3vw,20px);max-width:100%;min-width:0;
+}
+.site-background .site-nav .site-nav__item {color:#111111!important;}
+.site-background .site-nav .site-nav__item[aria-current="page"] {color:#A93800!important;}
+.site-background .site-nav .site-nav__item:not(:disabled):hover {color:#A93800!important;transform:none;}
+.site-background .site-nav .site-nav__login {border-color:rgba(255,85,0,.35)!important;}
+.site-background .site-header--direction .direction-back {color:#111111!important;}
+/* Keep all original actions and states; brand orange for primary action. */
+.account-panel {--account-accent:var(--multum-orange);--account-ink:#A93800;}
+.account-dialog .account-link,.account-dialog .account-recommendation>span,.account-dialog .account-line>span,
+.course-cart-dialog :is(.custom-price strong,.custom-cart-more,.custom-cart-savings,.custom-cart-confirmed a) {color:#A93800!important;}
+.account-dialog .account-choices button[aria-pressed="true"] {--glass-fill:rgba(255,85,0,.16);--glass-density:.25;--glass-border:#FF5500;}
+.course-cart-badge,.custom-cart-progress span {background:#FF5500!important;color:#111111!important;}
+/* Gallery pictures and GIF are content, not glass: no blur, filter or transform overrides. */
+.portfolio-arc-controls>button[data-glass],.creative-carousel-button[data-glass],.course-cart-trigger[data-glass] {--glass-density:.45;}
+.portfolio-arc-controls>button[data-glass] {transform:none!important;}
+:is(.portfolio-arc-controls>button,.creative-carousel-button)[data-glass] svg {stroke:currentColor;}
+/* Interaction changes light/shadow, not layout. */
+@media(hover:hover) and (pointer:fine) {
+  :is([data-glass="white"],.glass--white,.site-nav__login,.account-choices button,.account-field input,.account-profile-grid>div,.account-recommendation,.course-cart-tabs,.course-cart-tabs button[aria-pressed='true'],.direction-related-grid a,.portfolio-link,.courses-help,.glass-card,.glass-modal,.glass-menu,.glass-header,.bento-card,.faq-item,[data-glass="black"],.glass--black,.glass-card--contrast,.button--contrast,[data-glass="orange"],.glass--orange,.button--primary,.glass-button--primary,[data-glass="clear"],.glass--clear,.glass-card--clear,.glass-button--clear):is(button,a):not(:disabled):not([aria-disabled="true"]):hover {
+    box-shadow:var(--glass-hover-shadow)!important;border-color:rgba(255,255,255,.65)!important;
+  }
+  :is(.program-card[data-glass],.direction-page-module[data-glass],.direction-support[data-glass],.glass-card,.bento-card):hover {box-shadow:var(--glass-hover-shadow)!important;}
+  .site-background .courses-directions .specialty-grid--directions .specialty-card--direction[data-glass]:hover {transform:none!important;}
+  :is(button,a)[data-glass="orange"]:not(:disabled):hover {--glass-fill:rgba(255,85,0,.88);}
+}
+:is(button,a)[data-glass]:not(:disabled):focus-visible,.site-nav__item:focus-visible,.account-field input:focus-visible {
+  outline:2px solid #A93800!important;outline-offset:3px;
+}
+:is(button,a)[data-glass]:not(:disabled):active {transform:scale(.98);}
+:is(button,a)[data-glass]:disabled,[data-glass][aria-disabled="true"] {opacity:1;cursor:not-allowed;--glass-fill:#E3E1DF;--glass-ink:#625F5D;--glass-density:0;box-shadow:none!important;}
+/* Reusable aliases for new dropdowns, bento cards and dialogs. */
+.glass-menu,.glass-modal {max-width:100%;min-width:0;}
+.glass-header,.glass-card,.bento-card,.faq-item {min-width:0;max-width:100%;}
+/* A solid, material-matched fallback rather than unreadable transparency. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  :is([data-glass="white"],.glass--white,.site-nav__login,.account-choices button,.account-field input,.account-profile-grid>div,.account-recommendation,.course-cart-tabs,.course-cart-tabs button[aria-pressed='true'],.direction-related-grid a,.portfolio-link,.courses-help,.glass-card,.glass-modal,.glass-menu,.glass-header,.bento-card,.faq-item,[data-glass="black"],.glass--black,.glass-card--contrast,.button--contrast,[data-glass="orange"],.glass--orange,.button--primary,.glass-button--primary,[data-glass="clear"],.glass--clear,.glass-card--clear,.glass-button--clear) {background-color:var(--glass-fallback)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+}
+@media(max-width:650px) {
+  :root {--glass-blur:12px;--glass-radius:23px;--glass-shadow:0 5px 20px rgba(0,0,0,.075),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.1);}
+  .site-background .site-nav[data-glass] {padding:7px 9px;gap:4px 10px;flex-wrap:wrap;}
+  .site-background .site-nav .site-nav__item {font-size:10px;}
+  .site-background .site-header--direction .site-nav[data-glass] {width:100%;}
+  .account-dialog[data-glass],.course-cart-dialog[data-glass] {--glass-radius:23px;}
+  /* Avoid expensive nested blur on small, repeated controls. */
+  .account-field input,.account-choices button,.account-profile-grid>div,.account-recommendation,.course-cart-tabs button[aria-pressed="true"] {-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  :is([data-glass="white"],.glass--white,.site-nav__login,.account-choices button,.account-field input,.account-profile-grid>div,.account-recommendation,.course-cart-tabs,.course-cart-tabs button[aria-pressed='true'],.direction-related-grid a,.portfolio-link,.courses-help,.glass-card,.glass-modal,.glass-menu,.glass-header,.bento-card,.faq-item,[data-glass="black"],.glass--black,.glass-card--contrast,.button--contrast,[data-glass="orange"],.glass--orange,.button--primary,.glass-button--primary,[data-glass="clear"],.glass--clear,.glass-card--clear,.glass-button--clear) {transition:none!important;}
+  :is(button,a)[data-glass]:not(:disabled):active {transform:none!important;}
+}

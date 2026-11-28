@@ -18,7 +18,7 @@ export default function AboutContent({ embedded = false }: { embedded?: boolean 
           <p className="about-lead">Курс можно выбрать по своему опыту и интересам.</p>
           <div className="about-hero-actions">
             <a className="about-scroll" href="#approach">Наш подход к обучению</a>
-            <a className="button button--glass founders-cta" href="/courses/">Выбрать обучение</a>
+            <a className="button button--glass founders-cta" data-glass="white" href="/courses/">Выбрать обучение</a>
           </div>
         </div>
       </section>
@@ -34,11 +34,11 @@ export default function AboutContent({ embedded = false }: { embedded?: boolean 
             <p>Выбираем задачи по направлению: от создания контента до разработки цифровых продуктов.</p>
           </div>
         </div>
-        <div className="about-course-banner">
+        <div className="about-course-banner" data-glass="black">
           <div className="about-course-banner__copy">
             <p className="about-course-banner__title">Выберите программу или отдельный курс.</p>
           </div>
-          <a className="about-course-banner__button" href="/courses/">Выбрать обучение</a>
+          <a className="about-course-banner__button" data-glass="orange" href="/courses/">Выбрать обучение</a>
         </div>
       </section>
 
