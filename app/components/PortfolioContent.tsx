@@ -23,17 +23,24 @@ const portfolioAssets = [
 ] as const;
 
 export default function PortfolioContent({ standalone = false }: { standalone?: boolean }) {
+  const legacyThemes = ["digital","design","architecture","beauty","motion","portrait","portrait","design","fashion","digital","fashion","digital","animals","motion","motion"];
   const existingCards = portfolioAssets.filter(([file])=>existsSync(join(process.cwd(),"public","images",file)))
-    .map(([file,title,category])=>({src:"/images/"+encodeURIComponent(file),title,category,moving:file.endsWith(".gif")}));
+    .map(([file,title,category])=>({src:"/images/"+encodeURIComponent(file),title,category,theme:legacyThemes[portfolioAssets.findIndex(row=>row[0]===file)]||category,featured:false,moving:file.endsWith(".gif")}));
   // Only render assets present in the deployment. Missing uploads never break the page.
   const uploads = uploadedPortfolioAssets.flatMap(({file,title,category,featured})=> {
     const directory = existsSync(join(process.cwd(),"public","images","multum-portfolio-upload",file)) ? "multum-portfolio-upload/" : "";
     if (!existsSync(join(process.cwd(),"public","images",directory,file))) return [];
-    return [{src:"/images/"+directory+encodeURIComponent(file),title,category,featured,moving:false}];
+    return [{src:"/images/"+directory+encodeURIComponent(file),title,category,featured,theme:file==="multum-work-drinks-05.webp"?"art":file.match(/^multum-work-(.+)-\d+\.webp$/)?.[1]||category,moving:false}];
   });
   const featured = uploads.filter(card=>card.featured);
-  const cards = [...uploads,...existingCards];
-  const showcase = featured.length ? featured : existingCards;
+  const order=["automotive","beauty","architecture","fashion","electronics","drinks","art","jewelry","interiors","portrait","animals","digital","motion","design"];
+  const groups=order.map(theme=>[...uploads,...existingCards].filter(card=>card.theme===theme));
+  const cards:typeof existingCards=[];
+  for(let i=0;i<Math.max(0,...groups.map(group=>group.length));i++){
+    const rotated=[...groups.slice(i%groups.length),...groups.slice(0,i%groups.length)];
+    for(const group of rotated)if(group[i])cards.push(group[i]);
+  }
+  const showcase = featured.length ? order.flatMap(theme=>featured.filter(card=>card.theme===theme)) : existingCards;
   return <section id="portfolio" className={"portfolio-section portfolio-section--live"+(standalone?" portfolio-section--standalone":"")} aria-labelledby="portfolio-title">
       <PortfolioCarousel cards={showcase} standalone={standalone}/>
       {standalone && <PortfolioGallery cards={cards}/>}

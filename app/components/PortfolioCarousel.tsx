@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-type Card={src:string;title:string;moving:boolean};
+type Card={src:string;title:string;moving:boolean;theme:string};
 const durations=[54,63,58,69,60];
 const phases=[.12,.43,.23,.58,.34];
 export default function PortfolioCarousel({cards,standalone=false}:{cards:Card[];standalone?:boolean}) {
@@ -9,29 +9,31 @@ export default function PortfolioCarousel({cards,standalone=false}:{cards:Card[]
   const [visible,setVisible]=useState(false);
   const [reduced,setReduced]=useState(false);
   const [hidden,setHidden]=useState(false);
+  const [compact,setCompact]=useState(false);
   const root=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     const node=root.current;if(!node)return;
     const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync=()=>setReduced(preference.matches);
+    const mobile=window.matchMedia("(max-width: 800px)");
+    const sync=()=>{setReduced(preference.matches);setCompact(mobile.matches);};
     const syncHidden=()=>setHidden(document.hidden);
     sync();syncHidden();
-    preference.addEventListener("change",sync);
+    preference.addEventListener("change",sync);mobile.addEventListener("change",sync);
     document.addEventListener("visibilitychange",syncHidden);
     const observer=new IntersectionObserver(entries=>setVisible(entries.some(entry=>entry.isIntersecting)),{rootMargin:"80px"});
     observer.observe(node);
-    return()=>{observer.disconnect();preference.removeEventListener("change",sync);document.removeEventListener("visibilitychange",syncHidden);};
+    return()=>{observer.disconnect();preference.removeEventListener("change",sync);mobile.removeEventListener("change",sync);document.removeEventListener("visibilitychange",syncHidden);};
   },[]);
   const stills=cards.filter(card=>!card.moving);
   const Heading=standalone?"h1":"h2";
-  const lanes=Array.from({length:5},(_,lane)=>Array.from({length:6},(_,i)=>stills[(lane*2+i*5)%stills.length]).filter(Boolean));
+  const lanes=Array.from({length:compact?3:5},(_,lane)=>Array.from({length:compact?4:6},(_,i)=>stills[(lane+i*(compact?3:5))%stills.length]).filter(Boolean));
   const running=!paused&&!reduced&&visible&&!hidden;
   return <div className="portfolio-live-hero" ref={root} data-running={running?"true":"false"}>
     <div className="portfolio-live-wall" aria-hidden="true">
       {lanes.map((lane,index)=><div className="portfolio-live-lane" key={index} style={{"--lane-duration":durations[index]+"s","--lane-delay":(-durations[index]*phases[index])+"s"} as CSSProperties}>
         <div className="portfolio-live-track">
           {[0,1].map(copy=><div className="portfolio-live-group" key={copy}>
-            {lane.map((card,i)=><a key={card.src+"-"+i} className="portfolio-live-tile" href={card.src} target="_blank" rel="noopener noreferrer" tabIndex={-1} title={card.title}>
+            {lane.map((card,i)=><a key={card.src+"-"+i} className="portfolio-live-tile" href={"/portfolio/?collection="+encodeURIComponent(card.theme)+"#all-projects"} tabIndex={-1} title={card.title}>
               <img src={card.src} alt="" draggable={false} decoding="async" loading="lazy"/>
               <span>{card.title}</span>
             </a>)}
