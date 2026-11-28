@@ -9,6 +9,7 @@ import './portfolio-editorial.css';
 import './portfolio-gallery.css';
 import './account.css';
 import './mobile-and-collections.css';
+import './services.css';
 import SpatialMotion from './components/SpatialMotion';
 import { AccountProvider } from './components/Account';
 import { CourseCartProvider } from './components/CourseCart';

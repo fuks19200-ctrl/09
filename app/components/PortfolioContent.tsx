@@ -35,7 +35,7 @@ export default function PortfolioContent({ standalone = false }: { standalone?: 
   const featured = uploads.filter(card=>card.featured);
   const order=["automotive","beauty","architecture","fashion","electronics","drinks","art","jewelry","interiors","portrait","animals","digital","motion","design"];
   const groups=order.map(theme=>[...uploads,...existingCards].filter(card=>card.theme===theme));
-  const cards:typeof existingCards=[];
+  const cards:Array<(typeof groups)[number][number]>=[];
   for(let i=0;i<Math.max(0,...groups.map(group=>group.length));i++){
     const rotated=[...groups.slice(i%groups.length),...groups.slice(0,i%groups.length)];
     for(const group of rotated)if(group[i])cards.push(group[i]);

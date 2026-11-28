@@ -1,5 +1,5 @@
-import type {Metadata} from "next";
+import type { Metadata } from "next";
 import SiteNav from "../components/SiteNav";
-import {contact} from "../data/courses";
-export const metadata:Metadata={title:"Услуги | MULTUM AI",description:"AI-визуалы и цифровые продукты MULTUM AI."};
-export default function ServicesPage(){return <main className="site-background services-page"><SiteNav active="services"/><section className="services-intro"><p className="portfolio-gallery-kicker">MULTUM AI / SERVICES</p><h1>Идеи. <em>Результаты.</em></h1><p>Создаём визуальные и цифровые проекты с помощью искусственного интеллекта.</p><div className="services-price-panel"><h2>Услуги и стоимость</h2><p>Прейскурант готовится к публикации. Для обсуждения проекта свяжитесь с нами.</p><a href={contact} data-glass="orange" className="portfolio-live-cta">Обсудить проект ↗</a></div><a href="/portfolio/#all-projects" data-glass="white" className="portfolio-live-cta">Посмотреть работы ↗</a></section></main>}
+import ServicesCatalog from "../components/ServicesCatalog";
+export const metadata:Metadata={title:"Услуги и цены | MULTUM AI",description:"AI-визуалы, дизайн, видео, сайты, агенты и автоматизация. Стартовые цены на услуги MULTUM AI."};
+export default function ServicesPage(){return <main className="site-background services-page"><SiteNav active="services"/><ServicesCatalog/></main>}
