@@ -53,3 +53,5 @@
 .services-order-actions button{min-height:44px;padding:10px 14px;font-size:12px;}
 @media(max-width:1000px){.services-price-list{grid-template-columns:1fr;}.site-background .services-group-card{flex-basis:min(250px,calc((100% - 28px)/3));}}
 @media(max-width:800px){.services-catalog{padding-top:94px;}.services-cover{grid-template-columns:1fr;gap:20px;min-height:0;}.services-cover h1{font-size:clamp(42px,10vw,74px);}.services-cover-art{aspect-ratio:1.6;}.site-background .services-group-card{flex-basis:min(230px,68%);}.services-section-head h2{font-size:clamp(25px,6vw,36px);}.services-toolbar{flex-wrap:wrap;}.services-search{flex-basis:100%;}.services-sort{flex:1;}.services-price-row{padding:13px 12px;gap:8px;}.services-row-action{flex-direction:column;gap:6px;align-items:flex-end;}.services-row-action strong{font-size:12px;}.services-price-row h3{font-size:14px;}.services-price-row p{font-size:11px;}.services-cover-actions .portfolio-live-cta{min-height:48px;}.services-order-dialog{padding:18px;}}
+
+.services-catalog .services-more[data-glass]{display:block;margin:18px auto 0;padding:12px 24px;min-height:46px;font-size:14px;--glass-fill:#fff;--glass-density:0;}

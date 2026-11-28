@@ -36,9 +36,14 @@ export default function PortfolioContent({ standalone = false }: { standalone?: 
   const order=["automotive","beauty","architecture","fashion","electronics","drinks","art","jewelry","interiors","portrait","animals","digital","motion","design"];
   const groups=order.map(theme=>[...uploads,...existingCards].filter(card=>card.theme===theme));
   const cards:Array<(typeof groups)[number][number]>=[];
-  for(let i=0;i<Math.max(0,...groups.map(group=>group.length));i++){
-    const rotated=[...groups.slice(i%groups.length),...groups.slice(0,i%groups.length)];
-    for(const group of rotated)if(group[i])cards.push(group[i]);
+  // Interleave themes until exhausted. Prefer a different theme to the last
+  // two whenever possible, including the final items of longer collections.
+  const remaining=groups.map(group=>[...group]);
+  while(remaining.some(group=>group.length)){
+    const recent=cards.slice(-2).map(card=>card.theme);
+    const candidates=remaining.filter(group=>group.length).sort((a,b)=>b.length-a.length);
+    const group=candidates.find(g=>!recent.includes(g[0].theme))||candidates.find(g=>g[0].theme!==recent[recent.length-1])||candidates[0];
+    const item=group.shift();if(item)cards.push(item);
   }
   const showcase = featured.length ? order.flatMap(theme=>featured.filter(card=>card.theme===theme)) : existingCards;
   return <section id="portfolio" className={"portfolio-section portfolio-section--live"+(standalone?" portfolio-section--standalone":"")} aria-labelledby="portfolio-title">

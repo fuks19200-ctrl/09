@@ -26,7 +26,14 @@ export default function PortfolioCarousel({cards,standalone=false}:{cards:Card[]
   },[]);
   const stills=cards.filter(card=>!card.moving);
   const Heading=standalone?"h1":"h2";
-  const lanes=Array.from({length:compact?3:5},(_,lane)=>Array.from({length:compact?4:6},(_,i)=>stills[(lane+i*(compact?3:5))%stills.length]).filter(Boolean));
+  const laneCount=Math.max(1,Math.min(compact?3:5,stills.length));
+  // Keep each photograph exclusive to its own column. Duplicate sequences only
+  // vertically for the seamless loop, never across neighbouring columns.
+  const lanes=Array.from({length:laneCount},(_,lane)=>{
+    const unique=stills.filter((_,i)=>i%laneCount===lane);
+    const minTiles=compact?5:5;
+    return Array.from({length:unique.length*Math.max(1,Math.ceil(minTiles/Math.max(1,unique.length)))},(_,i)=>unique[i]).filter(Boolean);
+  });
   const running=!paused&&!reduced&&visible&&!hidden;
   return <div className="portfolio-live-hero" ref={root} data-running={running?"true":"false"}>
     <div className="portfolio-live-wall" aria-hidden="true">
