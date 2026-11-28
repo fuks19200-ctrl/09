@@ -26,8 +26,11 @@ export default function PortfolioContent({ standalone = false }: { standalone?: 
   const existingCards = portfolioAssets.filter(([file])=>existsSync(join(process.cwd(),"public","images",file)))
     .map(([file,title,category])=>({src:"/images/"+encodeURIComponent(file),title,category,moving:file.endsWith(".gif")}));
   // Only render assets present in the deployment. Missing uploads never break the page.
-  const uploads = uploadedPortfolioAssets.filter(({file})=>existsSync(join(process.cwd(),"public","images",file)))
-    .map(({file,title,category,featured})=>({src:"/images/"+encodeURIComponent(file),title,category,featured,moving:false}));
+  const uploads = uploadedPortfolioAssets.flatMap(({file,title,category,featured})=> {
+    const directory = existsSync(join(process.cwd(),"public","images","multum-portfolio-upload",file)) ? "multum-portfolio-upload/" : "";
+    if (!existsSync(join(process.cwd(),"public","images",directory,file))) return [];
+    return [{src:"/images/"+directory+encodeURIComponent(file),title,category,featured,moving:false}];
+  });
   const featured = uploads.filter(card=>card.featured);
   const cards = [...uploads,...existingCards];
   const showcase = featured.length ? featured : existingCards;
