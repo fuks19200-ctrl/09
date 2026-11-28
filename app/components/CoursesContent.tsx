@@ -17,7 +17,7 @@ export default function CoursesContent({ embedded = false }: { embedded?: boolea
             <a className="creative-manifesto__primary" data-glass="orange" href="#programs">Выбрать курс</a>
           </div>
         </div>
-        <div className="creative-philosophy-image creative-manifesto__portrait" aria-hidden="true" />
+        <div className="creative-philosophy-image creative-manifesto__portrait" data-spatial-art="" aria-hidden="true" />
         <section className="creative-philosophy" id="philosophy" aria-labelledby="philosophy-heading">
           <div className="creative-philosophy-copy">
             <h2 id="philosophy-heading">Технологии меняют мир<br />Мы учим <span>менять его вместе с ними</span></h2>
@@ -32,7 +32,7 @@ export default function CoursesContent({ embedded = false }: { embedded?: boolea
               <h2 id="courses-title" className="courses-programs-title">Программы <span>обучения</span></h2>
               <p className="courses-manifesto-description">Две готовые программы или набор курсов на выбор.</p>
             </header>
-            <div className="program-grid">
+            <div className="program-grid bento-layout">
             {programs.map((program) => (
               <article className={"program-card program-card--" + program.theme} data-glass={program.theme === "ultra" ? "black" : "white"} key={program.name}>
                 <div className="program-card-copy">
@@ -79,7 +79,7 @@ export default function CoursesContent({ embedded = false }: { embedded?: boolea
             </div>
             <p>Пять направлений, десять курсов.</p>
           </header>
-          <div className="specialty-grid specialty-grid--directions">
+          <div className="specialty-grid specialty-grid--directions bento-directions">
             {directions.map((direction) => {
               const modules = courses.filter((course) => direction.modules.includes(course.name));
               return (

@@ -1,0 +1,189 @@
+/* MULTUM brand/layout system. Geometry, material hierarchy and brand tokens.
+   Layer order: atmosphere 0 / optical surfaces 1 / content 2 / navigation 30.
+   Dialogs retain the native top layer. Original portfolio artwork is untouched. */
+:root {
+  --brand-white:#FFFFFF;--brand-orange:#FF5500;--brand-carbon:#111111;
+  --brand-soft-white:#F5F5F5;--brand-pearl:#FAFAFA;--brand-mist:#FFDDC9;
+  --brand-bright-orange:#FF8038;--brand-graphite:#262626;--brand-deep-black:#080808;
+  --layout-max:1540px;--layout-edge:max(4%,calc((100% - var(--layout-max))/2),env(safe-area-inset-left),env(safe-area-inset-right));
+  --layout-gap:clamp(16px,1.6vw,26px);--layout-section-space:clamp(28px,4.5svh,56px);
+  --layout-top:clamp(88px,12svh,114px);--layout-twelve:repeat(12,minmax(0,1fr));
+  --section-heading-size:clamp(30px,3.2vw,48px);
+  --section-heading-leading:1.12;
+  --layer-atmosphere:0;--layer-glass:1;--layer-content:2;--layer-nav:30;
+  --brand-atmosphere:radial-gradient(ellipse at 22% 12%,rgba(255,221,201,.65),transparent 47%),radial-gradient(ellipse at 80% 82%,rgba(255,128,56,.10),transparent 48%),linear-gradient(130deg,#FFFFFF,#FAFAFA 65%,#FFFFFF);
+}
+:root,body:has(main.site-background),main.site-background,.site-background [class*="direction-theme--"],.site-background.courses-page,.site-background.direction-page--gallery[class*="direction-theme--"] {
+  --color-white:var(--brand-white);--color-black:var(--brand-carbon);
+  --color-orange:var(--brand-orange);--color-orange-readable:var(--brand-carbon);
+  --color-green:var(--brand-bright-orange);--color-lavender:var(--brand-mist);
+  --color-text:var(--brand-carbon);--color-surface:var(--brand-white);
+  --color-primary:var(--brand-orange);--color-accent:var(--brand-orange);--color-secondary:var(--brand-graphite);
+  --course-ink:var(--brand-carbon);--course-muted:var(--brand-graphite);
+  --course-accent:var(--brand-orange);--course-action-ink:var(--brand-carbon);
+  --direction-accent:var(--brand-orange);--direction-accent-hover:var(--brand-bright-orange);
+  --direction-primary:var(--brand-orange);--direction-secondary:var(--brand-graphite);
+  --direction-highlight:var(--brand-mist);--direction-text:var(--brand-carbon);
+  --direction-pale:var(--brand-pearl);--direction-tint:var(--brand-mist);--direction-rgb:255,85,0;
+  --section-background:var(--brand-atmosphere);
+  --slide-divider-from-left:linear-gradient(90deg,rgba(255,85,0,.25),transparent);
+  --slide-divider-from-right:linear-gradient(270deg,rgba(255,85,0,.25),transparent);
+}
+html,body {width:100%;min-width:0;max-width:100%;overflow-x:clip;background:var(--brand-white);}
+body:has(main.site-background) {overflow-y:auto;background:transparent;}
+body::before {background:var(--brand-atmosphere);}
+main.site-background:is(.home-page,.about-page,.courses-page,.portfolio-page,.direction-page--gallery) {
+  position:relative;inset:auto;display:block;width:100%;min-width:0;max-width:100%;
+  min-height:100svh;height:auto;padding:0;margin:0;overflow:visible;
+  background:transparent;color:var(--brand-carbon);
+}
+.site-background :is(.home-about,.courses-embedded) {width:100%;max-width:100%;min-width:0;margin:0;padding:0;background:transparent;}
+/* Shared chapter rails: no fixed height or forced clipping of long text. */
+.site-background :is(.home-hero,.about-hero,.about-details,.courses-screen,.portfolio-section,.direction-page-screen),
+.site-background .courses-page > .creative-manifesto--centered,
+.site-background.courses-page > .creative-manifesto--centered {
+  box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:auto;min-height:100svh;
+  padding-inline:var(--layout-edge);padding-block:var(--layout-section-space);margin-inline:0;
+  scroll-margin-top:76px;
+}
+.site-background :is(.courses-container,.about-details-inner,.portfolio-inner),
+.site-background .about-details .about-course-banner,
+.site-background .portfolio-section .portfolio-inner,
+.site-background .creative-manifesto--centered :is(.creative-manifesto__copy,.creative-philosophy) {
+  box-sizing:border-box;width:100%;max-width:var(--layout-max);min-width:0;margin-inline:auto;
+}
+.site-background :is(.courses-program-layout,.creative-direction-layout,.program-grid,.specialty-grid--directions,.portfolio-carousel,.portfolio-arc) {width:100%;min-width:0;max-width:100%;}
+.site-background .home-hero {display:grid;place-items:center;background:transparent;}
+.site-background .about-hero {align-content:center;background:var(--brand-white);}
+.site-background .about-founders-portrait {max-height:calc(100svh - 2 * var(--layout-section-space));object-fit:contain;}
+.site-background .about-details {justify-content:center;gap:var(--layout-gap);background:transparent;}
+.site-background .about-details-inner {grid-template-columns:var(--layout-twelve);column-gap:var(--layout-gap);}
+.site-background .about-details-inner > div {grid-column:3 / -3;min-width:0;}
+.site-background .about-details .about-course-banner {margin-top:clamp(24px,4svh,44px);flex-wrap:wrap;}
+.site-background .courses-intro.courses-screen {display:flex;align-items:center;background:var(--brand-pearl);}
+.site-background .courses-intro .courses-program-layout {gap:var(--layout-gap);align-items:center;}
+.site-background .courses-intro .courses-next {margin-top:clamp(18px,3svh,32px);}
+.site-background .courses-directions.courses-screen {display:flex;align-items:center;background:var(--brand-white);}
+.site-background .courses-page > .creative-manifesto--centered,
+.site-background.courses-page > .creative-manifesto--centered {align-content:center;row-gap:clamp(14px,2.4svh,28px);background:transparent;}
+.site-background .creative-manifesto--centered .creative-manifesto__portrait {width:min(100%,920px,88svh);max-width:100%;min-height:0;aspect-ratio:1.9;}
+.site-background .creative-manifesto--centered .creative-philosophy {min-height:0;height:auto;padding:0;margin:0;}
+.site-background .creative-manifesto--centered .creative-manifesto__actions {margin-top:clamp(12px,2svh,22px);}
+.site-background .portfolio-section {display:flex;align-items:center;--portfolio-layout-max:var(--layout-max);overflow:hidden;background-color:var(--brand-pearl);}
+.site-background .portfolio-section .portfolio-carousel {gap:12px;}
+.site-background .portfolio-section .portfolio-arc {width:100%;max-width:100%;overflow:hidden;}
+.site-background .portfolio-section .portfolio-all-projects {margin-top:14px;}
+.site-background.courses-page:not(.direction-page--gallery) > .creative-manifesto--centered,
+.site-background.portfolio-page .portfolio-section--standalone,
+.site-background.about-page > .about-hero {padding-top:var(--layout-top);}
+.site-background.direction-page--gallery[class*="direction-theme--"] .direction-page-screen {padding-top:var(--layout-top);min-height:100svh;background:transparent;}
+.site-background.direction-page--gallery .creative-direction-layout {column-gap:var(--layout-gap);}
+.site-background :is(.program-card-copy,.direction-module-copy,.about-hero-copy,.about-details-copy,.portfolio-arc-caption) {min-width:0;max-width:100%;}
+/* Consistent floating nav above all chapters, without changing scroll flow. */
+.site-background .site-header:not(.site-header--direction),
+.site-background.direction-page--gallery .site-header--direction {
+  position:fixed;inset:auto;top:max(12px,env(safe-area-inset-top));right:var(--layout-edge);
+  left:auto;width:max-content;max-width:calc(100% - 2 * var(--layout-edge));margin:0;padding:0;z-index:var(--layer-nav);
+}
+.site-background.direction-page--gallery .site-header--direction .direction-back {display:inline-flex;flex:none;background:var(--brand-white);border-radius:999px;padding:8px 12px;}
+.site-background .site-nav[data-glass] {--glass-density:.66;--glass-component-radius:27px;}
+.site-background .site-nav .site-nav__item[aria-current="page"] {color:var(--brand-carbon)!important;background:var(--brand-mist);border-radius:999px;padding-inline:9px;}
+/* Editorial surfaces: intentionally NOT all glass. */
+.site-background .courses-intro .program-card[data-glass="white"] {
+  background-color:var(--brand-white)!important;background-image:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  border-color:rgba(17,17,17,.08)!important;
+}
+.site-background .courses-directions .courses-help {
+  background-color:var(--brand-pearl)!important;background-image:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  padding:18px 22px;border-color:rgba(17,17,17,.08)!important;
+}
+.site-background .courses-directions .specialty-card--direction[data-glass] {--glass-density:.30;}
+.site-background .courses-directions .specialty-card--direction[data-glass]::before {
+  background:linear-gradient(135deg,#FFFFFF,#FFDDC9)!important;
+}
+.site-background .courses-directions .specialty-card--direction[data-glass] {
+  background-image:radial-gradient(ellipse at 100% 0%,rgba(255,85,0,.12),transparent 65%),linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.12))!important;
+}
+.site-background .courses-directions .specialty-card--direction :is(.folder-meta,.direction-card-footer) {color:var(--brand-carbon);}
+.site-background .courses-directions .specialty-card--direction .folder-meta span:last-child {color:var(--brand-orange);}
+.site-background .courses-directions .specialty-card--direction .specialty-content > p {color:var(--brand-graphite);}
+.site-background .direction-page--gallery .direction-page-module,
+.site-background.direction-page--gallery[class*="direction-theme--"] .direction-page-module {--glass-density:.56;}
+.site-background.direction-page--gallery[class*="direction-theme--"] :is(.direction-page-hero h1,.direction-page-hero h1 > span,.direction-module-copy h3,.direction-editorial-kicker,.direction-module-index,.direction-editorial-description,.direction-module-copy p,.direction-page-module-footer,.direction-page-module-footer strong,.direction-related-name,.direction-related-name small,.direction-back) {color:var(--brand-carbon)!important;}
+.site-background.direction-page--gallery[class*="direction-theme--"] :is(.direction-modules-heading h2,.direction-related h2) > span {color:var(--brand-orange)!important;}
+.site-background.direction-page--gallery[class*="direction-theme--"] .direction-editorial-kicker::before {background:var(--brand-orange)!important;}
+.site-background.direction-page--gallery[class*="direction-theme--"] .creative-carousel-card {
+  background:linear-gradient(145deg,#FFFFFF,#FFDDC9);border-color:rgba(255,85,0,.23);
+  box-shadow:0 12px 30px rgba(17,17,17,.09),inset 0 1px 0 rgba(255,255,255,.8);
+}
+.site-background.direction-page--gallery[class*="direction-theme--"] .creative-carousel-card:has(img) {background:var(--brand-white);border-color:rgba(17,17,17,.18);}
+.site-background.direction-page--gallery[class*="direction-theme--"] .creative-carousel-card[data-position="0"] {border-color:var(--brand-bright-orange);}
+.site-background.direction-page--gallery[class*="direction-theme--"] .direction-related-grid a {color:var(--brand-carbon)!important;}
+.site-background.direction-page--gallery[class*="direction-theme--"] .direction-related-grid a svg {color:var(--brand-orange)!important;}
+.site-background.direction-page--gallery[class*="direction-theme--"] .direction-support[data-glass="black"] :is(h2,p),.site-background.direction-page--gallery[class*="direction-theme--"] .creative-bundle-offer[data-glass="black"] :is(p,strong,del) {color:var(--brand-white)!important;}
+.site-background.direction-page--gallery[class*="direction-theme--"] .direction-support[data-glass="black"] .direction-support-label {color:var(--brand-mist)!important;}
+.site-background .portfolio-arc-progress button[aria-current="true"]::after {background:var(--brand-orange);}
+.site-background .portfolio-section .portfolio-arc-full {color:var(--brand-carbon);}
+.site-background .portfolio-section .portfolio-heading #portfolio-title span {color:var(--brand-orange);}
+.site-background .about-hero-copy #about-title em {color:var(--brand-orange);}
+.site-background :is(.about-byline,.about-lead,.about-details-copy p,.program-description,.courses-manifesto-description,.directions-heading>p) {color:var(--brand-graphite);}
+.site-background .courses-intro .program-card[data-glass="black"] .program-description {color:var(--brand-white)!important;}
+.site-background :is(.about-eyebrow,.courses-kicker,.portfolio-eyebrow) {color:var(--brand-graphite);}
+.site-background .about-scroll {color:var(--brand-carbon);}
+.site-background .portfolio-card-caption {background:linear-gradient(0deg,rgba(8,8,8,.94),rgba(17,17,17,.64) 54%,transparent);color:var(--brand-white);}
+.site-background .portfolio-card-caption small {color:var(--brand-bright-orange);}
+.account-dialog .account-link,.account-dialog .account-recommendation>span,.account-dialog .account-line>span,.course-cart-dialog :is(.custom-price strong,.custom-cart-more,.custom-cart-savings,.custom-cart-confirmed a) {color:var(--brand-carbon)!important;}
+/* Bento uses the current image cards, no new content or fake features. */
+@media(min-width:1051px) {
+ .site-background .courses-intro .bento-layout {grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--layout-gap);align-items:stretch;}
+ .site-background .courses-intro .bento-layout .program-card:not(.program-card--custom) .program-card-media {height:clamp(110px,21svh,220px);}
+ .site-background .courses-intro .bento-layout .program-card--custom .program-card-media {height:clamp(105px,19svh,200px);aspect-ratio:auto;}
+ .site-background .courses-intro .bento-layout .program-card-copy {padding:clamp(14px,1.5vw,22px);}
+ .site-background .courses-directions .bento-directions {grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--layout-gap);padding-top:14px;}
+ .site-background .courses-directions .bento-directions .specialty-card--direction:nth-child(n) {grid-column:span 2;min-height:158px;}
+ .site-background .courses-directions .bento-directions .specialty-card--direction:nth-child(n+4) {grid-column:span 3;}
+}
+@media(min-width:801px) {
+ .site-background .portfolio-section .portfolio-arc {height:clamp(220px,calc(100svh - 270px),460px);}
+ .site-background .portfolio-section .portfolio-arc .portfolio-arc-card {width:min(12.5%,178px,calc((100svh - 240px)*.43));}
+ .site-background .portfolio-section .portfolio-arc .portfolio-arc-card[data-position="-3"] {--arc-left:10.5%;}
+ .site-background .portfolio-section .portfolio-arc .portfolio-arc-card[data-position="3"] {--arc-left:89.5%;}
+}
+/* Image-only parallax: layout and carousel hit areas remain unchanged. */
+.site-background [data-spatial-art] {background-position:center calc(43% + var(--art-shift,0px));}
+@media(prefers-reduced-motion:no-preference) {
+ html:has(main.site-background) {scroll-behavior:smooth;}
+}
+@media(max-width:950px) {
+ .site-background .about-details-inner {grid-template-columns:minmax(0,1fr);}
+ .site-background .about-details-inner>div {grid-column:1;}
+ .site-background .about-founders-portrait {max-height:54svh;}
+}
+@media(max-width:800px) {
+ :root {--layout-edge:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));--layout-gap:16px;--layout-top:116px;--layout-section-space:36px;}
+ .site-background :is(.about-hero,.about-details,.courses-screen,.portfolio-section,.direction-page-screen),
+ .site-background .courses-page > .creative-manifesto--centered,
+ .site-background.courses-page > .creative-manifesto--centered {min-height:0;scroll-margin-top:100px;}
+ .site-background .site-header:not(.site-header--direction),.site-background.direction-page--gallery .site-header--direction {left:var(--layout-edge);right:var(--layout-edge);width:auto;max-width:none;}
+ .site-background .site-nav[data-glass] {width:100%;justify-content:center;}
+ .site-background.direction-page--gallery[class*="direction-theme--"] .direction-page-screen {min-height:100svh;padding-top:var(--layout-top);}
+ .site-background .creative-manifesto--centered .creative-manifesto__portrait {width:100%;aspect-ratio:1.9;}
+ .site-background .courses-intro.courses-screen,.site-background .courses-directions.courses-screen {display:block;}
+ .site-background .portfolio-section {display:block;}
+ .site-background .about-details .about-course-banner {margin-top:24px;}
+}
+@media(max-width:650px) {
+ .site-background .courses-intro .program-grid {grid-template-columns:minmax(0,1fr);}
+ .site-background .courses-intro .program-card--custom .program-card-copy {grid-row:1;}
+ .site-background .courses-intro .program-card--custom .program-card-media {grid-row:2;}
+ .site-background .creative-manifesto--centered .creative-manifesto__copy #manifesto-title {font-size:clamp(24px,6.2vw,34px);}
+ .site-background .portfolio-section .portfolio-arc {height:clamp(230px,75vw,365px);}
+}
+@media(prefers-reduced-motion:reduce) {
+ html:has(main.site-background) {scroll-behavior:auto;}
+ .site-background [data-spatial-art] {background-position:center 43%;}
+}
+
+@media(max-width:800px){.site-background.direction-page--gallery .site-header--direction{justify-content:flex-start;gap:5px;}.site-background.direction-page--gallery .site-header--direction .direction-back{font-size:11px;min-height:24px;padding:4px 9px;}.site-background.direction-page--gallery[class*="direction-theme--"] .direction-page-screen{padding-top:150px;}}

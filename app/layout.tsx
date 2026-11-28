@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Montserrat } from 'next/font/google';
 import './globals.css';
 import './liquid-glass.css';
+import './brand-layout.css';
+import SpatialMotion from './components/SpatialMotion';
 import { AccountProvider } from './components/Account';
 import { CourseCartProvider } from './components/CourseCart';
 
@@ -11,5 +13,5 @@ export const metadata: Metadata = { title: 'MULTUM AI', description: 'Школа
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', colorScheme: 'light' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ru"><body className={`${montserrat.variable} ${montserrat.className}`}><CourseCartProvider><AccountProvider>{children}</AccountProvider></CourseCartProvider></body></html>;
+  return <html lang="ru"><body className={`${montserrat.variable} ${montserrat.className}`}><CourseCartProvider><AccountProvider><SpatialMotion />{children}</AccountProvider></CourseCartProvider></body></html>;
 }
