@@ -55,3 +55,47 @@ main.site-background.home-page .home-hero--editorial {background:#FAFAFA!importa
 @media(prefers-contrast:more) {
   main.site-background:not(.home-page),.site-background.home-page .ribbon-flow {background-image:none!important;background-color:#FFFFFF!important;}
 }
+
+
+/* Scroll-linked optical reveal. The ribbon image remains anchored to the
+   full page; only a soft white gradient over the decoration moves.
+   No transforms on text, photos, interactive elements or layout. */
+@media (prefers-reduced-motion: no-preference) and (prefers-contrast: no-preference) {
+  main.site-background:not(.home-page)[data-ribbon-motion],
+  .site-background.home-page .ribbon-flow[data-ribbon-motion] {
+    background-image:
+      linear-gradient(to bottom,
+        #FFFFFF var(--ribbon-view-start),
+        rgba(255,255,255,.92) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .07),
+        rgba(255,255,255,.30) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .23),
+        rgba(255,255,255,0) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .40),
+        rgba(255,255,255,0) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .65),
+        rgba(255,255,255,.30) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .79),
+        rgba(255,255,255,.92) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .94),
+        #FFFFFF calc(var(--ribbon-view-start) + var(--ribbon-view-height))
+      ),
+      var(--ribbon-asset)!important;
+    background-size:100% 100%,var(--ribbon-scale)!important;
+    background-position:center top,center top!important;
+    background-repeat:no-repeat,repeat-y!important;
+    background-attachment:scroll,scroll!important;
+  }
+}
+/* Smaller screens keep a wider fully visible central area. No animated
+   backdrop filters or independent animation loops. */
+@media (max-width:800px) and (prefers-reduced-motion:no-preference) and (prefers-contrast:no-preference) {
+  main.site-background:not(.home-page)[data-ribbon-motion],
+  .site-background.home-page .ribbon-flow[data-ribbon-motion] {
+    background-image:
+      linear-gradient(to bottom,
+        #FFFFFF var(--ribbon-view-start),
+        rgba(255,255,255,.55) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .12),
+        rgba(255,255,255,0) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .28),
+        rgba(255,255,255,0) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .73),
+        rgba(255,255,255,.55) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .89),
+        #FFFFFF calc(var(--ribbon-view-start) + var(--ribbon-view-height))
+      ),
+      var(--ribbon-asset)!important;
+  }
+}
+/* Without script or with reduced motion, retain the existing static ribbons. */
