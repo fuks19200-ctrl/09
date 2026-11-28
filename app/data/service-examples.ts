@@ -20,6 +20,26 @@ export const serviceExamples:Record<string,ServiceExample[]> = {
       "title": "Рекламная концепция",
       "service": "Визуальная концепция кампании",
       "image": "/images/multum-portfolio-upload/multum-work-automotive-02.webp"
+    },
+    {
+      "title": "Автомобильная съёмка",
+      "service": "Предметная нейрофотография",
+      "image": "/images/multum-portfolio-upload/multum-work-automotive-03.webp"
+    },
+    {
+      "title": "Ювелирная съёмка",
+      "service": "Предметная нейрофотография",
+      "image": "/images/multum-portfolio-upload/multum-work-jewelry-07.webp"
+    },
+    {
+      "title": "Интерьерная концепция",
+      "service": "Генерация изображения",
+      "image": "/images/multum-portfolio-upload/multum-work-interiors-04.webp"
+    },
+    {
+      "title": "Креатив для бренда",
+      "service": "Фотосессия для бренда",
+      "image": "/images/multum-portfolio-upload/multum-work-drinks-01.webp"
     }
   ],
   "design": [
