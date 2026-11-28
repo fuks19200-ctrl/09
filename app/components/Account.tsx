@@ -36,6 +36,8 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const [client,setClient]=useState<SupabaseClient|null>(null);
   const [user,setUser]=useState<User|null>(null);
   const [screen,setScreen]=useState<Screen>("login");
+  const [accountTab,setAccountTab]=useState<"profile"|"recommendations"|"purchases"|"basket">("profile");
+  const accountBody=useRef<HTMLDivElement>(null);
   const [answers,setAnswers]=useState<Answers>({});
   const [step,setStep]=useState(0);
   const [hydrated,setHydrated]=useState(false);
@@ -79,7 +81,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const profile=sanitizeAnswers(user?.user_metadata?.multum_profile);
   const current=questions[step];
   const value=answers[current.key];
-  function open(){change(user?"account":"login");show();}
+  function open(){setAccountTab("profile");change(user?"account":"login");show();}
   function begin(edit=false){setEditing(edit);if(edit){setAnswers(profile);setStep(0);}change("questions");}
   function update(v:string|string[]){setAnswers(prev=>({...prev,[current.key]:v}));}
   async function advance(){
@@ -127,6 +129,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
     finally{setBusy(false);}
   }
   async function signOut(){if(!client)return;setBusy(true);try{const {error}=await client.auth.signOut();if(error)throw error;setUser(null);setAnswers({});setStep(0);setPurchases([]);try{sessionStorage.removeItem(draftKey);}catch{}change("login");}catch{setNotice("Не удалось выйти. Повторите попытку.");}finally{setBusy(false);}}
+  useEffect(()=>{if(accountBody.current)accountBody.current.scrollTop=0;},[screen,accountTab]);
   const isQuestion=screen==="questions";
   const isProfile=screen==="account"||screen==="preview";
   const displayProfile=screen==="preview"?sanitizeAnswers(answers):profile;
@@ -135,7 +138,8 @@ export function AccountProvider({children}:{children:ReactNode}) {
   return <AccountContext.Provider value={{open,user}}>{children}
     <dialog ref={dialog} className={"account-dialog"+(isProfile?" account-dialog--wide":"")} data-glass="white" aria-labelledby="account-title" onClose={()=>setPassword("")} onClick={e=>{if(e.target===e.currentTarget)close();}}>
       <div className="account-panel">
-        <div className="account-header"><span>MULTUM AI</span><button type="button" onClick={close} className="account-close" data-glass="white" aria-label="Закрыть">×</button></div>
+        <div className="account-header"><span className="account-wordmark">MULTUM <em>AI</em></span><button type="button" onClick={close} className="account-close" data-glass="white" aria-label="Закрыть">×</button></div>
+        <div className="account-body" ref={accountBody}>
         {isQuestion?<><div className="account-step"><span>Ваш профиль</span><span>{step+1} / {questions.length}</span></div><progress max={questions.length} value={step+1}/><h2 id="account-title">{current.title}</h2>
           {current.hint&&<p className="account-muted">{current.hint}</p>}
           {current.kind==="choice"||current.kind==="multiple"?<div className="account-choices">{current.options?.map(option=>{
@@ -144,13 +148,20 @@ export function AccountProvider({children}:{children:ReactNode}) {
           })}</div>:<label className="account-field"><span>{current.kind==="number"?"Возраст":"Ваш ответ"}</span><input key={current.key} type={current.kind==="number"?"number":"text"} min={current.kind==="number"?1:undefined} max={current.kind==="number"?120:undefined} maxLength={current.key==="firstName"||current.key==="lastName"?80:500} value={typeof value==="string"?value:""} onChange={e=>update(e.target.value)} placeholder={current.hint||"Введите ответ"}/></label>}
           <div className="account-controls"><button type="button" className="account-secondary" data-glass="white" disabled={busy} onClick={()=>step>0?(setStep(step-1),setNotice("")):change(editing?"account":"login")}>Назад</button><button type="button" className="account-primary" data-glass="orange" disabled={busy||!(Array.isArray(value)?value.length:typeof value==="string"&&value.trim())} onClick={()=>void advance()}>{step===questions.length-1?"Готово":"Далее"}</button></div>
         </>:isProfile?<><p className="account-eyebrow">{screen==="preview"?"Предпросмотр анкеты":"Личный кабинет"}</p><h2 id="account-title">{name||"Ваш профиль"}</h2>{screen==="preview"?<p className="account-muted">Это предварительный профиль, аккаунт ещё не создан.</p>:<p className="account-muted">{user?.email}</p>}
+          {screen==="account"&&<nav className="account-profile-tabs" aria-label="Разделы личного кабинета">
+            {([{id:"profile",label:"Профиль"},{id:"recommendations",label:"Рекомендации"},{id:"purchases",label:"Мои покупки"},{id:"basket",label:"Корзина"}] as const).map(tab=><button key={tab.id} type="button" data-glass={accountTab===tab.id?"orange":"white"} aria-pressed={accountTab===tab.id} onClick={()=>setAccountTab(tab.id)}>{tab.label}</button>)}
+          </nav>}
+          {(screen==="preview"||accountTab==="profile")&&<div className="account-profile-content">
           <div className="account-profile-grid">{[["Уровень","level"],["Сфера","work"],["Цель","goal"],["Желаемый доход","income"],["Интересы","interests"],["Что мешает","barrier"]].map(([label,key])=>answerText(displayProfile,key)?<div key={key}><small>{label}</small><p>{answerText(displayProfile,key)}</p></div>:null)}</div>
           <button type="button" className="account-secondary" data-glass="white" onClick={()=>{if(screen==="preview"){setStep(0);change("questions");}else begin(true);}}>Изменить ответы</button>
-          <section className="account-section"><h3>Рекомендуем вам</h3><p className="account-muted">Подбор по вашим интересам, уровню и задачам. Доход не гарантируется.</p>
+          {screen==="account"&&<button className="account-signout account-link" type="button" disabled={busy} onClick={()=>void signOut()}>Выйти из аккаунта</button>}
+          </div>}
+          {(screen==="preview"||accountTab==="recommendations")&&<section className="account-section"><h3>Рекомендуем вам</h3><p className="account-muted">Подбор по вашим интересам, уровню и задачам. Доход не гарантируется.</p>
             {recs.map(r=><a className="account-recommendation" key={r.id} href={r.href}><div><strong>{r.name}</strong><p>{r.reason}</p></div><span>{r.price} →</span></a>)}
-          </section>
-          {screen==="account"?<><section className="account-section"><h3>Купленные продукты</h3>{purchaseStatus==="loading"?<p>Загрузка…</p>:purchaseStatus==="error"?<p className="account-muted">Не удалось загрузить покупки.</p>:!purchases.length?<p className="account-muted">Подтверждённых покупок пока нет.</p>:purchases.map(p=><div className="account-line" key={p.id}><div><strong>{p.product_name}</strong><p>{p.description}</p></div><span>{money(p.amount)}</span></div>)}</section>
-          <section className="account-section"><h3>В корзине</h3><p className="account-muted">Выбранные курсы в этом браузере.</p><CartSummary close={close}/></section><button className="account-secondary" data-glass="white" type="button" disabled={busy} onClick={()=>void signOut()}>Выйти</button></>:<button className="account-primary" data-glass="orange" type="button" onClick={()=>change("signup")}>Продолжить регистрацию</button>}
+          </section>}
+          {screen==="account"&&accountTab==="purchases"&&<section className="account-section"><h3>Купленные продукты</h3>{purchaseStatus==="loading"?<p>Загрузка…</p>:purchaseStatus==="error"?<p className="account-muted">Не удалось загрузить покупки.</p>:!purchases.length?<p className="account-muted">Подтверждённых покупок пока нет.</p>:purchases.map(p=><div className="account-line" key={p.id}><div><strong>{p.product_name}</strong><p>{p.description}</p></div><span>{money(p.amount)}</span></div>)}</section>}
+          {screen==="account"&&accountTab==="basket"&&<section className="account-section"><h3>В корзине</h3><p className="account-muted">Выбранные курсы в этом браузере.</p><CartSummary close={close}/></section>}
+          {screen==="preview"&&<button className="account-primary" data-glass="orange" type="button" onClick={()=>change("signup")}>Продолжить регистрацию</button>}
         </>:screen==="confirm"?<><h2 id="account-title">Подтвердите почту</h2><p>Откройте письмо со ссылкой для подтверждения. После этого войдите в кабинет.</p><button type="button" className="account-primary" data-glass="orange" onClick={()=>change("login")}>Ко входу</button></>:<>
           <p className="account-eyebrow">{screen==="signup"?"Завершение регистрации":"Личный кабинет"}</p><h2 id="account-title">{screen==="forgot"?"Восстановление пароля":screen==="reset"?"Новый пароль":screen==="signup"?"Создайте аккаунт":"Вход"}</h2>
           {!client&&<p className="account-muted">Авторизация пока не подключена. Анкету можно пройти в режиме предварительного просмотра.</p>}
@@ -164,6 +175,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
           {screen==="signup"&&<button className="account-secondary" data-glass="white" type="button" onClick={()=>change("preview")}>Посмотреть мой профиль и рекомендации</button>}
         </>}
         {notice&&<p className="account-notice" role="status">{notice}</p>}
+        </div>
       </div>
     </dialog>
   </AccountContext.Provider>;
