@@ -1,30 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2000" viewBox="0 0 1600 2000" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 6200" preserveAspectRatio="none">
 <defs>
-  <linearGradient id="silk" x1="0" y1="0" x2="1" y2=".7">
-    <stop stop-color="#FAFAFA"/><stop offset=".24" stop-color="#FFFFFF"/><stop offset=".52" stop-color="#F5F5F5"/><stop offset=".78" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FAFAFA"/>
-  </linearGradient>
-  <linearGradient id="sheer" x1="0" y1="1" x2="1" y2="0">
-    <stop stop-color="#FFFFFF" stop-opacity=".94"/><stop offset=".38" stop-color="#F5F5F5" stop-opacity=".68"/><stop offset=".67" stop-color="#FFFFFF" stop-opacity=".93"/><stop offset="1" stop-color="#FAFAFA" stop-opacity=".88"/>
-  </linearGradient>
-  <linearGradient id="warm" x1="0" y1="0" x2="1" y2=".3">
-    <stop stop-color="#FFDDC9" stop-opacity=".12"/><stop offset=".25" stop-color="#FFDDC9" stop-opacity=".33"/><stop offset=".48" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".8" stop-color="#FFDDC9" stop-opacity=".26"/><stop offset="1" stop-color="#FFDDC9" stop-opacity=".12"/>
-  </linearGradient>
-  <filter id="shadow" x="-30%" y="-15%" width="160%" height="130%"><feGaussianBlur stdDeviation="12"/></filter>
-  <filter id="light" x="-30%" y="-15%" width="160%" height="130%"><feGaussianBlur stdDeviation="3"/></filter>
-  <!-- Periodic curves extend beyond the tile boundaries; both endpoints and tangents match at y=0/2000. -->
-  <path id="ribbon-a" d="M-290 -280 C-175 -100 130 -70 330 0 C700 129.5 1630 245 1610 570 C1590 895 10 770 -95 1110 C-200 1450 190 1630 330 2000 C700 2129.5 1630 2245 1610 2570 L1810 2570 C1830 2245 870 2129.5 500 2000 C365 1615 -45 1440 65 1120 C175 800 1720 930 1760 580 C1800 230 870 129.5 500 0 C300 -70 -5 -100 -120 -280 Z"/>
-  <path id="ribbon-b" d="M1540 -300 C1370 -160 1250 -90 1160 0 C925 235 95 345 60 605 C25 865 1030 975 1370 1210 C1710 1445 1395 1765 1160 2000 C925 2235 95 2345 60 2605 L-60 2605 C-25 2345 805 2235 1040 2000 C1275 1765 1560 1460 1220 1225 C880 990 -115 885 -65 595 C-15 305 805 235 1040 0 C1130 -90 1250 -160 1420 -300 Z"/>
-  <path id="edge-a" d="M330 0 C700 129.5 1630 245 1610 570 C1590 895 10 770 -95 1110 C-200 1450 190 1630 330 2000"/>
-  <path id="edge-b" d="M1160 0 C925 235 95 345 60 605 C25 865 1030 975 1370 1210 C1710 1445 1395 1765 1160 2000"/>
+ <linearGradient id="silk" x1="0" y1=".15" x2="1" y2=".72"><stop stop-color="#f2eeeb"/><stop offset=".21" stop-color="#fff"/><stop offset=".43" stop-color="#faf8f7"/><stop offset=".64" stop-color="#eae6e3"/><stop offset=".83" stop-color="#fff"/><stop offset="1" stop-color="#f8f7f6"/></linearGradient>
+ <linearGradient id="sheer" x1="0" y1="0" x2="1" y2=".85"><stop stop-color="#fff" stop-opacity=".94"/><stop offset=".26" stop-color="#f5f2ef" stop-opacity=".82"/><stop offset=".5" stop-color="#fff" stop-opacity=".96"/><stop offset=".74" stop-color="#e9e5e2" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+ <linearGradient id="warm" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#ff8038" stop-opacity=".12"/><stop offset=".22" stop-color="#ffddc9" stop-opacity=".53"/><stop offset=".52" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#ffddc9" stop-opacity=".33"/><stop offset="1" stop-color="#ff8038" stop-opacity=".10"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="19"/></filter>
+ <path id="main" d="M-160 -210 C-40 -70 300 45 580 190 C960 390 1660 490 1550 920 C1440 1350 50 1270 -80 1740 C-210 2210 1680 2240 1540 2780 C1400 3320 55 3190 70 3690 C85 4190 1700 4170 1500 4730 C1300 5290 180 5260 350 5760 C450 6070 940 6160 1700 6410 L1770 6580 C920 6320 270 6200 120 5800 C-100 5210 1170 5110 1340 4700 C1510 4290 -95 4300 -110 3700 C-125 3100 1210 3140 1370 2740 C1530 2340 -400 2290 -260 1720 C-120 1150 1250 1190 1380 880 C1510 570 850 550 440 330 C145 170 -120 65 -300 -70 Z"/>
+ <path id="secondary" d="M-300 -50 C-90 20 130 190 440 310 C880 480 1660 570 1670 1000 C1680 1430 160 1480 100 1900 C40 2320 1620 2430 1600 2910 C1580 3390 240 3370 230 3860 C220 4350 1740 4440 1590 4920 C1440 5400 490 5500 520 5880 C550 6260 1410 6370 1770 6510 L1840 6620 C1330 6430 420 6360 395 5890 C370 5420 1300 5300 1465 4880 C1630 4460 100 4450 100 3870 C100 3290 1460 3290 1470 2900 C1480 2510 -85 2410 -30 1890 C25 1370 1530 1390 1540 995 C1550 600 790 560 350 420 C40 320 -190 150 -350 80 Z"/>
+ <path id="edge" d="M-160 -210 C-40 -70 300 45 580 190 C960 390 1660 490 1550 920 C1440 1350 50 1270 -80 1740 C-210 2210 1680 2240 1540 2780 C1400 3320 55 3190 70 3690 C85 4190 1700 4170 1500 4730 C1300 5290 180 5260 350 5760 C450 6070 940 6160 1700 6410"/>
 </defs>
-<rect width="1600" height="2000" fill="#FFFFFF"/>
-<use href="#ribbon-b" fill="#262626" opacity=".036" transform="translate(10 9)" filter="url(#shadow)"/>
-<use href="#ribbon-b" fill="url(#sheer)" stroke="#F5F5F5" stroke-width="1.5"/>
-<use href="#ribbon-b" fill="url(#warm)" opacity=".40"/>
-<use href="#ribbon-a" fill="#111111" opacity=".055" transform="translate(6 10)" filter="url(#shadow)"/>
-<use href="#ribbon-a" fill="url(#silk)" stroke="#FAFAFA" stroke-width="2"/>
-<use href="#ribbon-a" fill="url(#warm)" opacity=".50"/>
-<use href="#edge-a" fill="none" stroke="#FFFFFF" stroke-width="9" opacity=".9" filter="url(#light)"/>
-<use href="#edge-a" fill="none" stroke="#FFFFFF" stroke-width="2"/>
-<use href="#edge-b" fill="none" stroke="#FFFFFF" stroke-width="5" opacity=".9"/>
+<use xlink:href="#main" fill="#111" opacity=".075" transform="translate(0 14)" filter="url(#shadow)"/>
+<use xlink:href="#main" fill="url(#silk)"/>
+<use xlink:href="#main" fill="url(#warm)" opacity=".65"/>
+<use xlink:href="#secondary" fill="#262626" opacity=".045" transform="translate(0 13)" filter="url(#shadow)"/>
+<use xlink:href="#secondary" fill="url(#sheer)"/>
+<use xlink:href="#secondary" fill="url(#warm)" opacity=".36"/>
+<use xlink:href="#edge" fill="none" stroke="#fff" stroke-width="5" opacity=".96"/>
 </svg>

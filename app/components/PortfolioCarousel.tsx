@@ -1,81 +1,53 @@
 "use client";
-
-import { useCallback, useEffect, useRef, useState } from "react";
-
-type Card = { src:string; title:string };
-const wrap = (n:number,count:number) => ((n % count)+count)%count;
+import { useEffect, useRef, useState } from "react";
+type Card = {src:string;title:string};
 export default function PortfolioCarousel({cards}:{cards:Card[]}) {
-  const [active,setActive] = useState(3);
-  const stage = useRef<HTMLDivElement>(null);
-  const activeRef = useRef(3);
-  const gesture = useRef<{x:number;y:number}|null>(null);
-  const suppressClickUntil = useRef(0);
+  const [active,setActive] = useState(0);
   const count = cards.length;
-  const select = useCallback((index:number)=>{
-    if(!count)return;
-    const next=wrap(index,count);
-    activeRef.current=next;setActive(next);
-  },[count]);
-  const move = useCallback((step:number)=>select(activeRef.current+step),[select]);
+  const stage = useRef<HTMLDivElement>(null);
+  const gesture = useRef<{x:number;y:number}|null>(null);
+  const change = (index:number) => {if(count) setActive(((index%count)+count)%count);};
   useEffect(()=>{
-    const node=stage.current;
-    if(!node||count<2)return;
-    let accumulated=0,lastEvent=0,lastMove=0;
-    function wheel(event:WheelEvent){
-      if(event.ctrlKey||event.metaKey)return;
-      const horizontal=Math.abs(event.deltaX)>Math.abs(event.deltaY);
-      const raw=horizontal?event.deltaX:event.deltaY;
-      if(!raw)return;
-      const dir=raw>0?1:-1;
-      // Release vertical page scrolling at both ends; horizontal gestures remain cyclic.
-      if(!horizontal && ((dir<0&&activeRef.current===0)||(dir>0&&activeRef.current===count-1))) {
-        accumulated=0;return;
-      }
+    const node=stage.current;if(!node||count<2)return;
+    let last=0,delta=0;
+    const onWheel=(event:WheelEvent)=>{
+      // Horizontal trackpad/shift-wheel gestures only; never trap page scrolling.
+      if(event.ctrlKey||event.metaKey||(!event.shiftKey&&Math.abs(event.deltaX)<=Math.abs(event.deltaY)))return;
       if(!event.cancelable)return;
       event.preventDefault();
-      const now=performance.now();
-      if(now-lastEvent>180)accumulated=0;
-      lastEvent=now;
-      if(now-lastMove<330)return;
-      accumulated+=raw*(event.deltaMode===1?16:event.deltaMode===2?node!.clientWidth:1);
-      if(Math.abs(accumulated)<28)return;
-      move(accumulated>0?1:-1);accumulated=0;lastMove=now;
-    }
-    node.addEventListener("wheel",wheel,{passive:false});
-    return ()=>node.removeEventListener("wheel",wheel);
-  },[count,move]);
-  const half=Math.floor(count/2);
-  return <div className="portfolio-carousel" role="region" aria-roledescription="карусель" aria-label="Работы MULTUM"
-    onKeyDown={event=>{
-      if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();move(event.key==="ArrowLeft"?-1:1);}
-      if(event.key==="Home"||event.key==="End"){event.preventDefault();select(event.key==="Home"?0:count-1);}
-    }}>
-    <div ref={stage} className="portfolio-arc" tabIndex={0} aria-label="Листайте карточки колёсиком, свайпом или стрелками"
-      onPointerDown={event=>{if(!event.isPrimary||event.button!==0)return;gesture.current={x:event.clientX,y:event.clientY};}}
-      onPointerUp={event=>{
-        const start=gesture.current;gesture.current=null;
-        if(!start||!event.isPrimary)return;
-        const dx=event.clientX-start.x,dy=event.clientY-start.y;
-        if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy)){suppressClickUntil.current=performance.now()+400;move(dx<0?1:-1);}
-      }}
-      onPointerCancel={()=>{gesture.current=null;}} onPointerLeave={event=>{if(event.pointerType==="mouse")gesture.current=null;}}>
-      {cards.map((card,index)=>{
-        const offset=wrap(index-active+half,count)-half;
-        return <div key={card.title} className="portfolio-arc-card" data-position={offset}>
-          <button type="button" className="portfolio-arc-hit" aria-label={card.title+", "+(index+1)+" из "+count} aria-current={index===active?"true":undefined}
-          tabIndex={index===active?0:-1}
-          onClick={()=>{if(performance.now()>=suppressClickUntil.current)select(index);}}>
-          {card.src?<img src={card.src} alt="" draggable={false} loading="eager" decoding="async"/>:<span className="portfolio-empty-card">{card.title}</span>}
-          <span className="portfolio-card-caption" aria-hidden="true"><small>{String(index+1).padStart(2,"0")}</small><span>{card.title}</span><span className="portfolio-card-arrow">↗</span></span>
-          </button>
-        </div>;
-      })}
+      const now=performance.now();if(now-last>200)delta=0;
+      delta+=(event.shiftKey?event.deltaY:event.deltaX)*(event.deltaMode===1?16:1);
+      if(Math.abs(delta)>35&&now-last>250){const direction=delta>0?1:-1;setActive(i=>(i+direction+count)%count);last=now;delta=0;}
+    };
+    node.addEventListener("wheel",onWheel,{passive:false});
+    return ()=>node.removeEventListener("wheel",onWheel);
+  },[count]);
+  if(!count)return null;
+  const card=cards[active];
+  return <div className="portfolio-editorial" role="region" aria-roledescription="карусель" aria-label="Работы MULTUM"
+      onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();change(active+(e.key==="ArrowRight"?1:-1));}}}>
+    <div className="portfolio-editorial-layout">
+      <div className="portfolio-editorial-copy">
+        <p className="portfolio-editorial-index">{String(active+1).padStart(2,"0")} <span>/ {String(count).padStart(2,"0")}</span></p>
+        <h3 aria-live="polite">{card.title}</h3>
+        {card.src&&<a data-glass="orange" className="portfolio-editorial-open" href={card.src} target="_blank" rel="noopener noreferrer">Смотреть работу <span aria-hidden="true">↗</span></a>}
+        <div className="portfolio-editorial-controls">
+          <button type="button" data-glass="white" aria-label="Предыдущая работа" onClick={()=>change(active-1)}>←</button>
+          <button type="button" data-glass="white" aria-label="Следующая работа" onClick={()=>change(active+1)}>→</button>
+        </div>
+      </div>
+      <div className="portfolio-editorial-stage" ref={stage} tabIndex={0} aria-label="Активная работа, листайте горизонтально или стрелками"
+        onPointerDown={e=>{if(e.isPrimary&&e.button===0)gesture.current={x:e.clientX,y:e.clientY};}}
+        onPointerUp={e=>{const start=gesture.current;gesture.current=null;if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))change(active+(dx<0?1:-1));}}
+        onPointerCancel={()=>{gesture.current=null;}} onPointerLeave={()=>{gesture.current=null;}}>
+        {card.src?<img key={card.src} src={card.src} alt={card.title} draggable={false} decoding="async"/>:<span>{card.title}</span>}
+      </div>
     </div>
-    <div className="portfolio-arc-controls">
-      <button type="button" data-glass="white" aria-label="Предыдущая работа" onClick={()=>move(-1)}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-      <div className="portfolio-arc-caption" aria-live="polite" aria-atomic="true"><span>{String(active+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span><strong>{cards[active]?.title}</strong><div className="portfolio-arc-progress" role="group" aria-label="Выбор работы">{cards.map((card,index)=><button key={card.title} type="button" aria-label={"Работа "+(index+1)} aria-current={index===active?"true":undefined} onClick={()=>select(index)}/>)}</div></div>
-      <button type="button" data-glass="white" aria-label="Следующая работа" onClick={()=>move(1)}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <div className="portfolio-editorial-thumbs" role="group" aria-label="Выбрать проект">
+      {cards.map((item,index)=><button key={item.title} type="button" className="portfolio-editorial-thumb" aria-current={active===index?"true":undefined} aria-label={item.title} onClick={()=>change(index)}>
+        {item.src?<img src={item.src} alt="" loading="lazy" decoding="async" draggable={false}/>:<span>{item.title}</span>}
+        <span className="portfolio-editorial-thumb-index">{String(index+1).padStart(2,"0")}</span>
+      </button>)}
     </div>
-    {cards[active]?.src&&<a className="portfolio-arc-full" href={cards[active].src} target="_blank" rel="noopener noreferrer">Открыть изображение ↗</a>}
   </div>;
 }

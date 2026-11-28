@@ -19,10 +19,10 @@ export default function PortfolioContent({ standalone = false }: { standalone?: 
     title
   }));
   return (
-    <section id="portfolio" className={"portfolio-section" + (standalone ? " portfolio-section--standalone" : "")} aria-labelledby="portfolio-title">
+    <section id="portfolio" className={"portfolio-section portfolio-section--editorial" + (standalone ? " portfolio-section--standalone" : "")} aria-labelledby="portfolio-title">
       <div className="portfolio-inner">
         <header className="portfolio-heading">
-          <div><p className="portfolio-eyebrow">MULTUM AI</p><Heading id="portfolio-title">Порт<span>фолио</span></Heading></div>
+          <div><p className="portfolio-eyebrow">MULTUM AI / ИЗБРАННЫЕ РАБОТЫ</p><Heading id="portfolio-title">Порт<span>фолио</span></Heading><p className="portfolio-intro-copy">Дизайн, видео, 3D-графика и цифровые продукты.</p></div>
         </header>
         <PortfolioCarousel cards={cards}/>
         {!standalone && <a className="portfolio-link portfolio-all-projects" href="/portfolio/">Все работы <span aria-hidden="true">↗</span></a>}

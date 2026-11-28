@@ -1,0 +1,39 @@
+/* Editorial portfolio: hero-style text / full artwork, shared ribbon canvas. */
+.site-background .portfolio-section.portfolio-section--editorial {padding-inline:var(--layout-edge);min-height:100svh;height:auto;overflow:visible;align-items:center;}
+.site-background .portfolio-section--editorial .portfolio-inner {width:100%;max-width:var(--layout-max);text-align:left;}
+.site-background .portfolio-section--editorial .portfolio-heading {display:block;text-align:left;margin:0 0 clamp(14px,2.5svh,30px);}
+.site-background .portfolio-section--editorial .portfolio-heading #portfolio-title {font-size:clamp(40px,5.5vw,86px);line-height:1.02;letter-spacing:-.055em;font-weight:700;margin:7px 0 9px;color:#111;}
+.site-background .portfolio-section--editorial .portfolio-heading #portfolio-title span {color:#ff5500;}
+.site-background .portfolio-section--editorial .portfolio-eyebrow {font-size:11px;letter-spacing:.18em;color:#262626;}
+.portfolio-intro-copy {font-size:clamp(14px,1.4vw,20px);color:#262626;margin:0;}
+.portfolio-editorial {width:100%;min-width:0;}
+.portfolio-editorial-layout {display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);align-items:center;}
+.portfolio-editorial-copy {min-width:0;}
+.portfolio-editorial-index {font-size:15px;letter-spacing:.12em;color:#ff5500;font-weight:650;font-variant-numeric:tabular-nums;margin:0 0 16px;}
+.portfolio-editorial-index span {color:#777;font-weight:400;}
+.portfolio-editorial-copy h3 {font-size:clamp(24px,3.1vw,52px);line-height:1.1;letter-spacing:-.05em;overflow-wrap:anywhere;margin:0 0 28px;color:#111;font-weight:550;}
+.portfolio-editorial-open {display:inline-flex;gap:20px;align-items:center;padding:12px 18px;text-decoration:none;min-height:46px;font-size:14px;--glass-component-radius:999px;}
+.portfolio-editorial-controls {display:flex;gap:12px;margin-top:24px;}
+.portfolio-editorial-controls button {display:grid;place-items:center;width:48px;height:48px;min-height:48px;padding:0;font-size:23px;--glass-component-radius:50%;}
+.portfolio-editorial-stage {display:grid;place-items:center;width:100%;height:clamp(235px,47svh,510px);min-width:0;border-radius:27px;overflow:hidden;background:#fafafa;border:1px solid rgba(17,17,17,.1);box-shadow:0 16px 44px rgba(17,17,17,.09);touch-action:pan-y;}
+.portfolio-editorial-stage img {display:block;width:100%;height:100%;object-fit:contain;animation:portfolio-art-in .42s ease both;}
+@keyframes portfolio-art-in {from{opacity:.25;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
+.portfolio-editorial-thumbs {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1.2vw,18px);margin-top:clamp(14px,2svh,24px);}
+.portfolio-editorial-thumb {position:relative;display:block;min-width:0;width:100%;aspect-ratio:1.7;min-height:0;padding:0!important;border-radius:15px;overflow:hidden;background:#f5f5f5;border:1px solid rgba(17,17,17,.13);box-shadow:0 4px 12px rgba(17,17,17,.06);transition:border-color .25s,box-shadow .25s;cursor:pointer;}
+.portfolio-editorial-thumb img {width:100%;height:100%;object-fit:cover;display:block;}
+.portfolio-editorial-thumb[aria-current="true"] {border-color:#ff5500;box-shadow:0 0 0 2px #ff5500;}
+.portfolio-editorial-thumb-index {position:absolute;left:6px;bottom:6px;background:rgba(17,17,17,.7);color:#fff;padding:3px 6px;border-radius:8px;font-size:10px;}
+.portfolio-editorial :is(button,a,.portfolio-editorial-stage):focus-visible {outline:2px solid #ff5500;outline-offset:3px;}
+.site-background .portfolio-section--editorial .portfolio-link {margin-top:18px;}
+@media(max-width:800px) {
+ .site-background .portfolio-section.portfolio-section--editorial {min-height:0;padding-block:36px;}
+ .site-background.portfolio-page .portfolio-section--editorial.portfolio-section--standalone {padding-top:var(--layout-top);}
+ .portfolio-editorial-layout {grid-template-columns:minmax(0,1fr);gap:16px;}
+ .portfolio-editorial-copy h3 {margin-bottom:15px;}
+ .portfolio-editorial-controls {display:inline-flex;margin:0 0 0 12px;vertical-align:middle;}
+ .portfolio-editorial-controls button {width:44px;height:44px;min-height:44px;}
+ .portfolio-editorial-stage {height:auto;aspect-ratio:4/3;}
+ .portfolio-editorial-thumbs {display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:4px;gap:10px;}
+ .portfolio-editorial-thumb {flex:0 0 28%;scroll-snap-align:start;}
+}
+@media(prefers-reduced-motion:reduce) {.portfolio-editorial-stage img{animation:none}.portfolio-editorial-thumb{transition:none}}

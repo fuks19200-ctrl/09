@@ -14,6 +14,7 @@ export default function SpatialMotion() {
       el.removeAttribute("data-ribbon-motion");
       el.style.removeProperty("--ribbon-view-start");
       el.style.removeProperty("--ribbon-view-height");
+      el.style.removeProperty("--ribbon-entry");
     }
 
     function update() {
@@ -23,12 +24,16 @@ export default function SpatialMotion() {
       // Negative offsets are intentional while entering the field below the hero.
       // The image itself never restarts at a chapter boundary.
       for (const el of ribbons) {
+        const rect = el.getBoundingClientRect();
+        const hero = el.querySelector<HTMLElement>(".home-hero--editorial");
+        const overlap = window.innerWidth <= 800 ? 95 : Math.max(100, Math.min(190, window.innerWidth * .13));
+        const entry = hero ? Math.max(0, hero.getBoundingClientRect().bottom - rect.top - overlap) : 0;
+        el.style.setProperty("--ribbon-entry", entry.toFixed(1) + "px");
         if (reduced.matches || contrast.matches || height <= 0) {
-          resetRibbon(el);
+          el.removeAttribute("data-ribbon-motion");
           continue;
         }
-        const rect = el.getBoundingClientRect();
-        el.style.setProperty("--ribbon-view-start", (-rect.top).toFixed(1) + "px");
+        el.style.setProperty("--ribbon-view-start", (-rect.top-entry).toFixed(1) + "px");
         el.style.setProperty("--ribbon-view-height", height + "px");
         if (!el.hasAttribute("data-ribbon-motion")) el.setAttribute("data-ribbon-motion", "");
       }
@@ -46,7 +51,7 @@ export default function SpatialMotion() {
     function schedule() { if (!frame) frame = requestAnimationFrame(update); }
     function collect() {
       const next = Array.from(document.querySelectorAll<HTMLElement>(
-        "main.site-background:not(.home-page), main.home-page .ribbon-flow"
+        "main.site-background"
       ));
       ribbons.filter(el => !next.includes(el)).forEach(resetRibbon);
       ribbons = next;

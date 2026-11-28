@@ -1,101 +1,52 @@
-/* MULTUM — Continuous optical silk ribbon canvas.
- * One background for the complete public page, no independent section images.
- * Original art, glass material and content remain separate layers.
- */
-:root {
-  --ribbon-paper:#FFFFFF;
-  --ribbon-paper-soft:#F5F5F5;
-  --ribbon-asset:url("/images/multum-ribbon-flow.svg");
-  --ribbon-scale:100% clamp(1200px,140vw,2400px);
-  --section-background:#FFFFFF;
-  --brand-atmosphere:#FFFFFF;
+/* One uninterrupted ribbon field on each public canvas. The home field
+   begins INSIDE the photographic hero and never resets at section boundaries. */
+:root {--ribbon-paper:#fff;--ribbon-asset:url("/images/multum-ribbon-flow.svg");--section-background:#fff;--brand-atmosphere:#fff;}
+html,body {background:#fff;}
+body:has(main.site-background)::before {background:#fff;}
+main.site-background {
+  position:relative;isolation:isolate;background:#fff!important;
+  --ribbon-entry:0px;
+  --ribbon-overlap:clamp(100px,13vw,190px);
 }
-html,body {background:#FFFFFF;}
-body:has(main.site-background)::before {background:#FFFFFF;}
-main.site-background:is(.home-page,.about-page,.courses-page,.portfolio-page,.direction-page--gallery) {
-  background:#FFFFFF!important;
-  isolation:isolate;
+main.site-background.home-page {--ribbon-entry:max(0px,calc(100svh - var(--ribbon-overlap)));}
+main.site-background::before {
+  content:"";position:absolute;inset:var(--ribbon-entry) 0 0;
+  z-index:-1;pointer-events:none;
+  background:var(--ribbon-asset) center top / 100% 100% no-repeat;
 }
-/* On home, the ribbon field starts directly below the unmodified hero photo.
-   On standalone routes, use the same shared field from the top of the page. */
-main.site-background:not(.home-page),
-.site-background.home-page .ribbon-flow {
-  position:relative;isolation:isolate;
-  --ribbon-background:var(--ribbon-asset);
-  background-color:var(--ribbon-paper)!important;
-  background-image:var(--ribbon-background)!important;
-  background-size:var(--ribbon-scale)!important;
-  background-position:center top!important;
-  background-repeat:repeat-y!important;
-  background-attachment:scroll!important;
-}
-.site-background.home-page .ribbon-flow {width:100%;max-width:100%;min-width:0;}
-/* Allow the same artwork to show through the entire section sequence. */
+main.site-background .ribbon-flow {position:relative;width:100%;max-width:100%;min-width:0;background:transparent!important;}
 main.site-background :is(.home-about,.courses-embedded,.about-hero,.about-details,.creative-manifesto,.creative-philosophy,.courses-intro.courses-screen,.courses-directions.courses-screen,.portfolio-section,.direction-page-screen) {
   background:transparent!important;border-top-color:transparent!important;border-bottom-color:transparent!important;
 }
-main.site-background :is(.home-about,.courses-embedded,.about-details,.courses-intro.courses-screen,.courses-directions.courses-screen,.portfolio-section)::before,
-main.site-background .portfolio-section::after {
-  content:none!important;
+main.site-background :is(.home-about,.courses-embedded,.about-hero,.about-details,.courses-intro.courses-screen,.courses-directions.courses-screen,.portfolio-section)::before,
+main.site-background .portfolio-section::after {content:none!important;}
+/* Fade only the photograph's bottom edge into the same underlying ribbon
+   field. No overlay, blur, white halo or changes to faces. */
+main.site-background.home-page .home-hero--editorial {background:transparent!important;}
+main.site-background.home-page .home-hero--editorial .home-hero-art {
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - var(--ribbon-overlap)),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - var(--ribbon-overlap)),transparent 100%);
 }
-/* Retain true photographic backgrounds on content images and the first screen. */
-main.site-background.home-page .home-hero--editorial {background:#FAFAFA!important;}
-/* No extra gradients on the shared section canvas; optical depth stays on actual glass cards. */
-.site-background .portfolio-section .portfolio-heading #portfolio-title {color:#111111;}
-.site-background .portfolio-section .portfolio-heading #portfolio-title span {color:#FF5500;}
-.site-background .portfolio-section .portfolio-arc-full {color:#262626;}
-.site-background .portfolio-section .portfolio-arc-caption {color:#262626;}
-.site-background .portfolio-section .portfolio-arc-progress button:not([aria-current="true"])::after {background:#bcbcbc;}
-/* Calm, white glass-backed call to action; keep a readable inset. */
 .site-background .courses-directions .courses-help {padding:20px clamp(18px,2.4vw,34px);}
+/* Continuous scroll-linked gradient changes only decoration visibility.
+   A partially visible base keeps the ribbon connection intact. */
+@media (prefers-reduced-motion:no-preference) and (prefers-contrast:no-preference) {
+ main.site-background[data-ribbon-motion]::before {
+  --ribbon-reveal:linear-gradient(to bottom,
+   rgba(0,0,0,.42) var(--ribbon-view-start),
+   rgba(0,0,0,.72) calc(var(--ribbon-view-start) + var(--ribbon-view-height)*.16),
+   #000 calc(var(--ribbon-view-start) + var(--ribbon-view-height)*.38),
+   #000 calc(var(--ribbon-view-start) + var(--ribbon-view-height)*.70),
+   rgba(0,0,0,.72) calc(var(--ribbon-view-start) + var(--ribbon-view-height)*.88),
+   rgba(0,0,0,.42) calc(var(--ribbon-view-start) + var(--ribbon-view-height)));
+  -webkit-mask-image:var(--ribbon-reveal);mask-image:var(--ribbon-reveal);
+ }
+}
 @media(max-width:800px) {
-  :root {--ribbon-scale:165% clamp(1150px,200vw,1800px);}
-  main.site-background:not(.home-page),.site-background.home-page .ribbon-flow {background-position:center top!important;}
+ main.site-background {--ribbon-overlap:95px;}
+ main.site-background::before {background-size:145% 100%;}
 }
 @media(prefers-contrast:more) {
-  main.site-background:not(.home-page),.site-background.home-page .ribbon-flow {background-image:none!important;background-color:#FFFFFF!important;}
+ main.site-background::before {display:none;}
+ main.site-background.home-page .home-hero--editorial .home-hero-art {-webkit-mask-image:none;mask-image:none;}
 }
-
-
-/* Scroll-linked optical reveal. The ribbon image remains anchored to the
-   full page; only a soft white gradient over the decoration moves.
-   No transforms on text, photos, interactive elements or layout. */
-@media (prefers-reduced-motion: no-preference) and (prefers-contrast: no-preference) {
-  main.site-background:not(.home-page)[data-ribbon-motion],
-  .site-background.home-page .ribbon-flow[data-ribbon-motion] {
-    background-image:
-      linear-gradient(to bottom,
-        #FFFFFF var(--ribbon-view-start),
-        rgba(255,255,255,.92) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .07),
-        rgba(255,255,255,.30) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .23),
-        rgba(255,255,255,0) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .40),
-        rgba(255,255,255,0) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .65),
-        rgba(255,255,255,.30) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .79),
-        rgba(255,255,255,.92) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .94),
-        #FFFFFF calc(var(--ribbon-view-start) + var(--ribbon-view-height))
-      ),
-      var(--ribbon-asset)!important;
-    background-size:100% 100%,var(--ribbon-scale)!important;
-    background-position:center top,center top!important;
-    background-repeat:no-repeat,repeat-y!important;
-    background-attachment:scroll,scroll!important;
-  }
-}
-/* Smaller screens keep a wider fully visible central area. No animated
-   backdrop filters or independent animation loops. */
-@media (max-width:800px) and (prefers-reduced-motion:no-preference) and (prefers-contrast:no-preference) {
-  main.site-background:not(.home-page)[data-ribbon-motion],
-  .site-background.home-page .ribbon-flow[data-ribbon-motion] {
-    background-image:
-      linear-gradient(to bottom,
-        #FFFFFF var(--ribbon-view-start),
-        rgba(255,255,255,.55) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .12),
-        rgba(255,255,255,0) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .28),
-        rgba(255,255,255,0) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .73),
-        rgba(255,255,255,.55) calc(var(--ribbon-view-start) + var(--ribbon-view-height) * .89),
-        #FFFFFF calc(var(--ribbon-view-start) + var(--ribbon-view-height))
-      ),
-      var(--ribbon-asset)!important;
-  }
-}
-/* Without script or with reduced motion, retain the existing static ribbons. */
