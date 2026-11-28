@@ -3696,3 +3696,20 @@ body:has(.portfolio-page) {overflow-x:hidden;overflow-y:auto;}
   .site-background .portfolio-section .portfolio-arc-caption {min-width:0;}
   .site-background .portfolio-section .portfolio-arc-controls .portfolio-arc-progress button {width:clamp(9px,3.5vw,18px);}
 }
+
+
+/* Slightly wider panoramic composition on desktop; retain safe viewport gutters. */
+@media (min-width: 1000px) {
+  .site-background .portfolio-section {
+    --portfolio-layout-max:1340px;
+    padding-inline:max(4%,calc((100% - var(--portfolio-layout-max))/2));
+  }
+  .site-background .portfolio-section .portfolio-inner {
+    max-width:var(--portfolio-layout-max);
+  }
+  .site-background .portfolio-section .portfolio-arc .portfolio-arc-card {
+    width:min(var(--arc-card-width),155px,calc((100svh - 220px) * .43));
+  }
+  .site-background .portfolio-section .portfolio-arc .portfolio-arc-card[data-position="-3"] {--arc-left:9.7%;}
+  .site-background .portfolio-section .portfolio-arc .portfolio-arc-card[data-position="3"] {--arc-left:90.3%;}
+}
