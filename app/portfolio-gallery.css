@@ -156,3 +156,61 @@
  .site-background .portfolio-gallery-meta h3 {font-size:16px;}
 }
 @media(prefers-reduced-motion:reduce){.site-background .portfolio-gallery-card{transition:none;}}
+
+
+/* Compact horizontal project rail, aligned to the shared site grid.
+   Native scrolling supports trackpad and touch without capturing page scroll. */
+.site-background .portfolio-gallery-carousel {
+ width:100%;min-width:0;max-width:var(--layout-max);margin-inline:auto;
+}
+.portfolio-gallery-carousel-nav {
+ display:flex;justify-content:flex-end;gap:10px;margin-bottom:14px;
+}
+.site-background .portfolio-gallery-carousel-nav button[data-glass] {
+ display:grid;place-items:center;padding:0;width:46px;height:46px;min-height:46px;
+ --glass-component-radius:50%;--glass-density:.68;--glass-border:rgba(255,255,255,.8);
+}
+.portfolio-gallery-carousel-nav svg {width:20px;height:20px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.site-background .portfolio-gallery-carousel-nav button:disabled {opacity:.48;cursor:default;}
+.site-background .portfolio-gallery-track {
+ display:flex;align-items:stretch;gap:var(--layout-gap);
+ overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+ scroll-snap-type:x mandatory;scroll-behavior:smooth;
+ padding:5px 3px 18px;scroll-padding-inline:3px;
+ scrollbar-width:thin;scrollbar-color:rgba(255,85,0,.5) transparent;
+}
+.site-background .portfolio-gallery-track::-webkit-scrollbar {height:4px;}
+.site-background .portfolio-gallery-track::-webkit-scrollbar-thumb {background:rgba(255,85,0,.5);border-radius:999px;}
+.site-background .portfolio-gallery-track .portfolio-gallery-card {
+ box-sizing:border-box;flex:0 0 min(300px,calc((100% - 3 * var(--layout-gap))/4));
+ max-width:300px;min-width:0;scroll-snap-align:start;
+ padding:6px 6px 0;border-radius:var(--glass-radius);
+ box-shadow:0 5px 14px rgba(17,17,17,.08);
+}
+.site-background .portfolio-gallery-track .portfolio-gallery-media {
+ height:auto;aspect-ratio:4/3;border-radius:calc(var(--glass-radius) - 6px);
+}
+.site-background .portfolio-gallery-track .portfolio-gallery-meta {
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+ flex:1;gap:5px;padding:12px 9px 14px;
+}
+.site-background .portfolio-gallery-track .portfolio-gallery-meta h3 {
+ font-size:clamp(14px,1.12vw,17px);line-height:1.3;overflow-wrap:anywhere;
+}
+.site-background .portfolio-gallery-track .portfolio-gallery-meta>span {font-size:11px;margin:0;}
+.site-background .portfolio-gallery-track .portfolio-gallery-arrow {width:36px;height:36px;font-size:19px;right:9px;bottom:9px;}
+.site-background .portfolio-gallery-track:focus-visible {outline:2px solid #B63C00;outline-offset:4px;}
+.site-background .portfolio-gallery-footer {margin-top:var(--layout-section-space);}
+@media(max-width:1000px) {
+ .site-background .portfolio-gallery-track .portfolio-gallery-card {flex-basis:min(280px,calc((100% - 2 * var(--layout-gap))/3));}
+}
+@media(max-width:700px) {
+ .site-background .portfolio-gallery-track .portfolio-gallery-card {flex-basis:min(255px,calc((100% - var(--layout-gap))/2));border-radius:20px;}
+ .site-background .portfolio-gallery-track .portfolio-gallery-media {border-radius:15px;}
+ .portfolio-gallery-carousel-nav {margin-bottom:10px;}
+}
+@media(max-width:440px) {
+ .site-background .portfolio-gallery-track .portfolio-gallery-card {flex-basis:min(230px,67%);}
+ .site-background .portfolio-gallery-track {gap:12px;}
+}
+@media(prefers-reduced-motion:reduce) {.site-background .portfolio-gallery-track {scroll-behavior:auto;}}
