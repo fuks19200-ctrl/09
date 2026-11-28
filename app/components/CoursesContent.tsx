@@ -34,7 +34,7 @@ export default function CoursesContent({ embedded = false }: { embedded?: boolea
             </header>
             <div className="program-grid bento-layout">
             {programs.map((program) => (
-              <article className={"program-card program-card--" + program.theme} data-glass={program.theme === "ultra" ? "black" : "white"} key={program.name}>
+              <article className={"program-card program-card--" + program.theme} data-glass="white" key={program.name}>
                 <div className="program-card-copy">
                 <div className="program-topline">
                   <p className="program-label">{program.label}</p>

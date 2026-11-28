@@ -66,3 +66,43 @@ main.site-background.home-page .home-hero--editorial .home-hero-art {
   main.site-background::before,main.site-background::after{display:none;}
   main.site-background.home-page .home-hero--editorial .home-hero-art {-webkit-mask-image:none;mask-image:none;}
 }
+
+
+/* Both fixed programmes use the same light material, regardless of theme. */
+.site-background .courses-intro .program-grid .program-card--ultra[data-glass="white"] {
+ --glass-fill:rgba(255,255,255,.98);
+ --glass-ink:#111111;
+ --glass-border:rgba(255,255,255,.85);
+ background-color:#FFFFFF!important;
+ background-image:none!important;
+ border-color:rgba(255,255,255,.85)!important;
+ box-shadow:0 12px 36px rgba(17,17,17,.09),inset 0 1px 0 rgba(255,255,255,.95)!important;
+ color:#111111!important;
+}
+.site-background .courses-intro .program-grid .program-card--ultra[data-glass="white"] :is(.program-name,.program-label,.program-description,.program-index,.program-footer strong) {color:#111111!important;}
+.site-background .courses-intro .program-grid .program-card--ultra[data-glass="white"] .program-card-copy {background:transparent!important;}
+/* Keep the flowing ribbon behind the layout, but soften it locally under
+   the typography. No opaque cards, hard edges, or changes to the photo. */
+.site-background .creative-manifesto--centered :is(.creative-manifesto__copy,.creative-philosophy-copy),
+.site-background .courses-intro .courses-manifesto {
+ position:relative;isolation:isolate;
+}
+.site-background .creative-manifesto--centered :is(.creative-manifesto__copy,.creative-philosophy-copy)::after,
+.site-background .courses-intro .courses-manifesto::after {
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ inset:-18px -12px;
+ background:radial-gradient(ellipse at center,rgba(246,241,237,.99) 0%,rgba(246,241,237,.97) 43%,rgba(246,241,237,.87) 65%,rgba(246,241,237,0) 100%);
+}
+.site-background .creative-manifesto--centered :is(#manifesto-title,#philosophy-heading) {
+ color:#111111!important;font-weight:500;
+ text-shadow:0 1px 5px rgba(246,241,237,.85);
+}
+.site-background .creative-manifesto--centered #manifesto-title>span:not(:last-child) {color:#111111!important;}
+.site-background .creative-manifesto--centered #manifesto-title>span:last-child,
+.site-background .creative-manifesto--centered #philosophy-heading>span,
+.site-background .courses-intro .courses-manifesto #courses-title>span {color:#B63C00!important;}
+.site-background .courses-intro .courses-manifesto :is(.courses-kicker,.courses-manifesto-description) {color:#111111;}
+@media(max-width:800px){
+ .site-background .creative-manifesto--centered :is(.creative-manifesto__copy,.creative-philosophy-copy)::after,
+ .site-background .courses-intro .courses-manifesto::after {inset:-12px -8px;}
+}
