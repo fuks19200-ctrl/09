@@ -41,7 +41,7 @@ export default function PortfolioCarousel({cards,standalone=false}:{cards:Card[]
       {lanes.map((lane,index)=><div className="portfolio-live-lane" key={index} style={{"--lane-duration":durations[index]+"s","--lane-delay":(-durations[index]*phases[index])+"s"} as CSSProperties}>
         <div className="portfolio-live-track">
           {[0,1].map(copy=><div className="portfolio-live-group" key={copy}>
-            {lane.map((card,i)=><a key={card.src+"-"+i} className="portfolio-live-tile" href={"/portfolio/?collection="+encodeURIComponent(card.theme)+"#all-projects"} tabIndex={-1} title={card.title}>
+            {lane.map((card,i)=><a key={card.src+"-"+i} className="portfolio-live-tile" href={"/portfolio/works/"+encodeURIComponent(card.theme)+"/"} tabIndex={-1} title={card.title}>
               <img src={card.src} alt="" draggable={false} decoding="async" loading="lazy"/>
               <span>{card.title}</span>
             </a>)}
@@ -55,8 +55,8 @@ export default function PortfolioCarousel({cards,standalone=false}:{cards:Card[]
       <Heading id="portfolio-title">Идеи становятся<br/><span>реальностью.</span></Heading>
       <p className="portfolio-live-subtitle">От первого промпта до готового продукта.</p>
       <div className="portfolio-live-actions">
-        <a className="portfolio-live-cta portfolio-live-cta--dark" data-glass="orange" href={standalone?"#all-projects":"/portfolio/#all-projects"}>Все работы <svg className="portfolio-live-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
-        <a className="portfolio-live-cta portfolio-live-cta--light" data-glass="white" href="/courses/#directions">Направления обучения</a>
+        <a className="portfolio-live-cta portfolio-live-cta--dark" data-glass="orange" href="/portfolio/works/">Все работы <svg className="portfolio-live-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a className="portfolio-live-cta portfolio-live-cta--light" data-glass="white" href="/courses/">Направления обучения</a>
       </div>
     </div>
     <div className="portfolio-live-status">

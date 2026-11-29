@@ -1,0 +1,3 @@
+import SiteNav from "../../components/SiteNav";import AboutContent from "../../components/AboutContent";
+export const metadata={title:"Наш подход | MULTUM AI"};
+export default function Approach(){return <main className="site-background about-page unified-page"><SiteNav active="about"/><div className="unified-page-content editorial-about"><a className="unified-back" href="/about/">← О нас</a><AboutContent view="approach"/></div></main>}

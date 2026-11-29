@@ -4,11 +4,11 @@ import { join } from "node:path";
 const foundersNames = ["founders-transparent.png", "Модный дуэт в стиле M.png", "Модный дуэт в стиле M.png"];
 const foundersPortrait = foundersNames.find((name) => existsSync(join(process.cwd(), "public", "images", name)));
 
-export default function AboutContent({ embedded = false }: { embedded?: boolean }) {
+export default function AboutContent({ embedded = false, view = "all" }: { embedded?: boolean; view?: "all"|"intro"|"approach" }) {
   const Heading = embedded ? "h2" : "h1";
   return (
     <>
-      <section data-header-theme="light" className={"about-hero" + (foundersPortrait ? " about-hero--transparent" : "")} aria-labelledby="about-title">
+      {view!=="approach"&&<section data-header-theme="light" className={"about-hero" + (foundersPortrait ? " about-hero--transparent" : "")} aria-labelledby="about-title">
         {foundersPortrait && <img className="about-founders-portrait" src={"/images/" + encodeURIComponent(foundersPortrait)} alt="Основательницы MULTUM AI" width={1101} height={1429} /> }
         <div className="about-hero-copy">
           <p className="about-eyebrow">О нас</p>
@@ -17,12 +17,12 @@ export default function AboutContent({ embedded = false }: { embedded?: boolean 
           <p className="about-lead">Создавая школу, мы хотели изменить привычный подход к образованию и показать, что искусственный интеллект способен раскрывать потенциал человека.</p>
           <p className="about-lead">Мир меняется быстрее, чем человек к нему адаптируется.</p>
           <div className="about-hero-actions">
-            <a className="about-scroll" href="#approach">Наш подход к обучению</a>
+            <a className="about-scroll" href="/about/approach/">Наш подход к обучению</a>
             <a className="button button--glass founders-cta" data-glass="white" href="/courses/">Выбрать обучение</a>
           </div>
         </div>
-      </section>
-      <section className="about-details" id="approach" aria-labelledby="approach-title">
+      </section>}
+      {view!=="intro"&&<section className="about-details" id="approach" aria-labelledby="approach-title">
         <div className="about-details-inner">
           <div>
             <p className="about-eyebrow">Наш подход</p>
@@ -40,7 +40,7 @@ export default function AboutContent({ embedded = false }: { embedded?: boolean 
           </div>
           <a className="about-course-banner__button" data-glass="orange" href="/courses/">Выбрать обучение</a>
         </div>
-      </section>
+      </section>}
 
     </>
   );

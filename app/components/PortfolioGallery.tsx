@@ -27,10 +27,10 @@ function scrollEditorial(node:HTMLDivElement,selector:string,direction:number){
   node.scrollTo({left:target??(direction>0?max:0),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
 
-export default function PortfolioGallery({cards}:{cards:Card[]}) {
+export default function PortfolioGallery({cards,initialCollection}:{cards:Card[];initialCollection?:string}) {
   const [filter,setFilter]=useState<(typeof categories)[number]["id"]>("all");
   const [selected,setSelected]=useState<string|null>(null);
-  const [collection,setCollection]=useState<string|null>(null);
+  const [collection,setCollection]=useState<string|null>(initialCollection||null);
   const collectionTrack=useRef<HTMLDivElement>(null);
   const [collectionEdges,setCollectionEdges]=useState({prev:false,next:false});
   useEffect(()=>{const node=collectionTrack.current;if(!node)return;const sync=()=>{const prev=node.scrollLeft>2;const next=node.scrollLeft+node.clientWidth<node.scrollWidth-2;setCollectionEdges(old=>old.prev===prev&&old.next===next?old:{prev,next});};sync();node.addEventListener("scroll",sync,{passive:true});const observer=new ResizeObserver(sync);observer.observe(node);return()=>{node.removeEventListener("scroll",sync);observer.disconnect();};},[cards.length]);
@@ -42,11 +42,10 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
   });
   useEffect(()=>{
     const requested=new URLSearchParams(window.location.search).get("collection");
-    if(requested&&cards.some(card=>card.theme===requested)){setCollection(requested);setFilter("all");}
-  },[cards]);
+    if(!initialCollection&&requested&&cards.some(card=>card.theme===requested)){setCollection(requested);setFilter("all");}
+  },[cards,initialCollection]);
   function chooseCollection(id:string|null){
-    rememberGuide();setCollection(id);setFilter("all");
-    requestAnimationFrame(()=>worksHeading.current?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+    rememberGuide();window.location.href=id?"/portfolio/works/"+encodeURIComponent(id)+"/":"/portfolio/works/";
   }
   function scrollCollections(direction:number){
     const node=collectionTrack.current;
@@ -76,7 +75,7 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
   }
   useEffect(()=>{
     try{if(sessionStorage.getItem(guideKey)==="1")seenGuide.current=true;}catch{}
-    if(seenGuide.current||filter!=="all"||collection||!cards.length||new URLSearchParams(window.location.search).has("collection"))return;
+    if(initialCollection||seenGuide.current||filter!=="all"||collection||!cards.length||new URLSearchParams(window.location.search).has("collection"))return;
     const card=track.current?.querySelector<HTMLAnchorElement>(".portfolio-gallery-card");
     if(!card||!guide.current||typeof guide.current.showModal!=="function")return;
     let timer=0;
@@ -94,7 +93,7 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
     },{threshold:[0,.78,1]});
     observer.observe(card);
     return()=>{window.clearTimeout(timer);observer.disconnect();};
-  },[filter,collection,cards.length]);
+  },[filter,collection,cards.length,initialCollection]);
   useEffect(()=>{
     if(!spotlight||!guide.current)return;
     if(!guide.current.open)guide.current.showModal();
@@ -167,7 +166,7 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
     <header className="portfolio-gallery-heading">
       <div>
         <p className="portfolio-gallery-kicker"><span/> MULTUM AI / CREATIVE STUDIO</p>
-        <h2>Все <em>работы.</em></h2>
+        <h1>{collection?themeLabel(collection):<>Все <em>работы.</em></>}</h1>
       </div>
       <p>Визуальные истории, созданные с помощью искусственного интеллекта. Выберите коллекцию или исследуйте все работы.</p>
     </header>
@@ -204,7 +203,7 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
     </div>
     <footer className="portfolio-gallery-footer">
       <div><p className="portfolio-gallery-kicker">CREATE WITH MULTUM</p><h2>Создавайте <em>своё.</em></h2><p>Освойте инструменты, с которыми идея превращается в результат.</p></div>
-      <a className="portfolio-live-cta portfolio-live-cta--dark" data-glass="orange" href="/courses/#directions">Выбрать направление <span aria-hidden="true">↗</span></a>
+      <a className="portfolio-live-cta portfolio-live-cta--dark" data-glass="orange" href="/courses/">Выбрать направление <span aria-hidden="true">↗</span></a>
     </footer>
     <dialog ref={guide} className="portfolio-guide" aria-label="Подсказка по портфолио" onCancel={e=>{e.preventDefault();dismissGuide();}} onClick={e=>{if(e.target===e.currentTarget)dismissGuide();}}>
       {spotlight&&cards[0]&&<>

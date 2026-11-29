@@ -150,9 +150,9 @@ export function AddCourseButton({ courseId, className, label = "Выбрать �
   const name = catalogue.find((item) => item.id === courseId)?.name || "курс";
   return <button type="button" className={(className || "") + " course-cart-add"} data-glass={selected ? "black" : "orange"} disabled={!cart.ready} aria-label={(selected ? "Открыть корзину: " : "Добавить в корзину: ") + name} data-selected={selected} onClick={() => { if (!allowed) { cart.setMode("regular"); return; } if (selected) cart.open(); else cart.add(courseId); }}>{!allowed ? "Обычная покупка" : included ? "В составе Творчество и дизайн" : selected ? "В корзине ✓" : label}</button>;
 }
-export function StartCustomProgram() {
+export function StartCustomProgram({href="/courses/programs/custom/"}:{href?:string}={}) {
   const cart = useCart();
-  return <a className="course-action" data-glass="orange" href="#directions" onClick={() => cart.setMode("custom")}>Собрать программу</a>;
+  return <a className="course-action" data-glass="orange" href={href} onClick={() => cart.setMode("custom")}>Собрать программу</a>;
 }
 export function RegularModeOnly({ children }: { children: ReactNode }) {
   return useCart().mode === "regular" ? <>{children}</> : null;

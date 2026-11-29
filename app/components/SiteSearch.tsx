@@ -4,13 +4,13 @@ import {createPortal} from "react-dom";
 import {courses,directions,programs} from "../data/courses";
 import {serviceGroups} from "../data/services";
 const entries=[
- {title:"Программы обучения",detail:"BASIC, ULTRA, индивидуальная программа",href:"/courses/#programs",type:"Обучение"},
- {title:"О нас и наш подход",detail:"Философия MULTUM AI",href:"/#about",type:"Школа"},
- {title:"Портфолио",detail:"Работы, фото, коллекции",href:"/portfolio/#all-projects",type:"Студия"},
- {title:"Подбор курса",detail:"По цели и бюджету",href:"/courses/#advisor",type:"Обучение"},
+ {title:"Программы обучения",detail:"BASIC, ULTRA, индивидуальная программа",href:"/courses/",type:"Обучение"},
+ {title:"О нас и наш подход",detail:"Философия MULTUM AI",href:"/about/",type:"Школа"},
+ {title:"Портфолио",detail:"Работы, фото, коллекции",href:"/portfolio/works/",type:"Студия"},
+ {title:"Подбор курса",detail:"По цели и бюджету",href:"/courses/advisor/",type:"Обучение"},
  ...programs.map(p=>({title:p.name,detail:p.description+" · "+p.price+" ₽",href:"/courses/#programs",type:"Программа"})),
- ...courses.map(c=>({title:c.name,detail:c.description+" · "+c.price,href:"/courses/"+directions.find(d=>d.modules.includes(c.name))?.slug+"/",type:"Курс"})),
- ...serviceGroups.flatMap(g=>[{title:g.title,detail:g.description,href:"/services/#service-"+g.id,type:"Направление"},...g.items.map(i=>({title:i.name,detail:i.scope+" · от "+i.price.toLocaleString("ru-RU")+" ₽",href:"/services/?q="+encodeURIComponent(i.name)+"#service-"+g.id,type:"Услуга"}))])
+ ...courses.map(c=>({title:c.name,detail:c.description+" · "+c.price,href:"/courses/course/"+c.theme+"/",type:"Курс"})),
+ ...serviceGroups.flatMap(g=>[{title:g.title,detail:g.description,href:"/services/"+g.id+"/",type:"Направление"},...g.items.map(i=>({title:i.name,detail:i.scope+" · от "+i.price.toLocaleString("ru-RU")+" ₽",href:"/services/"+g.id+"/?q="+encodeURIComponent(i.name),type:"Услуга"}))])
 ];
 export default function SiteSearch(){
  const dialog=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null),input=useRef<HTMLInputElement>(null);

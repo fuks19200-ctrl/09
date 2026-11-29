@@ -68,7 +68,7 @@ export default async function DirectionPage({ params }: Props) {
                   </div>
                   <div className="direction-page-module-footer">
                     <CoursePrice courseId={course.theme} />
-                    <AddCourseButton courseId={course.theme} className="course-action direction-module-select" label="Выбрать" />
+                    <a className="editorial-primary" href={"/courses/course/"+course.theme+"/"}>Подробнее</a>
                   </div>
                 </article>
               ))}
