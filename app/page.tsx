@@ -21,7 +21,7 @@ export default function Home() {
   </section>
   <HomeOverview/>
   <PortfolioContent/>
-  <section className="editorial-shell reference-services" aria-labelledby="home-services-title"><div><p className="reference-tag">УСЛУГИ</p><h2 id="home-services-title">Создаём. <em>Воплощаем.</em></h2><p>От креативного контента до комплексной автоматизации бизнеса.</p><a className="reference-text-link" href="/services/">Подробнее об услугах <span aria-hidden="true">→</span></a></div><div className="reference-service-art" aria-hidden="true"><img src="/images/multum-portfolio-upload/multum-work-automotive-01.webp" alt="" loading="lazy"/></div></section>
+  <section className="editorial-shell reference-services" aria-labelledby="home-services-title"><div><p className="reference-tag">УСЛУГИ</p><h2 id="home-services-title">Создаём. <em>Воплощаем.</em></h2><p>От креативного контента до комплексной автоматизации бизнеса.</p><a className="reference-text-link" href="/services/">Подробнее об услугах <span aria-hidden="true">→</span></a></div><div className="reference-service-art" aria-hidden="true"><img src="/images/topics/studio.svg" alt="" loading="lazy"/></div></section>
   <section className="editorial-shell reference-contact" aria-labelledby="home-contact-title"><div className="reference-contact-panel" data-header-theme="dark"><h2 id="home-contact-title">Нужна помощь<br/>с выбором <em>курса?</em></h2><div><p>Обсудим ваши цели и подходящий формат обучения.</p><a className="editorial-primary" href={contact}>Консультация <span aria-hidden="true">→</span></a></div></div></section>
  </main>;
 }

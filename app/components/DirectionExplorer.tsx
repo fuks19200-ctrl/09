@@ -1,13 +1,7 @@
 "use client";
 import {useState} from "react";
 import {directions,courses} from "../data/courses";
-const pictures:Record<string,string>={
- creative:"/images/multum-portfolio-upload/multum-work-fashion-03.webp",
- development:"/images/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%20%D1%81%20%D0%BB%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3%D0%BE%D0%BC%20MULTUM.AI.png",
- "3d":"/images/multum-portfolio-upload/multum-work-art-02.webp",
- systems:"/images/%D0%A2%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5%20%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B5%D0%B5%20%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20%D1%81%20%D0%BA%D0%BE%D0%B4%D0%BE%D0%BC.png",
- business:"/images/multum-portfolio-upload/multum-work-beauty-03.webp"
-};
+const pictures:Record<string,string>={"creative":"/images/topics/creative.svg","development":"/images/topics/web.svg","3d":"/images/topics/3d.svg","systems":"/images/topics/bots.svg","business":"/images/topics/marketing.svg"};
 const shortNames=["Креатив","Разработка","3D","ИИ-системы","Бизнес"];
 export default function DirectionExplorer(){
  const [active,setActive]=useState(0);

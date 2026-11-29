@@ -150,3 +150,76 @@ main.site-background .portfolio-section--live .portfolio-live-copy #portfolio-ti
 main.site-background .unified-detail-content .unified-program-price .custom-price{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
 @media(min-width:1101px){main.site-background.home-page .reference-course-grid{grid-template-columns:repeat(6,minmax(0,1fr));}main.site-background.home-page .reference-course-card{grid-column:span 2;}main.site-background.home-page .reference-course-card:nth-child(n+4){grid-column:span 3;}}
 @media(max-width:800px){main.site-background.home-page .reference-course-card{grid-column:auto!important;}main.site-background .account-page-content{padding-inline:var(--ui-gutter);}.account-page-content .account-body{padding:20px;}.account-page-content .account-profile-grid{grid-template-columns:1fr;}}
+
+/* Editorial spacing and semantic artwork system. */
+:root{--ui-section:72px;--ui-card-gap:24px;--ui-title:clamp(34px,3.15vw,48px);--ui-subtitle:22px;}
+main.site-background :is(h1,h2,h3){overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important;}
+main.site-background :is(.reference-about,.reference-approach,.reference-directions,.reference-services,.reference-contact){padding-bottom:var(--ui-section)!important;}
+main.site-background.home-page .reference-approach-panel{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:var(--ui-card-gap)!important;padding:32px!important;background:#181513!important;align-items:start;}
+main.site-background.home-page .reference-approach-heading{grid-column:1/-1;border:0!important;padding:0 0 20px!important;border-bottom:1px solid #FFFFFF30!important;}
+main.site-background.home-page #approach-title{max-width:none!important;word-break:normal!important;overflow-wrap:normal!important;text-wrap:balance;}
+main.site-background.home-page .reference-approach-point{display:flex;flex-direction:row;align-items:center;gap:14px;padding:0;min-height:70px;}
+main.site-background.home-page .reference-approach-link{position:static!important;grid-column:1/-1;justify-self:start;width:auto!important;height:48px!important;}
+main.site-background.home-page .reference-features{gap:var(--ui-card-gap)!important;}
+main.site-background.home-page .reference-course-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:var(--ui-card-gap)!important;}
+main.site-background.home-page .reference-course-card{grid-column:span 2!important;min-height:0!important;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0!important;border:1px solid #E5E0DC;background:#F8F7F5!important;color:#111;isolation:isolate;border-radius:20px;overflow:hidden;}
+main.site-background.home-page .reference-course-card:nth-child(n+4){grid-column:span 3!important;}
+main.site-background.home-page .reference-course-card img{position:static;width:100%;height:clamp(150px,16vw,220px);object-fit:contain;background:#201A17;z-index:auto;transform:none!important;}
+main.site-background.home-page .reference-course-card::after{display:none;}
+main.site-background.home-page .reference-course-card>div{padding:20px;min-height:118px;}
+main.site-background.home-page .reference-course-card h3,.site-background.home-page .reference-course-card p{color:#111!important;}
+main.site-background.home-page .reference-course-arrow{top:14px;right:14px;}
+main.site-background.home-page .reference-service-art{height:auto!important;aspect-ratio:1.44;background:#201A17;}
+main.site-background.home-page .reference-service-art img:nth-child(1){object-fit:contain!important;}
+main.site-background .school-program-grid{gap:var(--ui-card-gap)!important;}
+main.site-background .signature-folder .school-program-art{margin:0!important;height:clamp(175px,18vw,250px)!important;border-radius:18px 18px 0 0!important;background:#201A17;}
+main.site-background .school-program-art img{object-fit:contain!important;transform:none!important;}
+main.site-background .signature-folder-back{display:none!important;}
+main.site-background .signature-folder-front{margin:0!important;border-radius:0 0 18px 18px!important;min-height:230px!important;box-shadow:none!important;}
+main.site-background .signature-folder[data-tier="ultra"] .signature-folder-front{background:#F8F7F5!important;color:#111!important;border-color:#E5E0DC!important;}
+main.site-background .signature-folder[data-tier="ultra"] .signature-folder-front :is(h3,p,strong,span){color:#111!important;}
+main.site-background .signature-custom-art{margin:0!important;border-radius:18px 18px 0 0!important;height:clamp(175px,18vw,250px)!important;}
+main.site-background .school-direction-accordion,main.site-background.services-page .studio-accordion{gap:var(--ui-card-gap)!important;height:clamp(400px,36vw,500px)!important;}
+main.site-background .school-direction-card>img,main.site-background .studio-accordion-card>img{object-fit:cover;object-position:center;}
+main.site-background .school-direction-card[data-active="true"]>img,main.site-background .studio-accordion-card[data-active="true"]>img{object-fit:contain!important;object-position:right center!important;max-width:68%;left:auto;background:#1C1714;transform:none!important;}
+main.site-background .school-direction-card[data-active="true"],main.site-background .studio-accordion-card[data-active="true"]{background:#1C1714!important;}
+main.site-background .school-direction-card[data-active="true"]::after,main.site-background .studio-accordion-card[data-active="true"]::after{background:linear-gradient(90deg,#171412 0%,#171412F5 20%,#1714127A 48%,transparent 83%),linear-gradient(0deg,#171412E6,transparent 64%)!important;}
+main.site-background .school-direction-panel,main.site-background .studio-accordion-content{max-width:530px;padding:24px!important;}
+main.site-background .studio-cinema{min-height:0!important;background:#1B1714!important;}
+main.site-background .studio-cinema-visual{inset:0 0 0 50%!important;background:#201A17!important;}
+main.site-background .studio-cinema-visual img{object-fit:contain!important;object-position:center!important;transform:none!important;}
+main.site-background .studio-cinema-visual::after{background:linear-gradient(90deg,#1B1714,transparent 22%)!important;}
+main.site-background .studio-cinema-copy{max-width:54%!important;padding:clamp(32px,5vw,70px)!important;}
+main.site-background .studio-cinema h1{max-width:18ch!important;white-space:normal!important;text-transform:none!important;}
+main.site-background .studio-cinema h1 .studio-cinema-accent{display:inline!important;font-size:inherit!important;}
+main.site-background .studio-accordion-tabs{margin-bottom:var(--ui-card-gap)!important;}
+main.site-background .studio-directory{scroll-margin-top:112px;}
+main.site-background .studio-directory,main.site-background .studio-linked-gallery,main.site-background .studio-capabilities,main.site-background .studio-business,main.site-background .studio-workflow,main.site-background .studio-industries,main.site-background .studio-final{margin-top:var(--ui-section)!important;margin-bottom:0!important;}
+main.site-background .studio-cap-grid,main.site-background .studio-workflow-grid,main.site-background .studio-business{gap:var(--ui-card-gap)!important;}
+main.site-background .studio-shell>.unified-cta-section{margin-top:var(--ui-section)!important;}
+main.site-background .site-header .home-nav-wordmark{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;white-space:nowrap!important;width:auto!important;max-width:none!important;line-height:1!important;background:#fff!important;}
+main.site-background .site-header .home-nav-wordmark .reference-mark{flex:0 0 auto!important;display:inline-block!important;}
+main.site-background .site-header .home-nav-wordmark .multum-nav-name{display:inline-block!important;font-size:clamp(18px,2vw,28px)!important;font-weight:800!important;letter-spacing:-.055em!important;line-height:1!important;white-space:nowrap!important;color:#111!important;}
+main.site-background .site-header .home-nav-wordmark .multum-nav-name>span{color:#111!important;}
+@media(max-width:1100px){:root{--ui-card-gap:20px;--ui-section:64px;}main.site-background .school-direction-accordion,main.site-background.services-page .studio-accordion{gap:16px!important;}}
+@media(max-width:800px){:root{--ui-card-gap:16px;--ui-section:48px;--ui-title:32px;--ui-subtitle:20px;}
+main.site-background.home-page .reference-approach-panel{grid-template-columns:1fr!important;padding:24px!important;}
+main.site-background.home-page .reference-approach-heading{padding-bottom:16px!important;}
+main.site-background.home-page .reference-course-grid{grid-template-columns:1fr!important;}
+main.site-background.home-page .reference-course-card,main.site-background.home-page .reference-course-card:nth-child(n+4){grid-column:auto!important;}
+main.site-background.home-page .reference-course-card img{height:180px;}
+main.site-background.home-page .reference-course-card>div{min-height:0;padding:18px;}
+main.site-background .school-direction-accordion{height:auto!important;gap:var(--ui-card-gap)!important;}
+main.site-background.services-page .studio-accordion{height:720px!important;gap:var(--ui-card-gap)!important;}
+main.site-background .school-direction-card[data-active="true"]{height:430px!important;}
+main.site-background .school-direction-card[data-active="true"]>img,main.site-background .studio-accordion-card[data-active="true"]>img{max-width:100%;height:64%;object-position:center top!important;}
+main.site-background .school-direction-card[data-active="true"]::after,main.site-background .studio-accordion-card[data-active="true"]::after{background:linear-gradient(0deg,#171412 0%,#171412 30%,#17141288 57%,transparent 90%)!important;}
+main.site-background .school-direction-panel,main.site-background .studio-accordion-content{padding:16px!important;}
+main.site-background .studio-cinema-visual{position:relative!important;inset:auto!important;height:230px!important;width:100%!important;}
+main.site-background .studio-cinema-visual::after{background:none!important;}
+main.site-background .studio-cinema-copy{max-width:100%!important;padding:24px!important;}
+main.site-background .studio-cinema h1{max-width:none!important;}
+main.site-background .studio-cinema-copy .studio-actions{flex-wrap:wrap;}
+main.site-background .signature-folder-front{min-height:0!important;}
+main.site-background .site-header .home-nav-wordmark .multum-nav-name{font-size:19px!important;}
+}

@@ -13,7 +13,7 @@ export default function CoursesContent({ embedded = false, afterPortfolio }: { e
   <div className="school-program-grid">
    {programs.map((program,i)=><article className="school-program signature-folder" data-tier={program.theme} data-light-surface key={program.name}>
     <div className="signature-folder-back" aria-hidden="true"><span>0{i+1} / MULTUM</span></div>
-    <div className="school-program-art"><img src={program.theme==="basis"?"/images/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%20%D1%81%20%D0%BB%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3%D0%BE%D0%BC%20MULTUM.AI.png":"/images/multum-portfolio-upload/multum-work-art-02.webp"} alt="" loading="lazy" decoding="async"/></div>
+    <div className="school-program-art"><img src={program.theme==="basis"?"/images/topics/basic.svg":"/images/topics/ultra.svg"} alt="" loading="lazy" decoding="async"/></div>
     <div className="signature-folder-front"><div className="school-program-top"><span>{program.label}</span><span>0{i+1}</span></div>
     <h3>{program.name}</h3><p>{program.description}</p>
     <div className="school-program-bottom"><strong>{program.price} ₽</strong><a className="editorial-primary" href={"/courses/programs/"+program.theme+"/"}>Подробнее</a></div></div>
@@ -22,7 +22,7 @@ export default function CoursesContent({ embedded = false, afterPortfolio }: { e
     <div className="signature-folder-back" aria-hidden="true"><span>03 / MULTUM</span></div>
     <div className="signature-custom-art"><div className="school-custom-mark" aria-hidden="true">−40<span>%</span></div></div>
     <div className="signature-folder-front"><div className="school-program-top"><span>Индивидуальная программа</span><span>03</span></div>
-    <h3>Своя<br/>программа</h3><p>Выберите минимум 3 курса со скидкой 40%.</p>
+    <h3>Своя программа</h3><p>Выберите минимум 3 курса со скидкой 40%.</p>
     <div className="school-program-bottom"><a className="editorial-primary" href="/courses/programs/custom/">Собрать программу</a></div></div>
    </article>
   </div>

@@ -53,8 +53,7 @@ export const serviceExamples:Record<string,ServiceExample[]> = {
     },
     {
       "title": "Упаковка",
-      "service": "Дизайн упаковки",
-      "image": "/images/multum-portfolio-upload/multum-work-beauty-06.webp"
+      "service": "Дизайн упаковки"
     },
     {
       "title": "Презентация",
@@ -62,8 +61,7 @@ export const serviceExamples:Record<string,ServiceExample[]> = {
     },
     {
       "title": "Обложки и баннеры",
-      "service": "Баннер",
-      "image": "/images/multum-portfolio-upload/multum-work-fashion-07.webp"
+      "service": "Баннер"
     },
     {
       "title": "Социальные сети",
@@ -73,8 +71,7 @@ export const serviceExamples:Record<string,ServiceExample[]> = {
   "marketplace": [
     {
       "title": "Главное фото товара",
-      "service": "Главное фото карточки",
-      "image": "/images/multum-portfolio-upload/multum-work-electronics-01.webp"
+      "service": "Главное фото карточки"
     },
     {
       "title": "Инфографика",
@@ -82,13 +79,11 @@ export const serviceExamples:Record<string,ServiceExample[]> = {
     },
     {
       "title": "Комплект карточек",
-      "service": "Комплект карточки товара",
-      "image": "/images/multum-portfolio-upload/multum-work-jewelry-04.webp"
+      "service": "Комплект карточки товара"
     },
     {
       "title": "Видео товара",
-      "service": "Видео товара",
-      "image": "/images/multum-portfolio-upload/multum-work-beauty-05.webp"
+      "service": "Видео товара"
     },
     {
       "title": "Rich-контент",
@@ -98,18 +93,15 @@ export const serviceExamples:Record<string,ServiceExample[]> = {
   "video": [
     {
       "title": "Рекламный ролик",
-      "service": "Рекламный AI-ролик",
-      "image": "/images/multum-portfolio-upload/multum-work-automotive-03.webp"
+      "service": "Рекламный AI-ролик"
     },
     {
       "title": "Reels",
-      "service": "Монтаж Reels",
-      "image": "/images/multum-portfolio-upload/multum-work-fashion-06.webp"
+      "service": "Монтаж Reels"
     },
     {
       "title": "Оживление фото",
-      "service": "Оживление фотографии",
-      "image": "/images/multum-portfolio-upload/multum-work-portrait-01.webp"
+      "service": "Оживление фотографии"
     },
     {
       "title": "AI-аватар",
@@ -117,13 +109,11 @@ export const serviceExamples:Record<string,ServiceExample[]> = {
     },
     {
       "title": "Музыкальный клип",
-      "service": "Музыкальный клип",
-      "image": "/images/multum-portfolio-upload/multum-work-fashion-08.webp"
+      "service": "Музыкальный клип"
     },
     {
       "title": "Кинематографичный ролик",
-      "service": "Кинематографичный ролик",
-      "image": "/images/multum-portfolio-upload/multum-work-architecture-05.webp"
+      "service": "Кинематографичный ролик"
     }
   ],
   "greetings": [
@@ -251,8 +241,7 @@ export const serviceExamples:Record<string,ServiceExample[]> = {
   "marketing": [
     {
       "title": "Рекламные материалы",
-      "service": "Рекламный креатив",
-      "image": "/images/multum-portfolio-upload/multum-work-drinks-03.webp"
+      "service": "Рекламный креатив"
     },
     {
       "title": "Воронка продаж",
@@ -364,8 +353,7 @@ export const serviceExamples:Record<string,ServiceExample[]> = {
     },
     {
       "title": "Интерьер",
-      "service": "3D-визуализация интерьера",
-      "image": "/images/multum-portfolio-upload/multum-work-interiors-03.webp"
+      "service": "3D-визуализация интерьера"
     }
   ],
   "consult": [
