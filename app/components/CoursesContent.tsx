@@ -1,8 +1,9 @@
+import type { ReactNode } from "react";
 import { courses, directions, contact, programs } from "../data/courses";
 import { AddCourseButton, StartCustomProgram } from "./CourseCart";
 import PortfolioContent from "./PortfolioContent";
 
-export default function CoursesContent({ embedded = false }: { embedded?: boolean }) {
+export default function CoursesContent({ embedded = false, afterPortfolio }: { embedded?: boolean; afterPortfolio?: ReactNode }) {
   const Heading = embedded ? "h2" : "h1";
   return (
     <>
@@ -70,6 +71,7 @@ export default function CoursesContent({ embedded = false }: { embedded?: boolea
         </div>
       </section>
       <PortfolioContent />
+      {afterPortfolio}
       <section className="courses-screen courses-directions" id="directions" aria-labelledby="directions-title">
         <div className="courses-container">
           <header className="directions-heading">
