@@ -10,20 +10,26 @@ type Group=(typeof serviceGroups)[number];
 type Item=Group["items"][number];
 type ExampleEntry={example:ServiceExample;item:Item};
 function makeColumns(entries:ExampleEntry[]):ExampleEntry[][] {
- const columns:ExampleEntry[][]=[];
- let index=0;
- while(index<entries.length){
-  const size=columns.length%3===1&&entries.length-index>=2?2:1;
-  columns.push(entries.slice(index,index+size));index+=size;
- }
+ const columns:ExampleEntry[][]=[];let i=0;
+ while(i<entries.length){const size=columns.length%3===1&&entries.length-i>=2?2:1;columns.push(entries.slice(i,i+size));i+=size;}
  return columns;
 }
-const families=[
- {id:"creative",label:"Креатив",title:"Визуал и продакшн",description:"Фото, дизайн, видео и анимация",ids:["visual","design","marketplace","video","greetings","cartoons","series"],image:"/images/multum-portfolio-upload/multum-work-fashion-03.webp"},
- {id:"tech",label:"Технологии",title:"Цифровые решения",description:"Сайты, агенты и автоматизация",ids:["web","bots","automation","3d"]},
- {id:"strategy",label:"Стратегия",title:"Контент и стратегия",description:"Тексты, звук и продвижение",ids:["text","audio","marketing","consult"]}
-];
 const Arrow=()=> <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>;
+const asset=(slug:string)=>"/images/multum-portfolio-upload/multum-work-"+slug+".webp";
+const covers=[
+ {id:"visual",title:"AI-фотография",line:"Контент, который хочется рассматривать",photo:asset("beauty-03"),tone:"photo"},
+ {id:"video",title:"Видео и реклама",line:"Ролики, клипы, монтаж",photo:asset("automotive-01"),tone:"photo"},
+ {id:"cartoons",title:"Мультфильмы",line:"Персонажи и авторские истории",word:"2D / 3D",tone:"peach"},
+ {id:"greetings",title:"Видеопоздравления",line:"Личные истории и важные события",word:"Для вас",tone:"cream"},
+ {id:"web",title:"Сайты и приложения",line:"От лендинга до платформы",word:"WEB",tone:"green"},
+ {id:"bots",title:"AI-агенты и боты",line:"Ассистенты и автоматизация продаж",word:"AI",tone:"sage"},
+ {id:"design",title:"Дизайн и брендинг",line:"Визуальная идентичность",photo:asset("jewelry-01"),tone:"photo"},
+ {id:"series",title:"Сериалы и фильмы",line:"От сценария до готовой серии",word:"STORY",tone:"ink"}
+] as const;
+const featuredIds=new Set<string>(covers.map(c=>c.id));
+const priceOf=(g:Group)=>Math.min(...g.items.map(i=>i.price));
+const findGroup=(id:string)=>serviceGroups.find(g=>g.id===id);
+const readCategory=()=>{const hash=window.location.hash;const id=hash.startsWith("#service-")?hash.slice(9):"";return id==="all"||findGroup(id)?id:"landing";};
 function ProductionOrderForm({item}:{item:Item}){
  const [state,setState]=useState<"idle"|"sending"|"success"|"error">("idle");
  const [message,setMessage]=useState("");
@@ -61,60 +67,47 @@ function ProductionOrderForm({item}:{item:Item}){
   {state==="error"&&<p role="alert" style={{color:"#9b251b"}}>{message}</p>}
  </form>;
 }
+
+function ExampleGallery({group,onOrder}:{group:Group;onOrder:(item:Item,button:HTMLButtonElement)=>void}){
+ const columns=makeColumns((serviceExamples[group.id]||[]).flatMap(example=>{const item=group.items.find(s=>s.name===example.service);return item?[{example,item}]:[];}));
+ const track=useRef<HTMLDivElement>(null);
+ const [edges,setEdges]=useState({prev:false,next:false});
+ useEffect(()=>{const node=track.current;if(!node)return;node.scrollLeft=0;const sync=()=>{const prev=node.scrollLeft>2,next=node.scrollLeft+node.clientWidth<node.scrollWidth-2;setEdges(old=>old.prev===prev&&old.next===next?old:{prev,next});};sync();node.addEventListener("scroll",sync,{passive:true});const observer=new ResizeObserver(sync);observer.observe(node);return()=>{node.removeEventListener("scroll",sync);observer.disconnect();};},[group.id]);
+ function slide(direction:number){const node=track.current;if(!node)return;const max=Math.max(0,node.scrollWidth-node.clientWidth);const origin=node.getBoundingClientRect().left+node.clientLeft;const stops=[0,...Array.from(node.querySelectorAll<HTMLElement>(".studio-example-column")).map(col=>Math.max(0,Math.min(max,col.getBoundingClientRect().left-origin+node.scrollLeft))),max].sort((a,b)=>a-b);const x=node.scrollLeft;const target=direction>0?stops.find(stop=>stop>x+3):stops.slice().reverse().find(stop=>stop<x-3);node.scrollTo({left:target??(direction>0?max:0),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
+ if(!columns.length)return null;
+ return <section className="studio-gallery" aria-label="Что можно создать"><div className="studio-section-head"><div><p className="studio-kicker">CREATIVE POSSIBILITIES</p><h2>Что можно <em>создать.</em></h2></div>{(edges.prev||edges.next)&&<div className="studio-gallery-nav"><button type="button" disabled={!edges.prev} onClick={()=>slide(-1)} aria-label="Предыдущие идеи">←</button><button type="button" disabled={!edges.next} onClick={()=>slide(1)} aria-label="Следующие идеи">→</button></div>}</div><p className="studio-section-description">Выберите идею для своего проекта. Фотографии — визуальные концепции.</p><div className="studio-example-rail" style={{"--columns":Math.max(1,columns.length)} as CSSProperties} ref={track} tabIndex={0} role="region" aria-label="Галерея идей, горизонтальная прокрутка" onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();slide(e.key==="ArrowLeft"?-1:1);}}}>{columns.map((column,i)=><div className="studio-example-column" data-stack={column.length===2?"true":"false"} key={column[0].example.title}>{column.map(({example,item},j)=><button key={example.title} type="button" className="studio-example" data-photo={example.image?"true":"false"} data-tone={(i+j)%3} onClick={e=>onOrder(item,e.currentTarget)}>{example.image?<img src={example.image} alt="" loading="lazy" decoding="async"/>:<span className="studio-example-label">MULTUM / {group.title}</span>}<span className="studio-round-arrow"><Arrow/></span><span className="studio-example-copy"><b>{example.title}</b><small>от {rub(item.price)}</small></span></button>)}</div>)}</div></section>;
+}
 export default function ServicesCatalog(){
- const [category,setCategory]=useState("visual");
+ const [category,setCategory]=useState("landing");
  const [query,setQuery]=useState("");
  const [sort,setSort]=useState("asc");
- const [limit,setLimit]=useState(16);
+ const [limit,setLimit]=useState(8);
  const [selected,setSelected]=useState<Item|null>(null);
-
-
- const results=useRef<HTMLDivElement>(null);
- const exampleTrack=useRef<HTMLDivElement>(null);
- const [exampleEdges,setExampleEdges]=useState({prev:false,next:false});
  const dialog=useRef<HTMLDialogElement>(null);
  const opener=useRef<HTMLButtonElement|null>(null);
+ const active=findGroup(category);
  const normal=query.trim().toLocaleLowerCase("ru");
  const items=serviceGroups.flatMap(group=>group.items.map(item=>({...item,group:group.title,id:group.id+"-"+item.name,category:group.id}))).filter(item=>(category==="all"||item.category===category)&&(!normal||(item.name+" "+item.scope+" "+item.group).toLocaleLowerCase("ru").includes(normal))).sort((a,b)=>sort==="asc"?a.price-b.price:b.price-a.price);
- useEffect(()=>setLimit(16),[category,query,sort]);
- const active=serviceGroups.find(group=>group.id===category);
- const family=families.find(f=>f.ids.includes(category));
- const navigationGroups=family?serviceGroups.filter(g=>family.ids.includes(g.id)):serviceGroups;
- const exampleColumns=makeColumns(active?(serviceExamples[active.id]||[]).flatMap(example=>{const item=active.items.find(s=>s.name===example.service);return item?[{example,item}]:[];}):[]);
- useEffect(()=>{const node=exampleTrack.current;if(!node)return;node.scrollLeft=0;const sync=()=>{const prev=node.scrollLeft>2;const next=node.scrollLeft+node.clientWidth<node.scrollWidth-2;setExampleEdges(old=>old.prev===prev&&old.next===next?old:{prev,next});};sync();node.addEventListener("scroll",sync,{passive:true});const observer=new ResizeObserver(sync);observer.observe(node);return()=>{node.removeEventListener("scroll",sync);observer.disconnect();};},[category]);
- function slideExamples(direction:number){
-  const node=exampleTrack.current;if(!node)return;
-  const max=Math.max(0,node.scrollWidth-node.clientWidth);
-  const origin=node.getBoundingClientRect().left+node.clientLeft;
-  const padding=parseFloat(getComputedStyle(node).scrollPaddingLeft)||0;
-  const stops=[0,...Array.from(node.querySelectorAll<HTMLElement>(".services-example-column")).map(col=>Math.max(0,Math.min(max,col.getBoundingClientRect().left-origin+node.scrollLeft-padding))),max].sort((a,b)=>a-b);
-  const x=node.scrollLeft;
-  const target=direction>0?stops.find(stop=>stop>x+3):stops.slice().reverse().find(stop=>stop<x-3);
-  node.scrollTo({left:target??(direction>0?max:0),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
- }
- const choose=(id:string,scroll=false)=>{setCategory(id);setQuery("");setLimit(16);if(scroll)requestAnimationFrame(()=>results.current?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));};
+ useEffect(()=>{const sync=()=>{setCategory(readCategory());setQuery("");setLimit(8);};sync();window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync);},[]);
+ useEffect(()=>{const frame=requestAnimationFrame(()=>{if(category!=="landing")window.scrollTo({top:0,behavior:"instant"});else if(window.location.hash==="#service-directions")document.getElementById("service-directions")?.scrollIntoView({block:"start",behavior:"instant"});});return()=>cancelAnimationFrame(frame);},[category]);
  function open(item:Item,button:HTMLButtonElement){opener.current=button;setSelected(item);}
  useEffect(()=>{if(selected&&dialog.current&&!dialog.current.open)dialog.current.showModal();},[selected]);
- return <div className="services-catalog">
- <header className="services-cover services-studio-hero">
- <div className="services-cover-copy"><p className="portfolio-gallery-kicker">MULTUM AI / PRODUCTION STUDIO</p><h1>Ваши идеи.<br/>Наши <em>решения.</em></h1><p>Создаём контент, видео и цифровые продукты для бизнеса и личных проектов. Вы выбираете задачу — мы превращаем её в результат.</p><div className="services-cover-actions"><a href="#service-directions" data-glass="orange" className="portfolio-live-cta">Выбрать услугу <Arrow/></a><a href={contact} target="_blank" rel="noopener noreferrer" className="services-brief-link">Обсудить проект <Arrow/></a></div><div className="services-hero-meta"><span>Проекты любой сложности</span><span>Услуги от <strong>{rub(Math.min(...serviceGroups.flatMap(g=>g.items.map(i=>i.price))))}</strong></span></div></div>
- <aside className="services-hero-brief"><p className="services-brief-eyebrow">START HERE</p><h2>Что вам<br/>нужно создать?</h2><div className="services-quick-actions">{[["visual","Фото и дизайн","Визуалы, брендинг, карточки товаров"],["video","Видео и мультфильмы","Реклама, поздравления, сериалы"],["web","Сайт или AI-систему","Разработка, агенты, автоматизация"]].map(([id,title,desc])=><button type="button" key={id} onClick={()=>choose(id,true)}><span><b>{title}</b><small>{desc}</small></span><span className="services-quick-arrow"><Arrow/></span></button>)}</div><a className="services-hero-portfolio" href="/portfolio/#all-projects">Посмотреть наши работы <Arrow/></a></aside>
- </header>
- <section id="service-directions" className="services-category-section" aria-label="Направления услуг">
- <div className="services-section-head"><div><p className="portfolio-gallery-kicker">MULTUM / SERVICES</p><h2>Выберите <em>направление.</em></h2></div><button className="services-reset services-all-prices" data-glass="white" type="button" aria-pressed={category==="all"} onClick={()=>choose("all",true)}>Весь прайс <Arrow/></button></div>
- <div className="services-family-switch" aria-label="Выберите тип проекта">{families.map(f=><button key={f.id} type="button" className="services-family-tile" data-family={f.id} aria-pressed={family?.id===f.id} onClick={()=>{if(family?.id!==f.id)choose(f.ids[0]);}}>
- <span className="services-family-tile-label">{f.label}</span><span className="services-family-tile-title">{f.title}</span><span className="services-family-tile-desc">{f.description}</span>
+ const gallery=active||findGroup("visual");
+ return <div className="studio-shell">
+ {category==="landing"?<>
+ <header className="studio-hero"><div className="studio-hero-copy"><p className="studio-kicker"><i/> MULTUM AI / CREATIVE STUDIO</p><h1>Создаём то,<br/>что раньше<br/>казалось <em>невозможным.</em></h1><p className="studio-hero-description">AI-фотография, видео, мультфильмы и цифровые продукты. От идеи до готовой работы — для брендов и личных проектов.</p><div className="studio-actions"><a className="studio-primary" href="#service-directions">Выбрать услугу <Arrow/></a><a className="studio-secondary" href="/portfolio/#all-projects">Наши работы <Arrow/></a></div><p className="studio-start-price">Услуги от <b>{rub(Math.min(...serviceGroups.map(priceOf)))}</b></p></div><figure className="studio-hero-art"><img src={asset("fashion-03")} alt="Визуальная концепция MULTUM AI: fashion-кампания в архитектурной локации" fetchPriority="high" decoding="async"/><figcaption><span>ART DIRECTION / AI VISUAL</span><span>MULTUM STUDIO</span></figcaption></figure></header>
+ <section id="service-directions" className="studio-directory" aria-labelledby="studio-directory-title"><div className="studio-section-head"><div><p className="studio-kicker">SERVICES</p><h2 id="studio-directory-title">Выберите, что <em>создать.</em></h2></div><a className="studio-secondary" href="#service-all">Весь прайс <Arrow/></a></div><div className="studio-feature-grid">{covers.map(cover=>{const g=findGroup(cover.id);if(!g)return null;return <a href={"#service-"+g.id} key={g.id} className="studio-feature" data-tone={cover.tone}>{'photo' in cover&&<img src={cover.photo} alt="" loading="lazy" decoding="async"/>}{'word' in cover&&<span className="studio-feature-word" aria-hidden="true">{cover.word}</span>}<span className="studio-round-arrow"><Arrow/></span><span className="studio-feature-copy"><b>{cover.title}</b><small>{cover.line}</small><span>от {rub(priceOf(g))}</span></span></a>;})}</div>
+ <details className="studio-other"><summary>Другие направления <span aria-hidden="true">+</span></summary><div className="studio-other-grid">{serviceGroups.filter(g=>!featuredIds.has(g.id)).map(g=><a href={"#service-"+g.id} key={g.id}><span><b>{g.title}</b><small>от {rub(priceOf(g))}</small></span><Arrow/></a>)}</div></details></section>
+ {gallery&&<ExampleGallery key="landing-gallery" group={gallery} onOrder={open}/>}
+ <section className="studio-process"><div><p className="studio-kicker">PROCESS</p><h2>От идеи до результата.</h2></div><div className="studio-steps">{[["01","Обсуждаем задачу"],["02","Согласовываем смету"],["03","Создаём проект"]].map(([n,title])=><div key={n}><span>{n}</span><b>{title}</b></div>)}</div></section>
+ </>:<>
+ <section className="studio-detail" aria-labelledby="studio-price-title"><div className="studio-detail-top"><a href="#service-directions" className="studio-back">← Все направления</a>{category!=="all"&&<a href="#service-all" className="studio-secondary">Весь прайс <Arrow/></a>}</div><div className="studio-detail-head"><div><p className="studio-kicker">MULTUM AI / УСЛУГИ И ЦЕНЫ</p><h1 id="studio-price-title">{active?active.title:"Все услуги"}</h1><p>{active?active.description:"Выберите услугу или найдите её по названию."}</p></div>{active&&<div className="studio-detail-price"><small>Стоимость от</small><strong>{rub(priceOf(active))}</strong></div>}</div>
+ <div className="studio-price-panel"><div className="studio-toolbar"><label><span>Поиск услуги</span><input value={query} onChange={e=>{setQuery(e.target.value);setLimit(8);}} placeholder="Название или задача"/></label><label><span>Сортировка</span><select value={sort} onChange={e=>{setSort(e.target.value);setLimit(8);}}><option value="asc">По возрастанию цены</option><option value="desc">По убыванию цены</option></select></label></div>
+ <div className="studio-price-table">{items.slice(0,limit).map(item=><article key={item.id} className="studio-price-row"><div>{!active&&<small className="studio-row-category">{item.group}</small>}<h3>{item.name}</h3><p>{item.scope}</p></div><div className="studio-price-action"><strong>от {rub(item.price)}</strong><button type="button" className="studio-order-button" onClick={e=>open(item,e.currentTarget)} aria-label={"Заказать "+item.name}>Заказать <Arrow/></button></div></article>)}{!items.length&&<p className="studio-empty">Ничего не найдено. Попробуйте другой запрос.</p>}</div>{items.length>limit&&<button className="studio-more" type="button" onClick={()=>setLimit(n=>n+16)}>Показать ещё услуги ↓</button>}<p className="studio-note">Стартовые цены действуют для указанного базового объёма. Итоговая смета согласуется после брифа; сложность, правки, лицензии, подписки, API, хостинг и сторонние расходы могут оплачиваться отдельно. Возможность реализации и сроки подтверждаются до заказа.</p></div></section>
+ {active&&<ExampleGallery key={active.id} group={active} onOrder={open}/>}
+ </>}
+ <footer className="studio-final"><div><p className="studio-kicker">LET’S CREATE</p><h2>У вас есть идея.<br/>Давайте её реализуем.</h2><p>Расскажите о проекте — обсудим формат, стоимость и сроки.</p></div><a className="studio-primary" href={contact} target="_blank" rel="noopener noreferrer">Обсудить проект <Arrow/></a></footer>
+  <dialog ref={dialog} className="services-order-dialog" style={{maxHeight:"90dvh",overflowY:"auto"}} aria-label="Запрос на услугу" onClose={()=>{setSelected(null);opener.current?.focus({preventScroll:true});}} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}>{selected&&<div><button className="services-order-close" type="button" data-glass="white" onClick={()=>dialog.current?.close()} aria-label="Закрыть">×</button><p className="portfolio-gallery-kicker">MULTUM AI / PROJECT REQUEST</p><h2>{selected.name}</h2><p>{selected.scope}</p><strong>от {rub(selected.price)}</strong><ProductionOrderForm item={selected}/></div>}</dialog>
 
-
- <span className="services-family-tile-arrow"><Arrow/></span></button>)}</div>
- <div className="services-workspace" data-family={family?.id||"creative"}>
- <nav className="services-workspace-nav" aria-label="Услуги направления"><p className="services-nav-caption">Виды услуг</p><div className="services-workspace-options">{navigationGroups.map(group=><button key={group.id} type="button" className="services-direction-option" aria-pressed={category===group.id} onClick={()=>choose(group.id)}><span><b>{group.title}</b><small>от {rub(group.items[0].price)}</small></span><Arrow/></button>)}</div></nav>
- <section id="service-prices" ref={results} className="services-prices"><div className="services-section-head"><div><p className="portfolio-gallery-kicker">УСЛУГИ И ЦЕНЫ</p><h2>{active?active.title:"Прейскурант"}</h2>{active&&<p className="services-active-description">{active.description}</p>}</div>{active&&<span className="services-current-price">от <strong>{rub(active.items[0].price)}</strong></span>}</div>
- <div className="services-toolbar"><label className="services-search"><span>Поиск услуги</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={active?"Поиск в направлении":"Поиск по всем услугам"}/></label><label className="services-sort"><span>Сортировка</span><select value={sort} onChange={e=>setSort(e.target.value)}><option value="asc">Сначала доступные</option><option value="desc">Сначала дорогие</option></select></label></div>
- <div className="services-table-head" aria-hidden="true"><span>Услуга</span><span>Стоимость</span></div><div className="services-price-list">{(active?items:items.slice(0,limit)).map(item=><article key={item.id} className="services-price-row"><div>{!active&&<span className="services-row-category">{item.group}</span>}<h3>{item.name}</h3><p>{item.scope}</p></div><div className="services-row-action"><strong>от {rub(item.price)}</strong><button type="button" className="services-order-action" onClick={e=>open(item,e.currentTarget)} aria-label={"Заказать "+item.name}><span>Заказать</span><Arrow/></button></div></article>)}{!items.length&&<p className="services-empty">Ничего не найдено. Попробуйте другой запрос или направление.</p>}</div>{!active&&items.length>limit&&<button className="services-more" data-glass="white" type="button" onClick={()=>setLimit(n=>n+16)}>Показать ещё услуги ↓</button>}<p className="services-note">Стартовые цены действуют для указанного базового объёма. Итоговая смета согласуется после брифа; сложность, правки, лицензии, подписки, API, хостинг и сторонние расходы могут оплачиваться отдельно. Возможность реализации и сроки подтверждаются до заказа.</p></section></div></section>
- {active&&<section className="services-examples" data-family={family?.id||"creative"} aria-label="Что можно создать"><div className="services-section-head"><div><p className="portfolio-gallery-kicker">CREATIVE POSSIBILITIES</p><h2>Что можно <em>создать.</em></h2></div><div className="portfolio-gallery-carousel-nav" data-scrollable={exampleEdges.prev||exampleEdges.next?"true":"false"}><button type="button" data-glass="white" onClick={()=>slideExamples(-1)} disabled={!exampleEdges.prev} aria-label="Предыдущие идеи">←</button><button type="button" data-glass="white" onClick={()=>slideExamples(1)} disabled={!exampleEdges.next} aria-label="Следующие идеи">→</button></div></div><p className="services-examples-intro">Выберите идею для своего проекта. Фотографии — визуальные концепции.</p><div className="services-examples-grid services-examples-mosaic services-examples-rail" style={{"--example-count":Math.max(1,exampleColumns.length)} as CSSProperties} key={active.id} ref={exampleTrack} tabIndex={0} role="region" aria-label="Листайте идеи горизонтально" onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();slideExamples(e.key==="ArrowLeft"?-1:1);}}}>{exampleColumns.map((column,columnIndex)=><div className="services-example-column" data-stack={column.length===2?"true":"false"} key={column[0].example.title}>{column.map(({example,item},rowIndex)=><button key={example.title} type="button" className="services-example-card" data-tone={(columnIndex+rowIndex)%4} data-format={column.length===2?"small":"tall"} data-photo={example.image?"true":"false"} onClick={e=>open(item,e.currentTarget)}>{example.image?<img src={example.image} alt="" loading="lazy" decoding="async"/>:<div className="services-example-type" aria-hidden="true">{family?.label||"MULTUM AI"}</div>}<span className="services-example-arrow" aria-hidden="true"><Arrow/></span><span className="services-example-copy"><b>{example.title}</b><small>от {rub(item.price)}</small></span></button>)}</div>)}</div></section>}
- <section className="services-process" aria-labelledby="services-process-title"><div className="services-section-head"><div><p className="portfolio-gallery-kicker">КАК МЫ РАБОТАЕМ</p><h2 id="services-process-title">От задачи до <em>готового проекта.</em></h2></div></div><div className="services-process-grid">{[["01","Обсуждаем","Вы рассказываете об идее, целях и желаемом результате."],["02","Согласовываем","Уточняем формат, объём, стоимость и сроки до начала работы."],["03","Создаём","Выполняем согласованную задачу и передаём готовые материалы."]].map(([n,title,desc])=><article key={n}><span>{n}</span><h3>{title}</h3><p>{desc}</p></article>)}</div></section>
- <footer className="services-end"><div><p className="portfolio-gallery-kicker">LET’S CREATE</p><h2>Есть идея?<br/><em>Обсудим.</em></h2><p>Расскажите о задаче — подберём подходящий формат и согласуем стоимость.</p></div><a className="portfolio-live-cta" data-glass="orange" href={contact} target="_blank" rel="noopener noreferrer">Обсудить проект ↗</a></footer>
- <dialog ref={dialog} className="services-order-dialog" style={{maxHeight:"90dvh",overflowY:"auto"}} aria-label="Запрос на услугу" onClose={()=>{setSelected(null);opener.current?.focus({preventScroll:true});}} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}>{selected&&<div><button className="services-order-close" type="button" data-glass="white" onClick={()=>dialog.current?.close()} aria-label="Закрыть">×</button><p className="portfolio-gallery-kicker">MULTUM AI / PROJECT REQUEST</p><h2>{selected.name}</h2><p>{selected.scope}</p><strong>от {rub(selected.price)}</strong><ProductionOrderForm item={selected}/></div>}</dialog>
  </div>;
 }
