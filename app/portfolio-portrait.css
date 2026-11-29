@@ -100,3 +100,77 @@
  .site-background .portfolio-gallery .portfolio-gallery-filters {flex-wrap:nowrap;overflow-x:auto;}
 }
 @media(prefers-reduced-motion:reduce){.site-background .portfolio-gallery :is(.portfolio-collection-card,.portfolio-gallery-card){transition:none;}.site-background .portfolio-gallery :is(.portfolio-collections-track,.portfolio-gallery-track){scroll-behavior:auto;}}
+
+
+/* Editorial gallery: image-led cards, understated captions and consistent rails.
+   Original artwork remains available in the viewer; portrait previews fill their frame. */
+.site-background .portfolio-gallery {
+ --portrait-width:clamp(160px,14vw,216px);
+ --portrait-gap:clamp(14px,1.65vw,25px);
+ --portrait-radius:19px;
+ padding-top:clamp(56px,6vw,92px);
+ scroll-margin-top:calc(var(--layout-top,100px) + 26px);
+}
+.site-background .portfolio-gallery .portfolio-gallery-heading {
+ padding-bottom:clamp(18px,2.5vw,38px);margin-bottom:clamp(25px,3vw,46px);
+ border-bottom:1px solid rgba(17,17,17,.12);
+}
+.site-background .portfolio-gallery .portfolio-gallery-heading::before {
+ inset:-22px -12px -8px;
+ background:radial-gradient(ellipse at center,rgba(246,241,237,.94) 0%,rgba(246,241,237,.66) 55%,transparent 100%);
+}
+.site-background .portfolio-gallery .portfolio-gallery-heading h2 {font-size:clamp(42px,4.8vw,73px);}
+.site-background .portfolio-gallery .portfolio-gallery-heading>p {max-width:39ch;font-size:clamp(14px,1.16vw,17px);}
+.site-background .portfolio-gallery .portfolio-collections-top h3,
+.site-background .portfolio-gallery .portfolio-works-heading h3 {font-size:clamp(26px,2.6vw,39px);}
+.site-background .portfolio-gallery .portfolio-collections {margin-bottom:clamp(32px,4vw,60px);}
+.site-background .portfolio-gallery :is(.portfolio-collections-track,.portfolio-gallery-track) {
+ padding:4px 3px 15px;scroll-padding-inline:3px;scrollbar-width:none;
+}
+.site-background .portfolio-gallery :is(.portfolio-collections-track,.portfolio-gallery-track)::-webkit-scrollbar{display:none;}
+.site-background .portfolio-gallery .portfolio-collections-track .portfolio-collection-card,
+.site-background .portfolio-gallery .portfolio-gallery-track .portfolio-gallery-card {
+ background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;overflow:visible;
+}
+.site-background .portfolio-gallery .portfolio-collections-track .portfolio-collection-card[aria-pressed="true"] {
+ box-shadow:none;border:0;
+}
+.site-background .portfolio-gallery .portfolio-collection-media,
+.site-background .portfolio-gallery .portfolio-gallery-track .portfolio-gallery-media {
+ border:1px solid #ffffffe6;box-sizing:border-box;border-radius:var(--portrait-radius);
+ box-shadow:0 5px 16px rgba(17,17,17,.07);
+}
+.site-background .portfolio-gallery :is(.portfolio-collection-media,.portfolio-gallery-media)>img {
+ object-fit:cover;object-position:center;transition:transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.site-background .portfolio-gallery :is(.portfolio-collection-meta,.portfolio-gallery-meta) {
+ padding:12px 2px 6px;justify-content:flex-start;gap:5px;flex:1;
+}
+.site-background .portfolio-gallery :is(.portfolio-collection-title,.portfolio-project-title) {
+ font-size:clamp(14px,1.14vw,18px)!important;line-height:1.3!important;font-weight:550!important;
+}
+.site-background .portfolio-gallery .portfolio-collection-card[aria-pressed="true"] .portfolio-collection-media{outline:2px solid #ff5500;outline-offset:-2px;}
+.site-background .portfolio-gallery .portfolio-collection-card[aria-pressed="true"] .portfolio-collection-title{color:#B63C00!important;}
+.site-background .portfolio-gallery :is(.portfolio-collection-arrow,.portfolio-gallery-track .portfolio-gallery-arrow) {
+ width:34px;height:34px;top:10px;right:10px;
+}
+.site-background .portfolio-gallery .portfolio-gallery-filters {
+ margin-top:8px;margin-bottom:8px;
+}
+.site-background .portfolio-gallery .portfolio-gallery-meta .portfolio-project-category{font-size:10px;letter-spacing:.02em;}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .site-background .portfolio-gallery .portfolio-collection-card:hover .portfolio-collection-media>img,
+ .site-background .portfolio-gallery .portfolio-gallery-card:hover .portfolio-gallery-media>img {transform:scale(1.035);}
+}
+@media(max-width:800px){
+ .site-background .portfolio-gallery{--portrait-width:clamp(138px,41vw,182px);--portrait-gap:11px;--portrait-radius:15px;padding-top:36px;scroll-margin-top:96px;}
+ .site-background .portfolio-gallery .portfolio-gallery-heading{padding-bottom:18px;margin-bottom:25px;}
+ .site-background .portfolio-gallery .portfolio-gallery-heading h2{font-size:clamp(35px,9.2vw,55px);}
+ .site-background .portfolio-gallery .portfolio-gallery-heading>p{font-size:13px;}
+ .site-background .portfolio-gallery :is(.portfolio-collections-top,.portfolio-works-heading) h3{font-size:26px;}
+ .site-background .portfolio-gallery :is(.portfolio-collection-meta,.portfolio-gallery-meta){padding:9px 1px 4px;}
+ .site-background .portfolio-gallery :is(.portfolio-collection-title,.portfolio-project-title){font-size:14px!important;}
+ .site-background .portfolio-gallery :is(.portfolio-collection-arrow,.portfolio-gallery-track .portfolio-gallery-arrow){width:29px;height:29px;top:7px;right:7px;}
+ .site-background .portfolio-gallery :is(.portfolio-collection-media,.portfolio-gallery-media){box-shadow:none;}
+}
+@media(prefers-reduced-motion:reduce){.site-background .portfolio-gallery :is(.portfolio-collection-media,.portfolio-gallery-media)>img{transition:none;}}

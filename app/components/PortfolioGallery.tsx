@@ -23,6 +23,8 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
   const [selected,setSelected]=useState<string|null>(null);
   const [collection,setCollection]=useState<string|null>(null);
   const collectionTrack=useRef<HTMLDivElement>(null);
+  const [collectionEdges,setCollectionEdges]=useState({prev:false,next:false});
+  useEffect(()=>{const node=collectionTrack.current;if(!node)return;const sync=()=>{const prev=node.scrollLeft>2;const next=node.scrollLeft+node.clientWidth<node.scrollWidth-2;setCollectionEdges(old=>old.prev===prev&&old.next===next?old:{prev,next});};sync();node.addEventListener("scroll",sync,{passive:true});const observer=new ResizeObserver(sync);observer.observe(node);return()=>{node.removeEventListener("scroll",sync);observer.disconnect();};},[cards.length]);
   const worksHeading=useRef<HTMLHeadingElement>(null);
   const collections=themes.flatMap(([id,label])=>{
     const items=cards.filter(card=>card.theme===id);
@@ -40,7 +42,7 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
   function scrollCollections(direction:number){
     const node=collectionTrack.current;
     const first=node?.querySelector<HTMLElement>(".portfolio-collection-card");
-    if(node&&first)node.scrollBy({left:direction*(first.offsetWidth+(parseFloat(getComputedStyle(node).columnGap)||0)),behavior:"smooth"});
+    if(node&&first)node.scrollBy({left:direction*(first.offsetWidth+(parseFloat(getComputedStyle(node).columnGap)||0)),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   }
   const dialog=useRef<HTMLDialogElement>(null);
   const track=useRef<HTMLDivElement>(null);
@@ -161,21 +163,21 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
         <p className="portfolio-gallery-kicker"><span/> MULTUM AI / CREATIVE STUDIO</p>
         <h2>Все <em>работы.</em></h2>
       </div>
-      <p>От визуальной идеи до цифрового продукта. Исследуйте возможности искусственного интеллекта через наши проекты.</p>
+      <p>Визуальные истории, созданные с помощью искусственного интеллекта. Выберите коллекцию или исследуйте все работы.</p>
     </header>
     <section className="portfolio-collections" aria-label="Тематические коллекции">
-      <div className="portfolio-collections-top"><div><p className="portfolio-gallery-kicker">EXPLORE BY THEME</p><h3>Коллекции</h3></div>
-      <div className="portfolio-gallery-carousel-nav"><button type="button" data-glass="white" onClick={()=>scrollCollections(-1)} aria-label="Предыдущая коллекция">←</button><button type="button" data-glass="white" onClick={()=>scrollCollections(1)} aria-label="Следующая коллекция">→</button></div></div>
+      <div className="portfolio-collections-top"><div><p className="portfolio-gallery-kicker">CURATED COLLECTIONS</p><h3>Коллекции</h3></div>
+      <div className="portfolio-gallery-carousel-nav"><button type="button" data-glass="white" disabled={!collectionEdges.prev} onClick={()=>scrollCollections(-1)} aria-label="Предыдущая коллекция">←</button><button type="button" data-glass="white" disabled={!collectionEdges.next} onClick={()=>scrollCollections(1)} aria-label="Следующая коллекция">→</button></div></div>
       <div className="portfolio-collections-track" ref={collectionTrack} tabIndex={0} aria-label="Листайте коллекции" onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();scrollCollections(e.key==="ArrowLeft"?-1:1);}}}>
         {collections.map(theme=><button type="button" className="portfolio-collection-card" key={theme.id} aria-pressed={collection===theme.id} onClick={()=>chooseCollection(theme.id)}>
           <div className="portfolio-collection-media"><img src={theme.cover.src} alt="" loading="lazy" decoding="async"/><span className="portfolio-collection-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
-          <div className="portfolio-collection-meta"><span className="portfolio-collection-title">{theme.label}</span><span className="portfolio-collection-caption">Открыть коллекцию</span></div>
+          <div className="portfolio-collection-meta"><span className="portfolio-collection-title">{theme.label}</span></div>
         </button>)}
       </div>
     </section>
     <div className="portfolio-works-heading"><h3 ref={worksHeading}>{collection?themeLabel(collection):"Все проекты"}</h3>{collection&&<button type="button" data-glass="white" onClick={()=>chooseCollection(null)}>← Все работы</button>}</div>
     {!collection&&<nav className="portfolio-gallery-filters" aria-label="Фильтр работ">
-      {categories.map(item=><button key={item.id} type="button" data-glass={filter===item.id?"orange":"white"} aria-pressed={filter===item.id} onClick={()=>{rememberGuide();setFilter(item.id);}}>{item.label}</button>)}
+      {categories.filter(item=>item.id==="all"||cards.some(card=>card.category===item.id)).map(item=><button key={item.id} type="button" data-glass={filter===item.id?"orange":"white"} aria-pressed={filter===item.id} onClick={()=>{rememberGuide();setFilter(item.id);}}>{item.label}</button>)}
     </nav>}
     <div className="portfolio-gallery-carousel" role="region" aria-roledescription="карусель" aria-label="Галерея проектов">
       <div className="portfolio-gallery-carousel-nav">

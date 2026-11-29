@@ -22,6 +22,9 @@ const portfolioAssets = [
   ["3d-tv.gif","3D-телевизор","motion"],
 ] as const;
 
+// Temporarily unpublish these collections without removing original assets.
+const hiddenThemes = new Set(["animals","digital","motion","design"]);
+
 export default function PortfolioContent({ standalone = false }: { standalone?: boolean }) {
   const legacyThemes = ["digital","design","architecture","beauty","motion","portrait","portrait","design","fashion","digital","fashion","digital","animals","motion","motion"];
   const existingCards = portfolioAssets.filter(([file])=>existsSync(join(process.cwd(),"public","images",file)))
@@ -32,9 +35,11 @@ export default function PortfolioContent({ standalone = false }: { standalone?: 
     if (!existsSync(join(process.cwd(),"public","images",directory,file))) return [];
     return [{src:"/images/"+directory+encodeURIComponent(file),title,category,featured,theme:file==="multum-work-drinks-05.webp"?"art":file.match(/^multum-work-(.+)-\d+\.webp$/)?.[1]||category,moving:false}];
   });
-  const featured = uploads.filter(card=>card.featured);
+  const publishedUploads = uploads.filter(card=>!hiddenThemes.has(card.theme));
+  const publishedExisting = existingCards.filter(card=>!hiddenThemes.has(card.theme));
+  const featured = publishedUploads.filter(card=>card.featured);
   const order=["automotive","beauty","architecture","fashion","electronics","drinks","art","jewelry","interiors","portrait","animals","digital","motion","design"];
-  const groups=order.map(theme=>[...uploads,...existingCards].filter(card=>card.theme===theme));
+  const groups=order.map(theme=>[...publishedUploads,...publishedExisting].filter(card=>card.theme===theme));
   const cards:Array<(typeof groups)[number][number]>=[];
   // Interleave themes until exhausted. Prefer a different theme to the last
   // two whenever possible, including the final items of longer collections.
@@ -45,7 +50,7 @@ export default function PortfolioContent({ standalone = false }: { standalone?: 
     const group=candidates.find(g=>!recent.includes(g[0].theme))||candidates.find(g=>g[0].theme!==recent[recent.length-1])||candidates[0];
     const item=group.shift();if(item)cards.push(item);
   }
-  const covers = featured.length ? order.flatMap(theme=>featured.filter(card=>card.theme===theme)) : existingCards;
+  const covers = featured.length ? order.flatMap(theme=>featured.filter(card=>card.theme===theme)) : publishedExisting;
   // Keep the selected covers first, supplement with distinct stills to fill
   // a complete animated viewport without recycling the same images nearby.
   const coverSet=new Set(covers.map(card=>card.src));
