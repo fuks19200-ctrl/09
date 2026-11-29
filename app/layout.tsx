@@ -16,6 +16,7 @@ import './school-editorial.css';
 import './product-experience.css';
 import './project-lab.css';
 import './signature-ui.css';
+import './campaign-editorial.css';
 import SpatialMotion from './components/SpatialMotion';
 import EditorialMotion from './components/EditorialMotion';
 import SignatureMotion from './components/SignatureMotion';

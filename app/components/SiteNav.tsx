@@ -6,7 +6,7 @@ type Active="home"|"about"|"courses"|"portfolio"|"services";
 export default function SiteNav({active,directionBack=false}:{active:Active;directionBack?:boolean}){
  const [open,setOpen]=useState(false);
  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setOpen(false);};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[]);
- const links=[["home","Home","/"],["about","About us",active==="home"?"#about":"/#about"],["courses","Courses","/courses/"],["portfolio","Portfolio","/portfolio/"],["services","Services","/services/"]] as const;
+ const links=[["home","Home","/"],["about","About us","/about/"],["courses","Courses","/courses/"],["portfolio","Portfolio","/portfolio/"],["services","Services","/services/"]] as const;
  return <header className={"site-header site-header--responsive"+(directionBack?" site-header--direction":active==="home"?" site-header--home":"")} data-menu-open={open?"true":"false"}>
    {(!directionBack||active==="home")&&<a className={"home-nav-wordmark"+(active==="home"?"":" mobile-only-wordmark")} href="/" aria-label="MULTUM AI — главная">MULTUM <span>AI</span></a>}
    {directionBack&&<a className="direction-back" href="/courses/#directions">← Все направления</a>}

@@ -1,0 +1,114 @@
+/* Campaign art direction: original assets, original copy, existing routes.
+   Full-bleed opening, editorial project triptych, selective dark chapters. */
+:root{--campaign-paper:#fff;--campaign-ink:#111;--campaign-orange:#FF4D00;--campaign-dark:radial-gradient(ellipse at 90% 105%,#C3430B 0%,#61220E 18%,#21140F 43%,#111 73%);}
+main.site-background:not(.services-page){background:var(--campaign-paper)!important;}
+.site-background:not(.services-page){--editorial-space:clamp(52px,6vw,96px);}
+.site-background .editorial-section-head h1,.site-background .editorial-section-head h2,.services-page .studio-section-head h2{font-weight:700!important;letter-spacing:-.045em!important;line-height:1.1!important;}
+/* The actual founder campaign is the complete backdrop. No replacement image. */
+.site-background.home-page .school-opening.editorial-shell{width:100%;max-width:none;padding:0 0 var(--editorial-space);margin:0;}
+.site-background.home-page .school-campaign{min-height:clamp(620px,94svh,920px);border-radius:0;background:#F2ECE8;}
+.site-background.home-page .school-campaign-art img{object-position:65% center;transform:none;}
+.site-background.home-page .school-campaign-art::after{background:linear-gradient(90deg,#F4EFEBE8 0%,#F4EFEBB0 24%,#F4EFEB26 46%,transparent 63%);}
+.site-background.home-page .signature-hero-ghost{display:none;}
+.site-background.home-page .school-campaign-copy{width:min(57%,840px);padding:clamp(108px,15vh,170px) max(4vw,calc((100vw - 1540px)/2 + 62px)) 65px;}
+.site-background.home-page .school-campaign-copy h1{font-size:clamp(44px,7vw,108px)!important;line-height:.98!important;letter-spacing:-.075em!important;margin-bottom:16px!important;}
+.site-background.home-page .school-campaign-label{font-size:clamp(20px,2.5vw,36px);color:#B83C00;font-weight:750;text-transform:uppercase;line-height:1.12;letter-spacing:-.045em;}
+.site-background.home-page .school-campaign-description{border-left:2px solid #FF4D00;padding-left:13px;font-size:clamp(15px,1.4vw,21px);max-width:35ch;}
+.site-background.home-page .signature-slogan{font-size:clamp(11px,1.15vw,15px);}
+.site-background.home-page .school-campaign-links{width:min(100%,1540px);margin:0 auto;box-sizing:border-box;background:#111E;border:0;border-radius:18px 18px 0 0;padding:18px 24px;}
+.site-background.home-page .school-campaign-links a{padding-inline:20px;}
+/* Keep all existing programs, prices and purchase controls. Cleaner front
+   panels and deliberate, different photographic proportions. */
+.site-background .school-program-grid{padding-top:16px;gap:clamp(13px,1.6vw,24px);}
+.site-background .signature-folder .school-program-art,.site-background .signature-custom-art{height:clamp(190px,19vw,285px);margin:0 5px -20px;border-radius:21px 21px 0 0;}
+.site-background .signature-folder-front{box-shadow:0 8px 26px #1111,inset 0 1px 1px #fff8;border-color:#E8E3DF;}
+.site-background .signature-folder[data-tier="ultra"] .signature-folder-front{background:var(--campaign-dark);border-color:#FFFFFF33;box-shadow:0 10px 24px #1112,inset 0 1px 1px #ffffff44;}
+.site-background .signature-folder[data-tier="custom"] .signature-folder-front{background:linear-gradient(140deg,#fff,#FFF2E9);}
+.site-background .signature-folder-front h3{font-weight:750!important;letter-spacing:-.055em!important;}
+.site-background .signature-folder-front .school-program-bottom{gap:8px;}
+/* A cinematic chapter as in the reference, with original manifesto copy. */
+.site-background .school-manifesto-panel{background-image:var(--campaign-dark)!important;border-radius:28px!important;box-shadow:none!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);}
+.site-background .school-manifesto-art img{transform:none;min-height:420px;}
+.site-background .school-manifesto-copy h2{font-weight:750!important;text-transform:uppercase;font-size:clamp(34px,4.25vw,66px)!important;}
+.site-background .school-manifesto-copy>p:not(.editorial-kicker){max-width:37ch;}
+/* Image-led direction chooser retains the existing expanding interaction.
+   Selected card has breathing room, collapsed cards remain readable. */
+.site-background .school-directions .school-direction-accordion{gap:10px;height:clamp(370px,34vw,500px);}
+.site-background .school-direction-card{border-radius:19px;box-shadow:none;border:0;flex-basis:clamp(58px,7vw,100px);}
+.site-background .school-direction-card[data-active="true"]{flex:1 1 0;}
+.site-background .school-direction-card::before{opacity:0;}
+.site-background .school-direction-card[data-light-active="true"]::before{opacity:.35;}
+.site-background .school-direction-panel h3{font-weight:750!important;}
+.site-background .school-direction-short{font-size:14px;}
+/* A short curated editorial preview on home/courses. The separate portfolio
+   route keeps the full moving wall, collections and original gallery. */
+.site-background .campaign-portfolio{padding-top:8px;}
+.site-background .campaign-center-head{text-align:center;max-width:900px;margin:0 auto 30px;}
+.site-background .campaign-center-head h2{font-size:clamp(32px,4.2vw,64px)!important;line-height:1.08!important;letter-spacing:-.055em!important;font-weight:750!important;color:#111!important;margin:8px 0 12px!important;}
+.site-background .campaign-center-head h2 em{font-style:normal;color:#B83C00;}
+.site-background .campaign-center-head>p:not(.editorial-kicker){font-size:15px;color:#514A45;line-height:1.5;margin:0;}
+.site-background .campaign-projects{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(10px,1.5vw,22px);align-items:center;max-width:1160px;margin:auto;}
+.site-background .campaign-project{position:relative;isolation:isolate;display:block;min-width:0;aspect-ratio:4/5;overflow:hidden;border-radius:18px;color:#fff;text-decoration:none;background:#30241D;}
+.site-background .campaign-project:nth-child(2){aspect-ratio:4/5.6;}
+.site-background .campaign-project img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .55s cubic-bezier(.22,1,.36,1);}
+.site-background .campaign-project::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#111C,transparent 45%);}
+.site-background .campaign-project span{position:absolute;bottom:18px;left:17px;right:16px;font-size:clamp(14px,1.45vw,22px);font-weight:650;line-height:1.2;}
+.site-background .campaign-project i{position:absolute;top:13px;right:13px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#111;font:500 19px/1 sans-serif;}
+.site-background .campaign-portfolio-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:25px 0 0;}
+@media(hover:hover) and (pointer:fine){.site-background .campaign-project:hover img{transform:scale(1.045);}.site-background .campaign-project:hover i{background:#FF4D00;}}
+/* Founders remain real, untouched images and exact original text. */
+.site-background .editorial-about .about-hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);padding-block:var(--editorial-space);}
+.site-background .editorial-about .about-founders-portrait{mask-image:none;-webkit-mask-image:none;background:#F5F1ED;border-radius:22px;}
+.site-background .editorial-about .about-hero-copy #about-title{font-weight:750!important;}
+.site-background .editorial-about .about-details-inner{border-top:1px solid #DCD8D4;}
+.site-background .editorial-about .about-course-banner[data-glass="black"]{background-image:var(--campaign-dark)!important;border-radius:24px!important;box-shadow:none!important;}
+.site-background .editorial-about .about-course-banner__title strong{color:#FFAB75!important;}
+/* The commercial page shares the same art direction, not the same template. */
+.services-page .studio-cinema{border-radius:25px!important;box-shadow:none!important;background-image:radial-gradient(ellipse at 81% 63%,#9E350F 0%,#411C10 35%,#111 70%)!important;}
+.services-page .studio-cinema-visual img{transform:none;}
+.services-page .studio-capabilities,.services-page .studio-industries,.services-page .studio-final{background-image:var(--campaign-dark)!important;box-shadow:none!important;border-radius:25px!important;}
+.services-page .studio-cap-grid a{border-radius:16px;box-shadow:none;}
+.services-page .studio-cap-grid a:nth-child(2){background:linear-gradient(140deg,#FF9B36,#FF4D00 55%,#C43A0C);color:#111;}
+.services-page .studio-workflow-grid article.signature-process-card{border-radius:14px;box-shadow:none;}
+.services-page .studio-workflow-grid article.signature-process-card:first-child{background:#FF4D00;}
+.services-page .studio-workflow-grid .signature-process-card>span{font-weight:500;}
+.services-page .studio-example{border-radius:15px;}
+.services-page .multum-lab{border-radius:21px;background:#F5F3F1;}
+.site-background .school-consultation{background:var(--campaign-dark);border:0!important;border-radius:24px;margin:0 auto var(--editorial-space);width:calc(100% - 2 * var(--editorial-edge));max-width:calc(1540px - 2 * var(--editorial-edge));padding:clamp(23px,4vw,56px);color:#fff;}
+.site-background .school-consultation h2,.site-background .school-consultation p:not(.editorial-kicker){color:#fff!important;}
+.site-background .school-consultation .editorial-kicker{color:#FFD2B6;}
+.site-background .school-consultation h2{font-weight:700!important;}
+@media(max-width:1000px) and (min-width:801px){.site-background.home-page .school-campaign-copy{width:61%;}.site-background .school-direction-card{flex-basis:54px;}}
+@media(max-width:800px){
+ .site-background.home-page .school-opening.editorial-shell{padding:80px 0 35px;}
+ .site-background.home-page .school-campaign{min-height:0;display:flex;border-radius:0;}
+ .site-background.home-page .school-campaign-copy{width:100%;padding:24px 19px 20px;}
+ .site-background.home-page .school-campaign-copy h1{font-size:clamp(36px,10.6vw,68px)!important;}
+ .site-background.home-page .school-campaign-label{font-size:clamp(20px,5.4vw,28px);}
+ .site-background.home-page .school-campaign-art{aspect-ratio:16/9;}
+ .site-background.home-page .school-campaign-art img{object-fit:contain;object-position:center;}
+ .site-background.home-page .school-campaign-art::after{display:none;}
+ .site-background.home-page .school-campaign-links{border-radius:0;padding:8px 14px;}
+ .site-background.home-page .school-campaign-links a{padding:10px 4px;}
+ .site-background .school-program-grid{gap:27px;}
+ .site-background .signature-folder .school-program-art,.site-background .signature-custom-art{height:200px;}
+ .site-background .school-manifesto-panel{grid-template-columns:1fr;border-radius:18px!important;}
+ .site-background .school-manifesto-art img{min-height:0;}
+ .site-background .school-manifesto-copy h2{font-size:clamp(31px,9vw,48px)!important;}
+ .site-background .school-directions .school-direction-accordion{height:auto;gap:7px;}
+ .site-background .school-direction-card{flex:none;border-radius:13px;}
+ .site-background .school-direction-card[data-active="true"]{flex:none;}
+ .site-background .campaign-center-head{margin-bottom:18px;}
+ .site-background .campaign-center-head h2{font-size:clamp(27px,7.8vw,42px)!important;}
+ .site-background .campaign-projects{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:center;}
+ .site-background .campaign-project,.site-background .campaign-project:nth-child(2){border-radius:11px;aspect-ratio:9/16;}
+ .site-background .campaign-project:nth-child(2){transform:translateY(-4px);}
+ .site-background .campaign-project span{font-size:clamp(10px,2.7vw,13px);left:6px;right:6px;bottom:7px;overflow-wrap:anywhere;}
+ .site-background .campaign-project i{width:25px;height:25px;font-size:13px;top:5px;right:5px;}
+ .site-background .campaign-portfolio-actions{margin-top:16px;}
+ .site-background .editorial-about .about-hero{grid-template-columns:1fr;gap:20px;}
+ .site-background .editorial-about .about-founders-portrait{border-radius:16px;}
+ .site-background .school-consultation{border-radius:17px;padding:22px 17px;}
+ .services-page .studio-cinema,.services-page .studio-capabilities,.services-page .studio-industries,.services-page .studio-final{border-radius:19px!important;}
+}
+@media(prefers-reduced-motion:reduce){.site-background .campaign-project img{transition:none;}.site-background .campaign-project:hover img{transform:none;}}
