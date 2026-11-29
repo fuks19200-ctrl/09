@@ -124,3 +124,26 @@
  .site-background.home-page .reference-contact-panel>div{border-left:0;border-top:1px solid #FFFFFF40;padding:15px 0 0;}
 }
 @media(prefers-reduced-motion:reduce){.site-background.home-page .reference-course-card img{transition:none;}.site-background.home-page .reference-course-card:hover img{transform:none;}}
+
+/* Optical separation at the live gallery / services junction. Keep the
+   existing carousel, catalogue and copy; all changes are home-only. */
+.site-background.home-page .portfolio-section.portfolio-section--live{margin-bottom:clamp(32px,4vw,64px);scroll-margin-top:105px;}
+.site-background.home-page .reference-services{padding-top:clamp(12px,1.6vw,26px);padding-bottom:clamp(40px,4.5vw,70px);grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(24px,5vw,80px);}
+.site-background.home-page .reference-services>div:first-child{min-width:0;}
+.site-background.home-page .reference-services h2{max-width:16ch;}
+.site-background.home-page .reference-service-art{height:clamp(200px,21vw,320px);padding:14px 14px;box-sizing:border-box;overflow:visible;}
+.site-background.home-page .reference-service-art img{flex:none;box-sizing:border-box;width:33%;height:83%;border:2px solid #fff;border-radius:16px;box-shadow:0 9px 22px #1A130F15;}
+.site-background.home-page .reference-service-art img:nth-child(1){transform:rotate(-4deg) translateX(8%);}
+.site-background.home-page .reference-service-art img:nth-child(2){width:38%;height:100%;}
+.site-background.home-page .reference-service-art img:nth-child(3){transform:rotate(4deg) translateX(-8%);}
+.site-background.home-page .reference-contact-panel{min-height:clamp(160px,14vw,220px);box-sizing:border-box;}
+@media(min-width:1051px){
+ .site-background.home-page .site-header--home[data-signature-compact="true"][data-signature-theme="light"] .site-nav[data-glass]{background:#fff!important;border:1px solid #E7E2DE!important;box-shadow:0 4px 20px #1111!important;}
+ .site-background.home-page .site-header--home[data-signature-compact="true"][data-signature-theme="light"] .home-nav-wordmark{background:#fff;padding:8px 12px;border-radius:999px;box-shadow:0 4px 20px #1111;}
+}
+@media(max-width:800px){
+ .site-background.home-page .portfolio-section.portfolio-section--live{margin-bottom:26px;scroll-margin-top:86px;}
+ .site-background.home-page .reference-services{grid-template-columns:minmax(0,1fr);gap:15px;padding-top:8px;padding-bottom:32px;}
+ .site-background.home-page .reference-service-art{height:230px;padding:10px 8px;}
+ .site-background.home-page .reference-contact-panel{min-height:0;}
+}
