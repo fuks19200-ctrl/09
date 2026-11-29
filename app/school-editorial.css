@@ -1,0 +1,175 @@
+/* Independent editorial compositions for education. Services is deliberately
+ untouched. All content rails and artwork remain responsive and accessible. */
+main.site-background:not(.services-page){background:#fff!important;}
+main.site-background:not(.services-page)::before,main.site-background:not(.services-page)::after{display:none!important;}
+body:has(main.site-background:not(.services-page))::before{background:#fff;}
+.site-background:not(.services-page){--editorial-edge:clamp(18px,4vw,62px);--editorial-space:clamp(42px,6vw,88px);--editorial-radius:26px;}
+.site-background .editorial-shell{width:100%;max-width:1540px;margin:0 auto;box-sizing:border-box;padding-inline:var(--editorial-edge);min-width:0;scroll-margin-top:100px;}
+.site-background .editorial-kicker{font-size:11px;letter-spacing:.14em;font-weight:650;line-height:1.45;color:#625b55;margin:0 0 13px;}
+.site-background .editorial-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:0 0 24px;}
+.site-background .editorial-section-head h1,.site-background .editorial-section-head h2{font-size:clamp(33px,4.1vw,60px)!important;font-weight:650!important;line-height:1.06!important;letter-spacing:-.055em!important;margin:0!important;color:#111!important;}
+.site-background .editorial-section-head em{font-style:normal;color:#B83C00;}
+.site-background .editorial-section-head>p{font-size:15px;line-height:1.5;max-width:35ch;color:#514a45;margin:0;}
+.site-background :is(.editorial-primary,.editorial-secondary){display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:11px 19px;box-sizing:border-box;border-radius:999px;border:1px solid transparent;text-decoration:none;font:600 13px/1.25 var(--font-montserrat),sans-serif;white-space:normal;cursor:pointer;}
+.site-background .editorial-primary{background:#FF5500;color:#111;border-color:#FF5500;}
+.site-background .editorial-secondary{background:#fff;color:#111;border-color:#DCD8D4;}
+.site-background .editorial-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;}
+.site-background .editorial-shell :is(a,button):focus-visible{outline:2px solid #FF8038;outline-offset:3px;}
+/* Frame the original full campaign like the studio opening, not a cropped portrait. */
+.site-background .school-opening{padding-top:max(105px,calc(var(--layout-top,100px) + 10px));padding-bottom:var(--editorial-space);}
+.site-background .school-campaign{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--editorial-radius);background:#E9E5E1;min-height:clamp(510px,72svh,740px);display:flex;flex-direction:column;justify-content:flex-end;}
+.site-background .school-campaign-art{position:absolute;inset:0 0 0;z-index:-1;overflow:hidden;}
+.site-background .school-campaign-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:65% center;}
+.site-background .school-campaign-copy{margin:auto 0;padding:clamp(24px,4vw,62px);width:min(53%,760px);box-sizing:border-box;}
+.site-background .school-campaign-copy .editorial-kicker{color:#3C302A;}
+.site-background .school-campaign-copy h1{font-size:clamp(39px,6.05vw,94px)!important;line-height:.99!important;letter-spacing:-.075em!important;font-weight:800!important;white-space:nowrap;color:#111!important;margin:0 0 12px!important;}
+.site-background .school-campaign-copy h1 span{color:#FF5500;}
+.site-background .school-campaign-label{font-size:clamp(18px,2vw,30px);font-weight:600;letter-spacing:-.035em;margin:0 0 18px;}
+.site-background .school-campaign-description{max-width:33ch;font-size:clamp(14px,1.35vw,20px);line-height:1.55;margin:0 0 24px;color:#171717;}
+.site-background .school-campaign-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#111;color:#fff;padding:16px 23px;}
+.site-background .school-campaign-links a{display:flex;align-items:center;gap:12px;padding:7px 16px;min-width:0;color:#fff;text-decoration:none;}
+.site-background .school-campaign-links a+a{border-left:1px solid #ffffff30;}
+.site-background .school-campaign-links a>span{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:8px;background:#FF5500;color:#111;font-size:11px;font-weight:650;}
+.site-background .school-campaign-links a>div{display:grid;gap:5px;min-width:0;}
+.site-background .school-campaign-links b{font-size:13px;font-weight:600;}
+.site-background .school-campaign-links small{font-size:11px;color:#ddd;}
+.site-background .school-campaign-links i{font-style:normal;margin-left:auto;}
+/* Programs: three coherent offers, no fake glass or duplicate descriptions. */
+.site-background .school-programs{padding-bottom:var(--editorial-space);}
+.site-background.courses-page>.school-programs,.site-background.about-page .school-programs{padding-top:var(--editorial-space);}
+.site-background.courses-page:not(.direction-page)>.school-programs{padding-top:max(110px,calc(var(--layout-top,100px) + 15px));}
+.site-background .school-program-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.site-background .school-program{display:flex;flex-direction:column;min-width:0;padding:clamp(17px,2.1vw,30px);border:1px solid #E4DFDB;border-radius:22px;background:#F6F5F3;color:#111;}
+.site-background .school-program[data-tier="ultra"]{background:#fff;border-color:#DAD3CD;}
+.site-background .school-program[data-tier="custom"]{background:#FFE5D5;border-color:#F5D4C0;}
+.site-background .school-program-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#514A45;font-weight:600;margin-bottom:18px;}
+.site-background .school-program h3{font-size:clamp(27px,3vw,46px)!important;line-height:1.03!important;letter-spacing:-.055em!important;font-weight:700!important;margin:0 0 12px!important;color:#111!important;}
+.site-background .school-program>p{font-size:14px;line-height:1.5;margin:0 0 20px;color:#514a45;min-height:3em;}
+.site-background .school-program-art{height:clamp(150px,16vw,232px);border-radius:13px;overflow:hidden;margin-top:auto;}
+.site-background .school-program-art img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+.site-background .school-custom-mark{font-size:clamp(70px,9vw,128px);line-height:1;letter-spacing:-.09em;font-weight:750;color:#B83C00;margin:auto 0 0;}
+.site-background .school-custom-mark span{font-size:.48em;letter-spacing:-.05em;}
+.site-background .school-program-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid #1112;}
+.site-background .school-program-bottom strong{font-size:clamp(19px,2vw,29px);font-weight:650;letter-spacing:-.04em;white-space:nowrap;}
+.site-background .school-program-bottom .course-action{background:#FF5500!important;background-image:none!important;color:#111!important;border:1px solid #FF5500!important;box-shadow:none!important;border-radius:999px!important;min-height:44px;padding:10px 14px;font-size:12px;font-weight:600;}
+.site-background .school-program-bottom .course-action[data-selected="true"]{background:#111!important;color:#fff!important;border-color:#111!important;}
+/* The manifesto is one asymmetrical photographic chapter, not a dark text box. */
+.site-background .school-manifesto{padding-bottom:var(--editorial-space);}
+.site-background .school-manifesto-panel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);background:#111;color:#fff;border-radius:var(--editorial-radius);overflow:hidden;align-items:stretch;}
+.site-background .school-manifesto-art{min-width:0;overflow:hidden;}
+.site-background .school-manifesto-art img{display:block;width:100%;height:100%;min-height:360px;object-fit:cover;object-position:48% center;}
+.site-background .school-manifesto-copy{padding:clamp(24px,4vw,60px);align-self:center;min-width:0;}
+.site-background .school-manifesto-copy .editorial-kicker{color:#D8D0CA;}
+.site-background .school-manifesto-copy h2{font-size:clamp(34px,4.1vw,64px)!important;line-height:1.03!important;letter-spacing:-.06em!important;font-weight:700!important;color:#fff!important;margin:0 0 20px!important;}
+.site-background .school-manifesto-copy h2 em{font-style:normal;color:#FF8038;}
+.site-background .school-manifesto-copy>p:not(.editorial-kicker){font-size:clamp(15px,1.4vw,20px);line-height:1.5;color:#eee;margin:0 0 22px;}
+.site-background .school-manifesto-copy>p span{color:#FFB28B;}
+/* Actual expanding cards: same interaction grammar as SERVICES. */
+.site-background .school-directions{padding-bottom:var(--editorial-space);}
+.site-background .school-direction-accordion{display:flex;gap:12px;min-width:0;height:clamp(390px,39vw,530px);}
+.site-background .school-direction-card{position:relative;isolation:isolate;overflow:hidden;flex:0 0 68px;min-width:0;border-radius:25px;background:#262626;color:#fff;transition:flex-basis .45s cubic-bezier(.22,.75,.2,1),flex-grow .45s cubic-bezier(.22,.75,.2,1);}
+.site-background .school-direction-card[data-active="true"]{flex:1 1 0;}
+.site-background .school-direction-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
+.site-background .school-direction-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#111F,#1116 55%,#1113);}
+.site-background .school-direction-card[data-active="true"]::after{background:linear-gradient(0deg,#111F 0%,#111C 26%,#1115 65%,transparent);}
+.site-background .school-direction-trigger{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border:0;background:transparent;color:#fff;cursor:pointer;width:100%;font-family:inherit;z-index:2;}
+.site-background .school-direction-card[data-active="true"] .school-direction-trigger{inset:12px 12px auto auto;width:44px;height:44px;padding:0;justify-content:center;}
+.site-background .school-direction-number{font-size:12px;font-weight:650;}
+.site-background .school-direction-short{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:650;}
+.site-background .school-direction-plus{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#111;font-size:19px;flex:none;}
+.site-background .school-direction-card[data-active="true"] :is(.school-direction-number,.school-direction-short){display:none;}
+.site-background .school-direction-card[data-active="true"] .school-direction-plus{color:#FF5500;font-size:12px;}
+.site-background .school-direction-panel{position:absolute;inset:auto 24px 24px;max-width:520px;animation:school-panel-in .26s .12s both;}
+.site-background .school-direction-panel[hidden]{display:none;}
+.site-background .school-direction-panel .editorial-kicker{color:#F5F1EE;}
+.site-background .school-direction-panel h3{font-size:clamp(28px,3.4vw,48px)!important;font-weight:650!important;line-height:1.08!important;letter-spacing:-.045em!important;color:#fff!important;margin:0 0 10px!important;}
+.site-background .school-direction-panel>p:not(.editorial-kicker){font-size:14px;line-height:1.45;color:#eee;margin:0 0 12px;}
+.site-background .school-direction-modules{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:17px;}
+.site-background .school-direction-modules span{font-size:11px;color:#fff;border:1px solid #ffffff65;background:#1117;border-radius:999px;padding:7px 10px;}
+@keyframes school-panel-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* Preserve the approved moving gallery; frame it in the same site rail. */
+.site-background:not(.services-page) .portfolio-section--live .portfolio-live-hero{width:calc(100% - 2 * var(--editorial-edge));max-width:calc(1540px - 2 * var(--editorial-edge));margin-inline:auto;border-radius:var(--editorial-radius);min-height:clamp(520px,77svh,800px);--gallery-paper:255,255,255;}
+.site-background.portfolio-page .portfolio-section--standalone .portfolio-live-hero{margin-top:max(105px,calc(var(--layout-top,100px) + 10px));}
+.site-background:not(.services-page) .portfolio-section--live{min-height:0;padding-bottom:var(--editorial-space);}
+.site-background .portfolio-live-tile span{white-space:normal;font-size:clamp(12px,1.1vw,16px);background:#fff;}
+.site-background .portfolio-gallery .portfolio-gallery-heading::before,.site-background .portfolio-gallery :is(.portfolio-collections,.portfolio-gallery-carousel)::before{display:none!important;}
+/* Founders' exact original text and approach, arranged as two editorial spreads. */
+.site-background .editorial-about .about-hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(22px,5vw,72px);width:100%;max-width:1540px;margin:0 auto;min-height:0;padding:var(--editorial-space) var(--editorial-edge);box-sizing:border-box;}
+.site-background.about-page .editorial-about .about-hero{padding-top:max(105px,calc(var(--layout-top,100px) + 20px));}
+.site-background .editorial-about .about-hero:has(.about-founders-portrait)::before{display:none!important;}
+.site-background .editorial-about .about-founders-portrait{grid-column:1;grid-row:1;display:block;width:100%;height:auto;max-height:620px;object-fit:contain;margin:auto;border-radius:20px;}
+.site-background .editorial-about .about-hero-copy{grid-column:2;grid-row:1;min-width:0;width:100%;max-width:none;padding:0;margin:0;}
+.site-background .editorial-about .about-hero-copy #about-title{font-size:clamp(34px,4vw,60px)!important;line-height:1.09!important;letter-spacing:-.055em!important;font-weight:650!important;color:#111!important;}
+.site-background .editorial-about #about-title span,.site-background .editorial-about #about-title em{font-weight:inherit!important;}
+.site-background .editorial-about #about-title em{color:#B83C00!important;}
+.site-background .editorial-about .about-lead{font-size:clamp(15px,1.25vw,19px);line-height:1.6;max-width:55ch;}
+.site-background .editorial-about .about-lead+.about-lead{margin-top:12px;}
+.site-background .editorial-about .about-details{max-width:1540px;width:100%;margin:0 auto;min-height:0;padding:0 var(--editorial-edge) var(--editorial-space);}
+.site-background .editorial-about .about-details-inner{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,70px);max-width:none;align-items:start;border-top:1px solid #DCD8D4;padding-top:32px;}
+.site-background .editorial-about .about-details-inner>div{grid-column:auto;}
+.site-background .editorial-about #approach-title{font-size:clamp(31px,3.8vw,55px)!important;font-weight:650!important;line-height:1.12!important;}
+.site-background .editorial-about #approach-title span{color:#B83C00!important;}
+.site-background .editorial-about .about-details-copy p{font-size:clamp(15px,1.3vw,19px);line-height:1.65;}
+.site-background .editorial-about .about-course-banner[data-glass]{background:#111!important;background-image:none!important;border:1px solid #111!important;box-shadow:none!important;border-radius:22px!important;max-width:none;padding:clamp(20px,3vw,40px);}
+.site-background .editorial-about .about-course-banner__title{color:#fff!important;}
+.site-background .editorial-about .about-course-banner__title strong{color:#FF8038!important;}
+.site-background .school-consultation{display:flex;align-items:center;justify-content:space-between;gap:22px;padding-top:26px;padding-bottom:var(--editorial-space);}
+.site-background .school-consultation h2{font-size:clamp(25px,3.1vw,44px)!important;font-weight:650!important;line-height:1.12!important;letter-spacing:-.045em!important;margin:0 0 8px!important;}
+.site-background .school-consultation p:not(.editorial-kicker){font-size:14px;color:#514A45;margin:0;}
+.site-background .school-consultation .editorial-primary{flex:none;}
+/* Keep individual course routes usable: matte module rows and clear selection. */
+.site-background.multum-editorial.direction-page--gallery[class*="direction-theme--"] .direction-page-module{background:#F6F5F3!important;border:1px solid #E3DFDB!important;box-shadow:none!important;border-radius:16px;}
+.site-background.multum-editorial.direction-page--gallery[class*="direction-theme--"] .direction-page-module-footer .direction-module-select[data-selected="true"]{background:#111!important;color:#fff!important;border-color:#111!important;}
+.site-background.multum-editorial.direction-page--gallery[class*="direction-theme--"] .direction-page-module-footer .direction-module-select:not([data-selected="true"]){background:#FF5500!important;color:#111!important;border-color:#FF5500!important;}
+.site-background.multum-editorial.direction-page--gallery[class*="direction-theme--"] :is(.direction-support,.creative-bundle-offer){background:#111!important;border-color:#111!important;box-shadow:none!important;}
+.site-background.multum-editorial.direction-page--gallery[class*="direction-theme--"] :is(.direction-support,.creative-bundle-offer) :is(h2,p,strong,del){color:#fff!important;}
+@media(min-width:1051px){.site-background:not(.services-page) .site-header.site-header--responsive:not(.site-header--direction){left:var(--layout-edge);right:var(--layout-edge);width:auto;max-width:none;display:flex;justify-content:space-between;align-items:center;pointer-events:none;}.site-background:not(.services-page) .site-header .mobile-only-wordmark{display:inline-block;pointer-events:auto;}.site-background .site-header .site-nav{pointer-events:auto;}}
+@media(hover:hover) and (pointer:fine){.site-background .editorial-primary:hover{background:#FF8038;}.site-background .editorial-secondary:hover{border-color:#B83C00;}.site-background .school-campaign-links a:hover b{color:#FF8038;}}
+@media(max-width:1000px){.site-background .school-campaign-copy{width:60%;}.site-background .school-direction-card{flex-basis:54px;}.site-background .school-direction-accordion{gap:8px;}}
+@media(max-width:800px){
+ .site-background:not(.services-page){--editorial-edge:16px;--editorial-space:36px;--editorial-radius:18px;}
+ .site-background .school-opening{padding-top:87px;}
+ .site-background .school-campaign{min-height:0;display:flex;background:#F2EFEC;}
+ .site-background .school-campaign-art{position:relative;order:2;inset:auto;aspect-ratio:16/9;z-index:0;}
+ .site-background .school-campaign-art img{object-fit:contain;object-position:center;}
+ .site-background .school-campaign-copy{order:1;width:100%;padding:25px 18px 17px;}
+ .site-background .school-campaign-copy h1{font-size:clamp(36px,10vw,68px)!important;}
+ .site-background .school-campaign-description{font-size:14px;margin-bottom:16px;}
+ .site-background .school-campaign-label{font-size:19px;margin-bottom:11px;}
+ .site-background .school-campaign-links{order:3;grid-template-columns:1fr;padding:9px 12px;}
+ .site-background .school-campaign-links a{padding:10px 4px;}
+ .site-background .school-campaign-links a+a{border-left:0;border-top:1px solid #ffffff25;}
+ .site-background .school-campaign-links a>span{width:30px;height:30px;}
+ .site-background .editorial-section-head{align-items:flex-start;flex-direction:column;gap:9px;margin-bottom:16px;}
+ .site-background .editorial-section-head h1,.site-background .editorial-section-head h2{font-size:clamp(28px,7.4vw,43px)!important;}
+ .site-background .editorial-section-head>p{font-size:13px;}
+ .site-background .editorial-kicker{font-size:10px;margin-bottom:8px;}
+ .site-background .school-program-grid{grid-template-columns:1fr;gap:10px;}
+ .site-background .school-program{padding:18px;border-radius:17px;}
+ .site-background .school-program>p{min-height:0;}
+ .site-background .school-program-art{height:180px;}
+ .site-background .school-custom-mark{font-size:82px;}
+ .site-background .school-program h3{font-size:32px!important;}
+ .site-background .school-manifesto-panel{grid-template-columns:1fr;}
+ .site-background .school-manifesto-art img{min-height:0;aspect-ratio:16/10;object-fit:cover;}
+ .site-background .school-manifesto-copy{padding:23px 17px;}
+ .site-background .school-manifesto-copy h2{font-size:40px!important;}
+ .site-background .school-direction-accordion{height:auto;flex-direction:column;gap:7px;}
+ .site-background .school-direction-card{flex:none;height:58px;border-radius:14px;transition:height .35s;}
+ .site-background .school-direction-card[data-active="true"]{flex:none;height:365px;}
+ .site-background .school-direction-trigger{flex-direction:row;justify-content:flex-start;padding:8px 11px;}
+ .site-background .school-direction-short{writing-mode:horizontal-tb;transform:none;}
+ .site-background .school-direction-plus{margin-left:auto;width:34px;height:34px;}
+ .site-background .school-direction-panel{inset:auto 15px 17px;}
+ .site-background .school-direction-panel h3{font-size:27px!important;}
+ .site-background .school-direction-panel>p:not(.editorial-kicker){font-size:13px;}
+ .site-background .school-direction-modules span{font-size:10px;padding:5px 7px;}
+ .site-background:not(.services-page) .portfolio-section--live .portfolio-live-hero{min-height:610px;padding:65px 16px 80px;}
+ .site-background.portfolio-page .portfolio-section--standalone .portfolio-live-hero{margin-top:86px;}
+ .site-background .editorial-about .about-hero{grid-template-columns:1fr;padding-top:var(--editorial-space);}
+ .site-background .editorial-about .about-founders-portrait{grid-column:1;grid-row:2;max-height:440px;}
+ .site-background .editorial-about .about-hero-copy{grid-column:1;grid-row:1;}
+ .site-background .editorial-about .about-details-inner{grid-template-columns:1fr;gap:14px;}
+ .site-background .school-consultation{flex-direction:column;align-items:flex-start;gap:15px;}
+}
+@media(prefers-reduced-motion:reduce){.site-background .school-direction-card{transition:none;}.site-background .school-direction-panel{animation:none;}}

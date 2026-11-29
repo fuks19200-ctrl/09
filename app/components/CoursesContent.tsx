@@ -1,106 +1,35 @@
 import type { ReactNode } from "react";
-import { courses, directions, contact, programs } from "../data/courses";
+import { contact, programs } from "../data/courses";
 import { AddCourseButton, StartCustomProgram } from "./CourseCart";
 import PortfolioContent from "./PortfolioContent";
+import DirectionExplorer from "./DirectionExplorer";
 
 export default function CoursesContent({ embedded = false, afterPortfolio }: { embedded?: boolean; afterPortfolio?: ReactNode }) {
-  const Heading = embedded ? "h2" : "h1";
-  return (
-    <>
-      <section className="creative-manifesto creative-manifesto--centered" id="manifesto" aria-labelledby="manifesto-title">
-        <div className="creative-manifesto__copy">
-          <Heading id="manifesto-title">
-            <span>Мыслить</span>
-            <span>Создавать</span>
-            <span>Опережать</span>
-          </Heading>
-          <div className="creative-manifesto__actions">
-            <a className="creative-manifesto__primary" data-glass="orange" href="#programs">Выбрать курс</a>
-          </div>
-        </div>
-        <div className="creative-philosophy-image creative-manifesto__portrait" data-spatial-art="" aria-hidden="true" />
-        <section className="creative-philosophy" id="philosophy" aria-labelledby="philosophy-heading">
-          <div className="creative-philosophy-copy">
-            <h2 id="philosophy-heading">Технологии меняют мир<br />Мы учим <span>менять его вместе с ними</span></h2>
-          </div>
-        </section>
-      </section>
-      <section className="courses-screen courses-intro" id="programs" aria-labelledby="courses-title">
-        <div className="courses-container">
-          <div className="courses-program-layout">
-            <header className="courses-manifesto">
-              <p className="courses-kicker">ОСНОВНЫЕ КУРСЫ</p>
-              <h2 id="courses-title" className="courses-programs-title">Программы <span>обучения</span></h2>
-              <p className="courses-manifesto-description">Две готовые программы или набор курсов на выбор.</p>
-            </header>
-            <div className="program-grid bento-layout">
-            {programs.map((program) => (
-              <article className={"program-card program-card--" + program.theme} data-glass="white" key={program.name}>
-                <div className="program-card-copy">
-                <div className="program-topline">
-                  <p className="program-label">{program.label}</p>
-                  <span className="program-index" aria-hidden="true">{program.theme === "basis" ? "01" : "02"}</span>
-                </div>
-                <h3 className="program-name">{program.name}</h3>
-                <p className="program-description">{program.description}</p>
-                <div className="program-footer">
-                  <strong aria-label={program.price + " рублей"}>{program.price}</strong>
-                  <AddCourseButton courseId={program.theme} className="course-action" data-glass="orange" />
-                </div>
-                </div>
-                <div className="program-card-media"></div>
-              </article>
-            ))}
-              <article className="program-card program-card--custom" data-glass="clear">
-                <div className="program-card-copy">
-                  <div className="program-topline">
-                    <p className="program-label">Индивидуальная программа</p>
-                    <span className="program-index" aria-hidden="true">03</span>
-                  </div>
-                  <h3 className="program-name">Своя программа</h3>
-                  <p className="program-description">Выберите минимум 3 курса со скидкой 40%.</p>
-                  <div className="program-footer">
-                    <StartCustomProgram />
-                  </div>
-                </div>
-                <div className="program-card-media"></div>
-              </article>
-            </div>
-          </div>
-          <a className="courses-next" href="#directions">Все направления</a>
-        </div>
-      </section>
-      <PortfolioContent />
-      {afterPortfolio}
-      <section className="courses-screen courses-directions" id="directions" aria-labelledby="directions-title">
-        <div className="courses-container">
-          <header className="directions-heading">
-            <div>
-              <p className="courses-kicker">СПЕЦИАЛИЗАЦИИ</p>
-              <h2 id="directions-title">Направления <span>обучения</span></h2>
-            </div>
-            <p>Пять направлений, десять курсов.</p>
-          </header>
-          <div className="specialty-grid specialty-grid--directions bento-directions">
-            {directions.map((direction) => {
-              const modules = courses.filter((course) => direction.modules.includes(course.name));
-              return (
-                <a className={"specialty-card specialty-card--direction specialty-card--" + direction.theme + " direction-theme--" + direction.slug} data-glass="white" key={direction.name} href={"/courses/" + direction.slug + "/"} aria-label={"Подробнее: " + direction.name}>
-                  <div className="specialty-content">
-                    <div className="folder-meta"><span>{direction.code}</span><span aria-hidden="true">↗</span></div>
-                    <h3>{direction.name}</h3>
-                    <p>{direction.description}</p>
-                    <div className="direction-card-footer">
-                      <span>{modules.length === 1 ? "1 курс" : modules.length + " курса"}</span>
-                    </div>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
-          <div className="courses-help"><p>Нужна помощь с выбором курса?</p><a className="course-action" data-glass="orange" href={contact}>Консультация</a></div>
-        </div>
-      </section>
-    </>
-  );
+ const Heading=embedded?"h2":"h1";
+ return <>
+ <section className="editorial-shell school-programs" id="programs" aria-labelledby="courses-title">
+  <header className="editorial-section-head"><div><p className="editorial-kicker">ОСНОВНЫЕ КУРСЫ</p><Heading id="courses-title">Программы <em>обучения.</em></Heading></div><p>Две готовые программы или набор курсов на выбор.</p></header>
+  <div className="school-program-grid">
+   {programs.map((program,i)=><article className="school-program" data-tier={program.theme} key={program.name}>
+    <div className="school-program-top"><span>{program.label}</span><span>0{i+1}</span></div>
+    <h3>{program.name}</h3><p>{program.description}</p>
+    <div className="school-program-art"><img src={program.theme==="basis"?"/images/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%20%D1%81%20%D0%BB%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3%D0%BE%D0%BC%20MULTUM.AI.png":"/images/multum-portfolio-upload/multum-work-art-02.webp"} alt="" loading="lazy" decoding="async"/></div>
+    <div className="school-program-bottom"><strong>{program.price} ₽</strong><AddCourseButton courseId={program.theme} className="course-action editorial-primary" label="Выбрать"/></div>
+   </article>)}
+   <article className="school-program school-custom" data-tier="custom">
+    <div className="school-program-top"><span>Индивидуальная программа</span><span>03</span></div>
+    <h3>Своя<br/>программа</h3><p>Выберите минимум 3 курса со скидкой 40%.</p>
+    <div className="school-custom-mark" aria-hidden="true">−40<span>%</span></div>
+    <div className="school-program-bottom"><StartCustomProgram /></div>
+   </article>
+  </div>
+ </section>
+ <section className="editorial-shell school-manifesto" id="manifesto" aria-labelledby="manifesto-title">
+  <div className="school-manifesto-panel"><div className="school-manifesto-art"><img src="/images/Serenita%CC%88t%20im%20orangefarbenen%20Sonnenlicht.png" alt="" loading="lazy" decoding="async"/></div><div className="school-manifesto-copy"><p className="editorial-kicker">ФИЛОСОФИЯ MULTUM AI</p><h2 id="manifesto-title">Мыслить.<br/>Создавать.<br/><em>Опережать.</em></h2><p id="philosophy-heading">Технологии меняют мир. Мы учим <span>менять его вместе с ними.</span></p><a href="#programs" className="editorial-primary">Выбрать курс <span aria-hidden="true">↗</span></a></div></div>
+ </section>
+ <DirectionExplorer />
+ <PortfolioContent />
+ {afterPortfolio}
+ <section className="editorial-shell school-consultation"><div><p className="editorial-kicker">MULTUM AI / EDUCATION</p><h2>Нужна помощь с выбором курса?</h2><p>Обсудим ваши цели и подходящий формат обучения.</p></div><a className="editorial-primary" href={contact}>Консультация <span aria-hidden="true">↗</span></a></section>
+ </>;
 }

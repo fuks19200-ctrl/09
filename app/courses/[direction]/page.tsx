@@ -30,7 +30,7 @@ export default async function DirectionPage({ params }: Props) {
   const galleryImages = directionImages(direction.slug);
 
   return (
-    <main className={"site-background courses-page direction-page direction-page--gallery" + " direction-theme--" + direction.slug + (isCreative ? " direction-page--red" : "")}>
+    <main className={"site-background courses-page direction-page direction-page--gallery multum-editorial" + " direction-theme--" + direction.slug + (isCreative ? " direction-page--red" : "")}>
       <SiteNav active="courses" directionBack />
       <section className="direction-page-screen" aria-labelledby="direction-title">
         <div className="courses-container">

@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 
 export default function About() {
   return (
-    <main className="site-background about-page">
+    <main className="site-background about-page multum-editorial">
       <SiteNav active="about" />
-      <AboutContent />
+      <div className="editorial-about"><AboutContent /></div>
       <div className="courses-page courses-embedded" id="courses" aria-label="Курсы MULTUM AI">
         <CoursesContent embedded />
       </div>
