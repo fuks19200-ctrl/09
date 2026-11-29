@@ -15,8 +15,10 @@ import './editorial-refinement.css';
 import './school-editorial.css';
 import './product-experience.css';
 import './project-lab.css';
+import './signature-ui.css';
 import SpatialMotion from './components/SpatialMotion';
 import EditorialMotion from './components/EditorialMotion';
+import SignatureMotion from './components/SignatureMotion';
 import FunnelConsent from './components/FunnelConsent';
 import { AccountProvider } from './components/Account';
 import { CourseCartProvider } from './components/CourseCart';
@@ -27,5 +29,5 @@ export const metadata: Metadata = { title: 'MULTUM AI', description: 'Школа
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', colorScheme: 'light' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ru"><body className={`${montserrat.variable} ${montserrat.className}`}><CourseCartProvider><AccountProvider><SpatialMotion /><EditorialMotion />{children}<FunnelConsent/></AccountProvider></CourseCartProvider></body></html>;
+  return <html lang="ru"><body className={`${montserrat.variable} ${montserrat.className}`}><CourseCartProvider><AccountProvider><SpatialMotion /><EditorialMotion /><SignatureMotion />{children}<FunnelConsent/></AccountProvider></CourseCartProvider></body></html>;
 }

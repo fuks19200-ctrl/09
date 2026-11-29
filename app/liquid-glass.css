@@ -6,14 +6,23 @@
  */
 :root {
   --multum-white:#FFFFFF;
-  --multum-orange:#FF5500;
+  --multum-orange:#FF4D00;
+  --multum-off-white:#F7F7F5;
+  --multum-black:#080808;
+  --multum-graphite:#1C1C1C;
+  --multum-orange-dark:#D93800;
+  --multum-amber:#FF7800;
+  --multum-warm-light:#FFD28A;
+  --radius-small:12px;--radius-medium:20px;--radius-card:27px;--radius-section:36px;--radius-pill:999px;
+  --motion-fast:180ms;--motion-normal:350ms;--motion-slow:600ms;
+  --ease-premium:cubic-bezier(.22,1,.36,1);
   --multum-carbon:#111111;
   --color-orange:var(--multum-orange);
   --color-orange-readable:#A93800;
   --color-black:var(--multum-carbon);
   --glass-white:rgba(255, 255, 255, 0.18);
   --glass-black:rgba(17, 17, 17, 0.65);
-  --glass-orange:rgba(255, 85, 0, 0.75);
+  --glass-orange:rgba(255, 77, 0, 0.90);
   --glass-clear:rgba(255, 255, 255, 0.06);
   --glass-edge:rgba(255,255,255,0.3);
   --glass-edge-dark:rgba(255,255,255,0.15);

@@ -8,7 +8,7 @@ export default function AboutContent({ embedded = false }: { embedded?: boolean 
   const Heading = embedded ? "h2" : "h1";
   return (
     <>
-      <section className={"about-hero" + (foundersPortrait ? " about-hero--transparent" : "")} aria-labelledby="about-title">
+      <section data-header-theme="light" className={"about-hero" + (foundersPortrait ? " about-hero--transparent" : "")} aria-labelledby="about-title">
         {foundersPortrait && <img className="about-founders-portrait" src={"/images/" + encodeURIComponent(foundersPortrait)} alt="Основательницы MULTUM AI" width={1101} height={1429} /> }
         <div className="about-hero-copy">
           <p className="about-eyebrow">О нас</p>
@@ -34,7 +34,7 @@ export default function AboutContent({ embedded = false }: { embedded?: boolean 
             <p>Для нас важно, чтобы после обучения вы не просто знали, как работают нейросети, а понимали, как использовать их для достижения собственных целей.</p>
           </div>
         </div>
-        <div className="about-course-banner" data-glass="black">
+        <div className="about-course-banner" data-glass="black" data-header-theme="dark">
           <div className="about-course-banner__copy">
             <p className="about-course-banner__title">Наша задача — не просто научить вас работать с технологиями, а научить <strong>мыслить на шаг вперёд.</strong></p>
           </div>

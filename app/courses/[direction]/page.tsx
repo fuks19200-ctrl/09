@@ -42,7 +42,7 @@ export default async function DirectionPage({ params }: Props) {
               <h1 id="direction-title"><span>{direction.name}</span></h1>
               <p className="direction-editorial-description">{direction.description}</p>
               {isCreative ? (
-                <RegularModeOnly><div className="creative-bundle-offer" data-glass="black">
+                <RegularModeOnly><div className="creative-bundle-offer" data-glass="black" data-light-surface>
                   <p className="creative-bundle-caption">Полный курс</p>
                   <div className="creative-bundle-price">
                     <strong>{creativeBundle.price}</strong>
@@ -60,7 +60,7 @@ export default async function DirectionPage({ params }: Props) {
             </div>
             <div className="direction-page-grid">
               {modules.map((course) => (
-                <article className="direction-page-module" data-glass="white" key={course.name}>
+                <article className="direction-page-module" data-glass="white" data-light-surface key={course.name}>
                   <span className="direction-module-index" aria-hidden="true">{String(modules.indexOf(course) + 1).padStart(2,"0")}</span>
                   <div className="direction-module-copy">
                     <h3>{course.name}</h3>
@@ -74,7 +74,7 @@ export default async function DirectionPage({ params }: Props) {
               ))}
             </div>
           </section>
-          <section className="direction-support" data-glass="black" aria-labelledby="direction-support-title">
+          <section className="direction-support" data-glass="black" data-header-theme="dark" aria-labelledby="direction-support-title">
             <div className="direction-support-copy">
               <p className="direction-support-label">Консультация</p>
               <h2 id="direction-support-title">Нужна помощь с выбором?</h2>
