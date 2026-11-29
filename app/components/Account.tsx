@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type FormEvent } from "react";
+import {usePathname} from "next/navigation";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { createAccountClient, canSignUpWithoutConfirmation } from "../data/account-client";
 import { questions, sanitizeAnswers, recommendations, answerText, optionLabel, type Answers } from "../data/account-questions";
@@ -8,7 +9,7 @@ import { courses, programs, creativeBundle, customCoursePrice, parseCoursePrice,
 
 type Screen="login"|"forgot"|"reset"|"questions"|"signup"|"confirm"|"account"|"preview";
 type Purchase={id:string; product_id:string; product_name:string; description:string; amount:number; purchased_at:string};
-const AccountContext=createContext<{open:()=>void;user:User|null}>({open:()=>{},user:null});
+const AccountContext=createContext<{open:()=>void;user:User|null;panel?:ReactNode}>({open:()=>{},user:null});
 const draftKey="multum-onboarding-draft-v1";
 const money=(v:number)=>new Intl.NumberFormat("ru-RU").format(v)+" ₽";
 const catalogue=[...programs,...courses,{...creativeBundle,description:"Создание контента, Дизайн и брендинг и Видео и анимация"}];
@@ -28,11 +29,13 @@ function CartSummary({close}:{close:()=>void}) {
     })}
     {!cart.regularIds.length&&!cart.customIds.length&&<p className="account-muted">Корзина пока пуста.</p>}
     <button className="account-secondary" data-glass="white" type="button" onClick={()=>{close();cart.open();}}>Открыть корзину</button>
-    <a className="account-link" href="/courses/#directions">Все направления</a>
+    <a className="account-link" href="/courses/">Все направления</a>
   </div>;
 }
 export function AccountProvider({children}:{children:ReactNode}) {
   const dialog=useRef<HTMLDialogElement>(null);
+  const pathname=usePathname();
+  const standalone=pathname?.replace(/\/$/,"")==="/account";
   const [client,setClient]=useState<SupabaseClient|null>(null);
   const [user,setUser]=useState<User|null>(null);
   const [screen,setScreen]=useState<Screen>("login");
@@ -61,6 +64,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
     const {data:{subscription}}=auth.auth.onAuthStateChange((event,session)=>{
       setUser(session?.user||null);
       if(event==="PASSWORD_RECOVERY"){setScreen("reset");show();}
+      else if(event==="INITIAL_SESSION"&&session?.user&&standalone){setScreen("account");}
       else if(event==="SIGNED_OUT"){setScreen("login");setPurchases([]);setAnswers({});setStep(0);try{sessionStorage.removeItem(draftKey);}catch{}}
     });
     return ()=>subscription.unsubscribe();
@@ -81,7 +85,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const profile=sanitizeAnswers(user?.user_metadata?.multum_profile);
   const current=questions[step];
   const value=answers[current.key];
-  function open(){setAccountTab("profile");change(user?"account":"login");show();}
+  function open(){if(standalone){setAccountTab("profile");change(user?"account":"login");return;}window.location.href="/account/";}
   function begin(edit=false){setEditing(edit);if(edit){setAnswers(profile);setStep(0);}change("questions");}
   function update(v:string|string[]){setAnswers(prev=>({...prev,[current.key]:v}));}
   async function advance(){
@@ -135,10 +139,8 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const displayProfile=screen==="preview"?sanitizeAnswers(answers):profile;
   const recs=recommendations(displayProfile);
   const name=[answerText(displayProfile,"firstName"),answerText(displayProfile,"lastName")].filter(Boolean).join(" ");
-  return <AccountContext.Provider value={{open,user}}>{children}
-    <dialog ref={dialog} className={"account-dialog"+(isProfile?" account-dialog--wide":"")} data-glass="white" aria-labelledby="account-title" onClose={()=>setPassword("")} onClick={e=>{if(e.target===e.currentTarget)close();}}>
-      <div className="account-panel">
-        <div className="account-header"><span className="account-wordmark">MULTUM <em>AI</em></span><button type="button" onClick={close} className="account-close" data-glass="white" aria-label="Закрыть">×</button></div>
+  const panel=(      <div className="account-panel">
+        <div className="account-header"><span className="account-wordmark">MULTUM <em>AI</em></span>{!standalone&&<button type="button" onClick={close} className="account-close" data-glass="white" aria-label="Закрыть">×</button>}</div>
         <div className="account-body" ref={accountBody}>
         {isQuestion?<><div className="account-step"><span>Ваш профиль</span><span>{step+1} / {questions.length}</span></div><progress max={questions.length} value={step+1}/><h2 id="account-title">{current.title}</h2>
           {current.hint&&<p className="account-muted">{current.hint}</p>}
@@ -176,8 +178,10 @@ export function AccountProvider({children}:{children:ReactNode}) {
         </>}
         {notice&&<p className="account-notice" role="status">{notice}</p>}
         </div>
-      </div>
-    </dialog>
+      </div>);
+  return <AccountContext.Provider value={{open,user,panel:standalone?panel:undefined}}>{children}
+    {!standalone&&<dialog ref={dialog} className={"account-dialog"+(isProfile?" account-dialog--wide":"")} data-glass="white" aria-labelledby="account-title" onClose={()=>setPassword("")} onClick={e=>{if(e.target===e.currentTarget)close();}}>{panel}</dialog>}
   </AccountContext.Provider>;
 }
-export function AccountNavButton(){const account=useContext(AccountContext);return <button className="site-nav__item site-nav__login" type="button" onClick={account.open} aria-haspopup="dialog">{account.user?"ACCOUNT":"LOGIN"}</button>;}
+export function AccountPageContent(){const account=useContext(AccountContext);return <section className="account-page-content editorial-shell" aria-label="Личный кабинет">{account.panel}</section>;}
+export function AccountNavButton(){const account=useContext(AccountContext);return <a className="site-nav__item site-nav__login" href="/account/">{account.user?"ACCOUNT":"LOGIN"}</a>;}

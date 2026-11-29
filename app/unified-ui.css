@@ -120,3 +120,33 @@ main.site-background .site-header .reference-mark{display:block!important;}
  main.site-background .studio-accordion-content{inset-inline:15px;}
  main.site-background:is(#multum-ui,.site-background) .studio-accordion-content :is(.studio-primary,.studio-secondary){min-width:0!important;padding:12px 14px!important;}
 }
+
+/* Reading and navigation finish: stable opaque materials across all pages. */
+main.site-background.unified-page{position:relative;display:block;min-height:100svh;width:100%;height:auto;margin:0;padding:0;overflow:visible;background:#fff!important;}
+main.site-background:is(#multum-ui,.site-background) .site-header .site-nav[data-glass]{background:#fff!important;background-image:none!important;box-shadow:0 5px 22px #1111!important;border-color:#E5E0DC!important;}
+main.site-background:is(#multum-ui,.site-background) .site-header .site-nav .site-nav__item{color:#111!important;}
+main.site-background:is(#multum-ui,.site-background) .site-header .site-nav .site-nav__item[aria-current="page"]{background:var(--ui-orange)!important;color:#111!important;}
+main.site-background .site-header .home-nav-wordmark{display:flex;align-items:center;gap:4px;}
+main.site-background .site-header .home-nav-wordmark>span{color:inherit!important;}
+main.site-background .unified-page-content .account-page-content{max-width:820px;padding-bottom:var(--ui-section);}
+.account-page-content .account-panel{display:flex;flex-direction:column;border:1px solid #E5E0DC;border-radius:22px;background:#fff;box-shadow:none;max-height:none;overflow:visible;}
+.account-page-content .account-header{position:static;background:#fff;border-bottom:1px solid #E5E0DC;}
+.account-page-content .account-body{overflow:visible;max-height:none;min-height:0;padding:clamp(24px,4vw,48px);background:#fff;}
+.account-page-content .account-body h2{color:#111!important;}
+.account-page-content .account-body .account-field input{min-height:48px;font-size:16px;color:#111;background:#F7F6F4;border:1px solid #DCD8D4;}
+.account-page-content .account-primary,.account-page-content .account-secondary,dialog.account-dialog .account-primary,dialog.course-cart-dialog .course-cart-continue{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--ui-orange)!important;background-image:none!important;color:#111!important;border:1px solid var(--ui-orange)!important;border-radius:999px!important;box-shadow:none!important;padding:12px 20px!important;font:650 14px/1.3 var(--font-montserrat),Montserrat,sans-serif!important;text-decoration:none;}
+dialog.account-dialog[data-glass],dialog.course-cart-dialog[data-glass],.services-page .services-order-dialog{--glass-fill:#fff!important;--glass-density:0!important;--glass-ink:#111!important;background:#fff!important;background-image:none!important;color:#111!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid #E5E0DC!important;border-radius:22px!important;}
+dialog.account-dialog .account-panel,dialog.course-cart-dialog .course-cart-panel,.services-page .services-order-dialog{background:#fff!important;color:#111!important;}
+dialog.account-dialog::backdrop,dialog.course-cart-dialog::backdrop,.services-page .services-order-dialog::backdrop{background:#1119!important;backdrop-filter:blur(4px);}
+dialog.account-dialog h2,dialog.course-cart-dialog h2,.services-page .services-order-dialog h2{font-size:var(--ui-title)!important;line-height:1.13!important;color:#111!important;}
+dialog.account-dialog p,dialog.course-cart-dialog p,dialog.account-dialog label,dialog.course-cart-dialog label{font-size:16px!important;line-height:1.5!important;color:#333;}
+.services-page .services-order-dialog .portfolio-gallery-kicker,.services-page .services-order-dialog a{color:#B83C00!important;}
+main.site-background .portfolio-gallery-heading h1{font-size:var(--ui-title);line-height:1.13;margin:0;color:#111;}
+main.site-background .portfolio-gallery-heading h1 em{color:#B83C00;font-style:normal;}
+main.site-background .portfolio-collection-title,main.site-background .portfolio-project-title{font-size:var(--ui-subtitle)!important;line-height:1.25!important;white-space:normal;}
+main.site-background .portfolio-collection-caption,main.site-background .portfolio-project-category{font-size:var(--ui-body)!important;line-height:1.5!important;}
+main.site-background .portfolio-works-heading h2{margin:0;}
+main.site-background .portfolio-section--live .portfolio-live-copy #portfolio-title{font-size:var(--ui-title)!important;}
+main.site-background .unified-detail-content .unified-program-price .custom-price{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+@media(min-width:1101px){main.site-background.home-page .reference-course-grid{grid-template-columns:repeat(6,minmax(0,1fr));}main.site-background.home-page .reference-course-card{grid-column:span 2;}main.site-background.home-page .reference-course-card:nth-child(n+4){grid-column:span 3;}}
+@media(max-width:800px){main.site-background.home-page .reference-course-card{grid-column:auto!important;}main.site-background .account-page-content{padding-inline:var(--ui-gutter);}.account-page-content .account-body{padding:20px;}.account-page-content .account-profile-grid{grid-template-columns:1fr;}}

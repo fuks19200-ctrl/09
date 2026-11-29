@@ -51,6 +51,6 @@ export function recommendations(a: Answers) {
     const match=terms[course.theme]?.test(context)||false;
     return {id:course.theme,name:course.name,description:course.description,price:course.price,href:"/courses/"+(directions.find(d=>d.modules.includes(course.name))?.slug||"")+"/",score:(explicit?10:0)+(match?4:0),reason:explicit?"Вы отметили это направление в анкете.":"Соответствует вашим задачам и сфере работы."};
   }).filter(x=>x.score>0).sort((x,y)=>y.score-x.score);
-  const basic={id:"basis",name:"BASIC",description:programs[0].description,price:"7 900 ₽",href:"/courses/#programs",score:20,reason:"Поможет освоить основы перед специализацией."};
+  const basic={id:"basis",name:"BASIC",description:programs[0].description,price:"7 900 ₽",href:"/courses/",score:20,reason:"Поможет освоить основы перед специализацией."};
   return [...(beginner||!ranked.length?[basic]:[]),...ranked].slice(0,4);
 }

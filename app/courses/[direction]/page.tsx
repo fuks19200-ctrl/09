@@ -31,9 +31,9 @@ export default async function DirectionPage({ params }: Props) {
 
   return (
     <main className={"site-background courses-page direction-page direction-page--gallery multum-editorial" + " direction-theme--" + direction.slug + (isCreative ? " direction-page--red" : "")}>
-      <SiteNav active="courses" directionBack />
+      <SiteNav active="courses" />
       <section className="direction-page-screen" aria-labelledby="direction-title">
-        <div className="courses-container">
+        <div className="courses-container"><a className="unified-back-inline" href="/courses/">← Все направления</a>
           <div className="creative-direction-layout">
             <div className="creative-direction-copy">
           <header className="direction-page-hero">

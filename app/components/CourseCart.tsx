@@ -135,7 +135,7 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
           <div className="course-cart-total" aria-live="polite"><span>{custom && remaining > 0 ? "Предварительно" : "Итого"}</span><strong>{money(total)}</strong></div>
           {custom && <button type="button" className="course-cart-continue" data-glass="orange" disabled={!canConfirm} onClick={() => { if (canConfirm) setConfirmed(true); }}>Сформировать программу</button>}
           {custom && confirmed && canConfirm && <div className="custom-cart-confirmed" role="status">Программа собрана. Для оформления свяжитесь с нами.<a href={contact} target="_blank" rel="noopener noreferrer">Связаться в Telegram</a></div>}
-          {custom ? <a className="custom-cart-more" href="/courses/#directions" onClick={() => dialog.current?.close()}>Продолжить выбор</a> : <button type="button" className="course-cart-continue" data-glass="orange" onClick={() => dialog.current?.close()}>Продолжить выбор</button>}
+          {custom ? <a className="custom-cart-more" href="/courses/programs/custom/" onClick={() => dialog.current?.close()}>Продолжить выбор</a> : <a className="course-cart-continue" data-glass="orange" href="/courses/" onClick={() => dialog.current?.close()}>Продолжить выбор</a>}
         </div>
       </dialog>
     </CartContext.Provider>

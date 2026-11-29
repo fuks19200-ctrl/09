@@ -1,0 +1,1 @@
+import SiteNav from "../components/SiteNav";import {AccountPageContent} from "../components/Account";export const metadata={title:"Личный кабинет | MULTUM AI"};export default function AccountPage(){return <main className="site-background unified-page"><SiteNav active="account"/><div className="unified-page-content"><AccountPageContent/></div></main>}

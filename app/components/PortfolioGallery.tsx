@@ -180,7 +180,7 @@ export default function PortfolioGallery({cards,initialCollection}:{cards:Card[]
         </button>)}
       </div>
     </section>
-    <div className="portfolio-works-heading"><h3 ref={worksHeading}>{collection?themeLabel(collection):"Все проекты"}</h3>{collection&&<button type="button" data-glass="white" onClick={()=>chooseCollection(null)}>← Все работы</button>}</div>
+    <div className="portfolio-works-heading"><h2 ref={worksHeading}>{collection?themeLabel(collection):"Все проекты"}</h2>{collection&&<button type="button" data-glass="white" onClick={()=>chooseCollection(null)}>← Все работы</button>}</div>
     {!collection&&<nav className="portfolio-gallery-filters" aria-label="Фильтр работ">
       {categories.filter(item=>item.id==="all"||cards.some(card=>card.category===item.id)).map(item=><button key={item.id} type="button" data-glass={filter===item.id?"orange":"white"} aria-pressed={filter===item.id} onClick={()=>{rememberGuide();setFilter(item.id);}}>{item.label}</button>)}
     </nav>}

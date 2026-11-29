@@ -2,7 +2,7 @@
 import { useEffect,useState } from "react";
 import { AccountNavButton } from "./Account";
 import SiteSearch from "./SiteSearch";
-type Active="home"|"about"|"courses"|"portfolio"|"services"|"faq";
+type Active="home"|"about"|"courses"|"portfolio"|"services"|"faq"|"account";
 export default function SiteNav({active,directionBack=false}:{active:Active;directionBack?:boolean}){
  const [open,setOpen]=useState(false);
  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setOpen(false);};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[]);
