@@ -27,7 +27,7 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
   const collections=themes.flatMap(([id,label])=>{
     const items=cards.filter(card=>card.theme===id);
     const cover=items.find(card=>card.featured)||items[0];
-    return cover?[{id,label,cover,preview:items.find(card=>card.src!==cover.src)}]:[];
+    return cover?[{id,label,cover}]:[];
   });
   useEffect(()=>{
     const requested=new URLSearchParams(window.location.search).get("collection");
@@ -35,7 +35,7 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
   },[cards]);
   function chooseCollection(id:string|null){
     rememberGuide();setCollection(id);setFilter("all");
-    requestAnimationFrame(()=>worksHeading.current?.scrollIntoView({block:"start",behavior:"smooth"}));
+    requestAnimationFrame(()=>worksHeading.current?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
   }
   function scrollCollections(direction:number){
     const node=collectionTrack.current;
@@ -76,7 +76,7 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
       timer=window.setTimeout(()=>{
         if(seenGuide.current||dialog.current?.open||!card.isConnected)return;
         const rect=card.getBoundingClientRect();
-        if(rect.top<8||rect.bottom>window.innerHeight+8||window.innerHeight<570)return;
+        if(rect.top<8||rect.bottom>window.innerHeight+8||window.innerHeight<570||Math.max(rect.top,window.innerHeight-rect.bottom)<250)return;
         guideCard.current=card;
         setSpotlight(measureSpotlight(card));
         observer.disconnect();
@@ -168,8 +168,8 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
       <div className="portfolio-gallery-carousel-nav"><button type="button" data-glass="white" onClick={()=>scrollCollections(-1)} aria-label="Предыдущая коллекция">←</button><button type="button" data-glass="white" onClick={()=>scrollCollections(1)} aria-label="Следующая коллекция">→</button></div></div>
       <div className="portfolio-collections-track" ref={collectionTrack} tabIndex={0} aria-label="Листайте коллекции" onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();scrollCollections(e.key==="ArrowLeft"?-1:1);}}}>
         {collections.map(theme=><button type="button" className="portfolio-collection-card" key={theme.id} aria-pressed={collection===theme.id} onClick={()=>chooseCollection(theme.id)}>
-          <div className="portfolio-collection-media"><img src={theme.cover.src} alt="" loading="lazy" decoding="async"/>{theme.preview&&!theme.preview.moving&&<img className="portfolio-collection-preview" src={theme.preview.src} alt="" loading="lazy" decoding="async"/>}<span aria-hidden="true" className="portfolio-collection-arrow">↗</span></div>
-          <div className="portfolio-collection-meta"><h4>{theme.label}</h4><span>Открыть коллекцию</span></div>
+          <div className="portfolio-collection-media"><img src={theme.cover.src} alt="" loading="lazy" decoding="async"/><span className="portfolio-collection-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+          <div className="portfolio-collection-meta"><span className="portfolio-collection-title">{theme.label}</span><span className="portfolio-collection-caption">Открыть коллекцию</span></div>
         </button>)}
       </div>
     </section>
@@ -187,9 +187,9 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
         <div className="portfolio-gallery-media">
           <img src={card.src} alt={card.title} loading="lazy" decoding="async"/>
           {card.moving&&<span className="portfolio-gallery-motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m8 5 12 7-12 7z"/></svg> MOTION</span>}
-          <span className="portfolio-gallery-arrow" aria-hidden="true">↗</span>
+          <span className="portfolio-gallery-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M6 6h12v12"/></svg></span>
         </div>
-        <div className="portfolio-gallery-meta"><h3>{card.title}</h3><span>{themeLabel(card.theme)}</span></div>
+        <div className="portfolio-gallery-meta"><span className="portfolio-project-title">{card.title}</span><span className="portfolio-project-category">{themeLabel(card.theme)}</span></div>
       </a>)}
       {!visible.length&&<p className="portfolio-gallery-empty">В этом направлении пока нет опубликованных работ.</p>}
       </div>
