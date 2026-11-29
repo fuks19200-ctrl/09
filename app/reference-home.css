@@ -1,0 +1,126 @@
+/* Reference homepage: compact, light, original founder image and live gallery. */
+.site-background.home-page{--editorial-space:clamp(24px,3.2vw,48px);background:#F9F6F3!important;}
+.site-background.home-page .school-opening.editorial-shell{padding-bottom:0;}
+.site-background.home-page .school-campaign{min-height:clamp(510px,43vw,720px);background:#F4EFEB;}
+.site-background.home-page .school-campaign-copy{margin:auto 0 0;width:min(55%,850px);padding:clamp(90px,8vw,125px) max(4vw,calc((100vw - 1540px)/2 + 62px)) 16px;}
+.site-background.home-page .school-campaign-copy h1{font-size:clamp(42px,6.5vw,102px)!important;letter-spacing:-.07em!important;margin:0 0 7px!important;}
+.site-background.home-page .school-campaign-copy h1 span{color:#111!important;}
+.site-background.home-page .school-campaign-label{font-size:clamp(24px,3.35vw,49px);line-height:1.06;font-weight:800;color:#F54B00;margin:0 0 12px;white-space:normal;}
+.site-background.home-page .school-campaign-copy>.editorial-kicker{margin-bottom:9px;}
+.site-background.home-page .school-campaign-description{max-width:40ch;margin-bottom:20px;font-size:clamp(14px,1.35vw,20px);}
+.site-background.home-page .signature-slogan{font-size:12px;margin-bottom:12px;}
+.site-background.home-page .school-campaign-art img{object-fit:cover;object-position:64% center;}
+.site-background.home-page .school-campaign-art::after{background:linear-gradient(0deg,#F9F6F3 0%,#F9F6F300 16%),linear-gradient(90deg,#F8F5F2D9 0%,#F8F5F270 30%,transparent 54%);}
+.site-background.home-page .school-campaign-copy .editorial-primary{color:#fff!important;background:linear-gradient(180deg,#FF610D,#E63A00)!important;border-color:#FF6800!important;}
+.site-background.home-page .school-campaign-copy .editorial-secondary{background:#FFFFFFB8;border:1px solid #111;box-shadow:none;}
+.site-background.home-page .school-campaign-links{width:min(50%,730px);margin:14px auto auto max(4vw,calc((100vw - 1540px)/2 + 62px));background:none;border:0;border-radius:0;padding:10px 0 36px;color:#111;gap:0;}
+.site-background.home-page .school-campaign-links a{color:#111;gap:5px;align-items:flex-start;flex-direction:column;padding:0 13px;}
+.site-background.home-page .school-campaign-links a:first-child{padding-left:0;}
+.site-background.home-page .school-campaign-links a+a{border-left:1px solid #1114;}
+.site-background.home-page .school-campaign-links a>span{background:none;color:#111;font-size:21px;font-weight:800;width:auto;height:auto;}
+.site-background.home-page .school-campaign-links b{font-size:13px;color:#111;}
+.site-background.home-page .school-campaign-links small{color:#514A45;font-size:11px;line-height:1.35;}
+.site-background.home-page .school-campaign-links i{display:none;}
+/* Thin reference navigation, retaining search, account and adaptive header. */
+.reference-mark{display:none;}
+@media(min-width:1051px){
+ .site-background.home-page .site-header--home .home-nav-wordmark{display:flex;align-items:center;gap:5px;font-size:clamp(20px,2vw,29px);}
+ .site-background.home-page .site-header--home .reference-mark{display:block;flex:none;}
+ .site-background.home-page .site-header--home .home-nav-wordmark>span{color:inherit;}
+ .site-background.home-page .site-header--home[data-signature-theme="light"] .site-nav[data-glass]{background:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;gap:clamp(9px,1.3vw,22px);}
+ .site-background.home-page .site-header--home .site-nav .site-nav__item[aria-current="page"]{background:#F54B00!important;color:#fff!important;padding:8px 16px;border-radius:999px;}
+ .site-background.home-page .site-header--home .site-nav__item{font-weight:750;font-size:12px;}
+ .site-background.home-page .site-header--home[data-signature-compact="true"][data-signature-theme="light"] .site-nav[data-glass]{background:#FFFFFFF0!important;border:1px solid #E5DFDA!important;}
+}
+.site-background.home-page .reference-tag{display:inline-block;width:fit-content;background:#FFD8C5;color:#111;border-radius:99px;padding:5px 12px;font-weight:700;font-size:11px;line-height:1.1;margin:0 0 9px;letter-spacing:.025em;}
+.site-background.home-page :is(.reference-about,.reference-directions,.reference-services,.reference-contact) h2{font-size:clamp(25px,3.3vw,48px)!important;line-height:1.07!important;letter-spacing:-.055em!important;font-weight:800!important;margin:0 0 12px!important;color:#111;}
+.site-background.home-page :is(.reference-about,.reference-directions,.reference-services,.reference-contact) h2 em{color:#E74300;font-style:normal;}
+.site-background.home-page .reference-text-link{display:inline-flex;align-items:center;gap:9px;color:#B83C00;font-size:14px;font-weight:700;text-decoration:none;min-height:40px;}
+.site-background.home-page .reference-about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.05fr) minmax(0,1.35fr);gap:clamp(16px,2vw,30px);align-items:center;padding-block:12px 22px;}
+.site-background.home-page .reference-about-art{aspect-ratio:1.5;overflow:hidden;border-radius:23px;background:#111;}
+.site-background.home-page .reference-about-art img{width:100%;height:100%;object-fit:cover;display:block;}
+.site-background.home-page .reference-about-copy h2{font-size:clamp(21px,2.05vw,32px)!important;}
+.site-background.home-page .reference-about-copy p:not(.reference-tag){font-size:clamp(12px,1.03vw,15px);line-height:1.48;margin:0 0 8px;color:#262626;}
+.site-background.home-page .reference-about-copy p:not(.reference-tag):first-of-type{font-weight:600;}
+.site-background.home-page .reference-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.site-background.home-page .reference-features>div{min-width:0;background:#FFFFFF9C;border:1px solid #fff;box-shadow:0 5px 18px #51280B0A;border-radius:17px;display:flex;flex-direction:column;gap:6px;padding:clamp(12px,1.3vw,19px);min-height:110px;}
+.site-background.home-page .reference-features svg{width:32px;height:32px;color:#F54B00;margin-bottom:4px;}
+.site-background.home-page .reference-features b{font-size:14px;line-height:1.25;}
+.site-background.home-page .reference-features span{font-size:12px;line-height:1.4;}
+.site-background.home-page .reference-approach{padding-bottom:var(--editorial-space);}
+.site-background.home-page .reference-approach-panel{position:relative;display:grid;grid-template-columns:minmax(0,1.18fr) repeat(3,minmax(0,1fr));align-items:center;gap:clamp(12px,2vw,26px);background:linear-gradient(90deg,#130F0F 0%,#1C120F 56%,#8A2609A0),url("/images/multum-editorial-wave.svg") right center / auto 170% no-repeat,#111;color:#fff;border-radius:24px;padding:clamp(18px,2.5vw,36px);}
+.site-background.home-page .reference-approach-heading{border-right:1px solid #FFFFFF40;padding-right:12px;}
+.site-background.home-page .reference-approach-heading .reference-tag{background:#993300;color:#fff;}
+.site-background.home-page .reference-approach-heading h2{font-size:clamp(20px,2.6vw,38px)!important;line-height:1.06!important;font-weight:750!important;letter-spacing:-.045em!important;color:#fff!important;margin:0!important;}
+.site-background.home-page .reference-approach-heading em{font-style:normal;color:#FF8038;}
+.site-background.home-page .reference-approach-point{display:flex;align-items:center;gap:11px;min-width:0;}
+.site-background.home-page .reference-approach-point>span{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:13px;background:#FF780022;color:#FF9348;}
+.site-background.home-page .reference-approach-point svg{width:28px;height:28px;}
+.site-background.home-page .reference-approach-point b{font-size:clamp(12px,1.05vw,16px);line-height:1.35;}
+.site-background.home-page .reference-approach-link{position:absolute;right:10px;top:8px;color:#fff;text-decoration:none;font-size:16px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#FFFFFF18;}
+.site-background.home-page .reference-directions{padding-bottom:var(--editorial-space);}
+.site-background.home-page .reference-directions header{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:14px;}
+.site-background.home-page .reference-directions header h2{margin:0!important;text-transform:uppercase;}
+.site-background.home-page .reference-course-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;}
+.site-background.home-page .reference-course-card{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-width:0;min-height:clamp(180px,16vw,250px);padding:14px 13px 16px;border-radius:16px;overflow:hidden;background:#3D1E10;color:#fff;text-decoration:none;}
+.site-background.home-page .reference-course-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .45s cubic-bezier(.22,1,.36,1);}
+.site-background.home-page .reference-course-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#1A0B06F5 0%,#1A0B0699 40%,#B53B0014 90%);}
+.site-background.home-page .reference-course-card h3{font-size:clamp(15px,1.45vw,22px)!important;font-weight:750!important;color:#fff!important;line-height:1.1!important;letter-spacing:-.025em!important;margin:0 0 6px!important;}
+.site-background.home-page .reference-course-card p{font-size:12px;color:#fff;line-height:1.35;margin:0;padding-right:24px;}
+.site-background.home-page .reference-course-arrow{position:absolute;top:9px;right:9px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#111;font-size:19px;}
+@media(hover:hover) and (pointer:fine){.site-background.home-page .reference-course-card:hover img{transform:scale(1.045);}}
+.site-background.home-page .portfolio-section--live .portfolio-live-hero{min-height:clamp(450px,48vw,700px);border-radius:23px;padding:80px 24px 95px;}
+.site-background.home-page .portfolio-live-status{bottom:17px;right:17px;}
+.site-background.home-page .portfolio-section--live .portfolio-live-copy #portfolio-title{font-size:clamp(38px,5.6vw,82px);}
+.site-background.home-page .reference-services{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:30px;padding-block:0 var(--editorial-space);}
+.site-background.home-page .reference-services p:not(.reference-tag){font-size:15px;line-height:1.5;color:#262626;max-width:42ch;}
+.site-background.home-page .reference-service-art{display:flex;align-items:center;justify-content:center;isolation:isolate;height:clamp(155px,18vw,260px);min-width:0;overflow:hidden;}
+.site-background.home-page .reference-service-art img{width:37%;height:85%;object-fit:cover;border:2px solid #F9F6F3;border-radius:17px;}
+.site-background.home-page .reference-service-art img:nth-child(1){transform:rotate(-6deg) translateX(10%);}
+.site-background.home-page .reference-service-art img:nth-child(2){position:relative;z-index:1;height:100%;width:41%;}
+.site-background.home-page .reference-service-art img:nth-child(3){transform:rotate(6deg) translateX(-10%);}
+.site-background.home-page .reference-contact{padding-bottom:var(--editorial-space);}
+.site-background.home-page .reference-contact-panel{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:24px;border-radius:25px;background:linear-gradient(90deg,#130F0F,#21120BCF 70%,#A5380B88),url("/images/multum-editorial-wave.svg") right center / auto 190% no-repeat,#111;padding:clamp(22px,3.5vw,46px);color:#fff;}
+.site-background.home-page .reference-contact-panel h2{color:#fff!important;text-transform:uppercase;margin:0!important;}
+.site-background.home-page .reference-contact-panel h2 em{color:#FF8038;}
+.site-background.home-page .reference-contact-panel>div{border-left:1px solid #FFFFFF50;padding-left:24px;}
+.site-background.home-page .reference-contact-panel p{font-size:14px;line-height:1.5;margin:0 0 16px;}
+.site-background.home-page .reference-contact-panel .editorial-primary{color:#fff!important;background:#E74300!important;}
+@media(max-width:1050px) and (min-width:801px){.site-background.home-page .reference-about{grid-template-columns:.75fr 1fr;}.site-background.home-page .reference-features{grid-column:1/-1;}.site-background.home-page .reference-approach-point{flex-direction:column;align-items:flex-start;}.site-background.home-page .school-campaign-copy{width:64%;}}
+@media(max-width:800px){
+ .site-background.home-page .school-opening.editorial-shell{padding-top:80px;}
+ .site-background.home-page .school-campaign{min-height:0;}
+ .site-background.home-page .school-campaign-copy{width:100%;margin:0;padding:20px 18px 10px;}
+ .site-background.home-page .school-campaign-copy h1{font-size:clamp(36px,10.5vw,68px)!important;}
+ .site-background.home-page .school-campaign-label{font-size:clamp(23px,6.2vw,37px);}
+ .site-background.home-page .school-campaign-art img{object-fit:contain;object-position:center;}
+ .site-background.home-page .school-campaign-art::after{display:none;}
+ .site-background.home-page .school-campaign-links{width:100%;margin:0;padding:12px 18px 20px;grid-template-columns:repeat(3,minmax(0,1fr));box-sizing:border-box;}
+ .site-background.home-page .school-campaign-links a+a{border-top:0;border-left:1px solid #1113;padding:0 9px;}
+ .site-background.home-page .school-campaign-links a{padding:0 9px;}
+ .site-background.home-page .school-campaign-links b{font-size:12px;}
+ .site-background.home-page .school-campaign-links small{font-size:10px;}
+ .site-background.home-page .reference-about{grid-template-columns:1fr;gap:12px;padding-block:12px 20px;}
+ .site-background.home-page .reference-about-art{aspect-ratio:2.4;border-radius:15px;}
+ .site-background.home-page .reference-about-copy h2{font-size:27px!important;}
+ .site-background.home-page .reference-features{gap:5px;}
+ .site-background.home-page .reference-features>div{min-height:100px;padding:10px 8px;border-radius:12px;}
+ .site-background.home-page .reference-features b{font-size:12px;}
+ .site-background.home-page .reference-features span{font-size:10px;}
+ .site-background.home-page .reference-approach-panel{grid-template-columns:1fr;gap:15px;border-radius:17px;}
+ .site-background.home-page .reference-approach-heading{border-right:0;border-bottom:1px solid #FFFFFF35;padding:0 24px 14px 0;}
+ .site-background.home-page .reference-approach-heading h2{font-size:27px!important;}
+ .site-background.home-page .reference-approach-point b{font-size:14px;}
+ .site-background.home-page .reference-directions header{align-items:flex-start;flex-wrap:wrap;gap:4px;}
+ .site-background.home-page .reference-course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+ .site-background.home-page .reference-course-card{min-height:170px;padding:12px 10px;border-radius:13px;}
+ .site-background.home-page .reference-course-card:last-child{grid-column:1/-1;min-height:150px;}
+ .site-background.home-page .reference-course-card p{font-size:11px;padding-right:0;}
+ .site-background.home-page .portfolio-section--live .portfolio-live-hero{min-height:570px;border-radius:17px;padding:70px 13px 80px;}
+ .site-background.home-page .portfolio-section--live .portfolio-live-copy #portfolio-title{font-size:clamp(30px,8vw,49px);}
+ .site-background.home-page .reference-services{grid-template-columns:1fr;gap:12px;}
+ .site-background.home-page .reference-service-art{height:200px;}
+ .site-background.home-page .reference-contact-panel{grid-template-columns:1fr;gap:15px;border-radius:18px;}
+ .site-background.home-page .reference-contact-panel>div{border-left:0;border-top:1px solid #FFFFFF40;padding:15px 0 0;}
+}
+@media(prefers-reduced-motion:reduce){.site-background.home-page .reference-course-card img{transition:none;}.site-background.home-page .reference-course-card:hover img{transform:none;}}

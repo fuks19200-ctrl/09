@@ -55,9 +55,8 @@ export default function PortfolioContent({ standalone = false }: { standalone?: 
   // a complete animated viewport without recycling the same images nearby.
   const coverSet=new Set(covers.map(card=>card.src));
   const showcase=[...covers.filter(card=>!card.moving),...cards.filter(card=>!card.moving&&!coverSet.has(card.src))].slice(0,30);
-  const previews=showcase.slice(0,3);
   return <section id="portfolio" className={"portfolio-section portfolio-section--live"+(standalone?" portfolio-section--standalone":"")} aria-labelledby="portfolio-title">
-      {standalone||previews.length<3?<PortfolioCarousel cards={showcase} standalone={standalone}/>:<div className="editorial-shell campaign-portfolio"><header className="campaign-center-head"><p className="editorial-kicker">MULTUM AI — PORTFOLIO</p><h2 id="portfolio-title">Идеи становятся <em>реальностью.</em></h2><p>От первого промпта до готового продукта.</p></header><div className="campaign-projects">{previews.map(card=><a key={card.src} href={"/portfolio/?collection="+encodeURIComponent(card.theme)+"#all-projects"} className="campaign-project"><img src={card.src} alt="" loading="lazy" decoding="async"/><span>{card.title}</span><i aria-hidden="true">↗</i></a>)}</div><div className="campaign-portfolio-actions"><a className="editorial-primary" href="/portfolio/#all-projects">Все работы <span aria-hidden="true">↗</span></a><a className="editorial-secondary" href="/courses/#directions">Направления обучения</a></div></div>}
+      <PortfolioCarousel cards={showcase} standalone={standalone}/>
       {standalone && <PortfolioGallery cards={cards}/>}
     </section>;
 }
