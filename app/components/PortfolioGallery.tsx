@@ -16,7 +16,16 @@ const themes=[["automotive","Автомобили"],["beauty","Косметик�
 const themeLabel=(id:string)=>themes.find(row=>row[0]===id)?.[1]||"MULTUM AI";
 const guideKey="multum-portfolio-guide-v1";
 type Spotlight={x:number;y:number;w:number;h:number;above:boolean;panelX:number;panelY:number};
-const labelFor=(id:Category)=>categories.find(item=>item.id===id)?.label||"MULTUM AI";
+// Scroll to actual card boundaries: widths vary in the editorial layout.
+function scrollEditorial(node:HTMLDivElement,selector:string,direction:number){
+  const origin=node.getBoundingClientRect().left+node.clientLeft;
+  const padding=parseFloat(getComputedStyle(node).scrollPaddingLeft)||0;
+  const max=Math.max(0,node.scrollWidth-node.clientWidth);
+  const stops=Array.from(node.querySelectorAll<HTMLElement>(selector)).map(card=>Math.max(0,Math.min(max,card.getBoundingClientRect().left-origin+node.scrollLeft-padding)));
+  const x=node.scrollLeft;
+  const target=direction>0?stops.find(stop=>stop>x+5):stops.slice().reverse().find(stop=>stop<x-5);
+  node.scrollTo({left:target??(direction>0?max:0),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
 
 export default function PortfolioGallery({cards}:{cards:Card[]}) {
   const [filter,setFilter]=useState<(typeof categories)[number]["id"]>("all");
@@ -41,8 +50,7 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
   }
   function scrollCollections(direction:number){
     const node=collectionTrack.current;
-    const first=node?.querySelector<HTMLElement>(".portfolio-collection-card");
-    if(node&&first)node.scrollBy({left:direction*(first.offsetWidth+(parseFloat(getComputedStyle(node).columnGap)||0)),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    if(node)scrollEditorial(node,".portfolio-collection-card",direction);
   }
   const dialog=useRef<HTMLDialogElement>(null);
   const track=useRef<HTMLDivElement>(null);
@@ -125,12 +133,7 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
   function slide(direction:number) {
     const node=track.current;
     if(!node)return;
-    const first=node.querySelector<HTMLElement>(".portfolio-gallery-card");
-    if(!first)return;
-    const gap=parseFloat(getComputedStyle(node).columnGap)||0;
-    const step=first.getBoundingClientRect().width+gap;
-    const target=Math.round(node.scrollLeft/step)+direction;
-    node.scrollTo({left:Math.max(0,target*step),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    scrollEditorial(node,".portfolio-gallery-card",direction);
   }
   const trigger=useRef<HTMLAnchorElement|null>(null);
   const visible=cards.filter(card=>(!collection||card.theme===collection)&&(filter==="all"||card.category===filter));
@@ -168,10 +171,10 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
     <section className="portfolio-collections" aria-label="Тематические коллекции">
       <div className="portfolio-collections-top"><div><p className="portfolio-gallery-kicker">CURATED COLLECTIONS</p><h3>Коллекции</h3></div>
       <div className="portfolio-gallery-carousel-nav"><button type="button" data-glass="white" disabled={!collectionEdges.prev} onClick={()=>scrollCollections(-1)} aria-label="Предыдущая коллекция">←</button><button type="button" data-glass="white" disabled={!collectionEdges.next} onClick={()=>scrollCollections(1)} aria-label="Следующая коллекция">→</button></div></div>
-      <div className="portfolio-collections-track" ref={collectionTrack} tabIndex={0} aria-label="Листайте коллекции" onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();scrollCollections(e.key==="ArrowLeft"?-1:1);}}}>
-        {collections.map(theme=><button type="button" className="portfolio-collection-card" key={theme.id} aria-pressed={collection===theme.id} onClick={()=>chooseCollection(theme.id)}>
+      <div className="portfolio-collections-track" ref={collectionTrack} tabIndex={0} aria-label="Листайте коллекции" onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();scrollCollections(e.key==="ArrowLeft"?-1:1);}}}>
+        {collections.map((theme,i)=><button type="button" className="portfolio-collection-card" data-rhythm={i%5} key={theme.id} aria-pressed={collection===theme.id} onClick={()=>chooseCollection(theme.id)}>
           <div className="portfolio-collection-media"><img src={theme.cover.src} alt="" loading="lazy" decoding="async"/><span className="portfolio-collection-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
-          <div className="portfolio-collection-meta"><span className="portfolio-collection-title">{theme.label}</span></div>
+          <div className="portfolio-collection-meta"><span className="portfolio-collection-title">{theme.label}</span><span className="portfolio-collection-caption">Смотреть серию</span></div>
         </button>)}
       </div>
     </section>
@@ -184,8 +187,8 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
         <button type="button" data-glass="white" aria-label="Листать работы влево" disabled={!edges.prev} onClick={()=>slide(-1)}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
         <button type="button" data-glass="white" aria-label="Листать работы вправо" disabled={!edges.next} onClick={()=>slide(1)}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
-      <div className="portfolio-gallery-track" key={filter+"-"+(collection||"all")} ref={track} tabIndex={0} aria-label="Листайте работы горизонтально" onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();slide(e.key==="ArrowLeft"?-1:1);}}}>
-      {visible.map(card=><a className="portfolio-gallery-card" key={card.src} href={card.src} target="_blank" rel="noopener noreferrer" onClick={e=>open(e,card.src)} aria-label={"Открыть: "+card.title}>
+      <div className="portfolio-gallery-track" key={filter+"-"+(collection||"all")} ref={track} tabIndex={0} aria-label="Листайте работы горизонтально" onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();slide(e.key==="ArrowLeft"?-1:1);}}}>
+      {visible.map((card,i)=><a className="portfolio-gallery-card" data-rhythm={i%5} key={card.src} href={card.src} target="_blank" rel="noopener noreferrer" onClick={e=>open(e,card.src)} aria-label={"Открыть: "+card.title}>
         <div className="portfolio-gallery-media">
           <img src={card.src} alt={card.title} loading="lazy" decoding="async"/>
           {card.moving&&<span className="portfolio-gallery-motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m8 5 12 7-12 7z"/></svg> MOTION</span>}
