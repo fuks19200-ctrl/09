@@ -3,6 +3,7 @@ import { contact, programs } from "../data/courses";
 import { AddCourseButton, StartCustomProgram } from "./CourseCart";
 import PortfolioContent from "./PortfolioContent";
 import DirectionExplorer from "./DirectionExplorer";
+import CourseAdvisor from "./CourseAdvisor";
 
 export default function CoursesContent({ embedded = false, afterPortfolio }: { embedded?: boolean; afterPortfolio?: ReactNode }) {
  const Heading=embedded?"h2":"h1";
@@ -28,8 +29,10 @@ export default function CoursesContent({ embedded = false, afterPortfolio }: { e
   <div className="school-manifesto-panel"><div className="school-manifesto-art"><img src="/images/Serenita%CC%88t%20im%20orangefarbenen%20Sonnenlicht.png" alt="" loading="lazy" decoding="async"/></div><div className="school-manifesto-copy"><p className="editorial-kicker">ФИЛОСОФИЯ MULTUM AI</p><h2 id="manifesto-title">Мыслить.<br/>Создавать.<br/><em>Опережать.</em></h2><p id="philosophy-heading">Технологии меняют мир. Мы учим <span>менять его вместе с ними.</span></p><a href="#programs" className="editorial-primary">Выбрать курс <span aria-hidden="true">↗</span></a></div></div>
  </section>
  <DirectionExplorer />
+ <CourseAdvisor />
  <PortfolioContent />
  {afterPortfolio}
+ <section className="editorial-shell school-faq" id="faq" aria-labelledby="faq-title"><header className="editorial-section-head"><div><p className="editorial-kicker">FAQ</p><h2 id="faq-title">Перед <em>стартом.</em></h2></div></header><div className="school-faq-list">{[["Как выбрать программу?","BASIC — базовая программа. ULTRA — комплексная программа. Если хотите изучать отдельные направления, выберите нужные курсы или воспользуйтесь подбором выше."],["Как собрать свою программу?","Выберите минимум три курса. Для индивидуальной программы действует скидка 40% на выбранные курсы."],["Где посмотреть примеры работ?","В разделе Portfolio собраны визуальные концепции и работы MULTUM AI."],["Можно заказать проект вместо обучения?","Да. В разделе SERVICES доступны направления, стартовые цены и форма заявки. Итоговая стоимость и сроки согласуются после брифа."]].map(([q,answer])=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
  <section className="editorial-shell school-consultation"><div><p className="editorial-kicker">MULTUM AI / EDUCATION</p><h2>Нужна помощь с выбором курса?</h2><p>Обсудим ваши цели и подходящий формат обучения.</p></div><a className="editorial-primary" href={contact}>Консультация <span aria-hidden="true">↗</span></a></section>
  </>;
 }

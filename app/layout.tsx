@@ -13,7 +13,9 @@ import './services.css';
 import './portfolio-portrait.css';
 import './editorial-refinement.css';
 import './school-editorial.css';
+import './product-experience.css';
 import SpatialMotion from './components/SpatialMotion';
+import EditorialMotion from './components/EditorialMotion';
 import { AccountProvider } from './components/Account';
 import { CourseCartProvider } from './components/CourseCart';
 
@@ -23,5 +25,5 @@ export const metadata: Metadata = { title: 'MULTUM AI', description: 'Школа
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', colorScheme: 'light' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ru"><body className={`${montserrat.variable} ${montserrat.className}`}><CourseCartProvider><AccountProvider><SpatialMotion />{children}</AccountProvider></CourseCartProvider></body></html>;
+  return <html lang="ru"><body className={`${montserrat.variable} ${montserrat.className}`}><CourseCartProvider><AccountProvider><SpatialMotion /><EditorialMotion />{children}</AccountProvider></CourseCartProvider></body></html>;
 }

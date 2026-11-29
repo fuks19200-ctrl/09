@@ -13,7 +13,7 @@ export default function Home() {
      <h1 id="home-title">MULTUM <span>AI</span></h1>
      <p className="school-campaign-label">Школа нейросетей</p>
      <p className="school-campaign-description">Образовательная платформа по нейросетям, автоматизациям и AI-продуктам.</p>
-     <div className="editorial-actions"><a className="editorial-primary" href="#programs">Выбрать программу <span aria-hidden="true">↗</span></a><a className="editorial-secondary" href="https://multum-ai-platform.vercel.app/" target="_blank" rel="noopener noreferrer">Смотреть возможности <span aria-hidden="true">↗</span></a></div>
+     <div className="editorial-actions"><a className="editorial-primary" href="#advisor">Подобрать обучение <span aria-hidden="true">↗</span></a><a className="editorial-secondary" href="https://multum-ai-platform.vercel.app/" target="_blank" rel="noopener noreferrer">Смотреть возможности <span aria-hidden="true">↗</span></a></div>
     </div>
     <div className="school-campaign-links"><a href="#directions"><span>01</span><div><b>Обучение</b><small>Выберите направление</small></div><i aria-hidden="true">↗</i></a><a href="/portfolio/"><span>02</span><div><b>Портфолио</b><small>Посмотрите возможности AI</small></div><i aria-hidden="true">↗</i></a><a href="/services/"><span>03</span><div><b>AI-студия</b><small>Закажите свой проект</small></div><i aria-hidden="true">↗</i></a></div>
    </div>
