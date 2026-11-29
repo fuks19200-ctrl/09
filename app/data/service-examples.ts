@@ -19,7 +19,7 @@ export const serviceExamples:Record<string,ServiceExample[]> = {
     {
       "title": "Рекламная концепция",
       "service": "Визуальная концепция кампании",
-      "image": "/images/multum-portfolio-upload/multum-work-automotive-02.webp"
+      "image": "/images/multum-portfolio-upload/multum-work-drinks-03.webp"
     },
     {
       "title": "Автомобильная съёмка",
