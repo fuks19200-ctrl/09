@@ -81,3 +81,5 @@ dialog.multum-search-dialog input{width:100%;box-sizing:border-box;min-height:48
  dialog.multum-search-dialog{padding:16px;border-radius:17px;}
 }
 @media(prefers-reduced-motion:reduce){.site-background .school-program-art img{transition:none;}}
+
+.services-page .studio-gallery-empty{font-size:14px;line-height:1.55;padding:18px 0;color:#514A45;}.services-page .studio-gallery-empty a{color:#A93800;font-weight:600;}

@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
+import {createPortal} from "react-dom";
 import {courses,directions,programs} from "../data/courses";
 import {serviceGroups} from "../data/services";
 const entries=[
@@ -14,9 +15,11 @@ const entries=[
 export default function SiteSearch(){
  const dialog=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null),input=useRef<HTMLInputElement>(null);
  const [q,setQ]=useState("");
+ const [mounted,setMounted]=useState(false);
+ useEffect(()=>setMounted(true),[]);
  const open=()=>{setQ("");dialog.current?.showModal();requestAnimationFrame(()=>input.current?.focus());};
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();if(!dialog.current?.open)open();}};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);},[]);
  const words=q.toLocaleLowerCase("ru").trim().split(/\s+/).filter(Boolean);
  const results=words.length?entries.filter(e=>words.every(w=>(e.title+" "+e.detail+" "+e.type).toLocaleLowerCase("ru").includes(w))).slice(0,12):entries.slice(0,4);
- return <><button ref={trigger} className="site-nav__item site-nav__search" type="button" aria-label="Поиск по сайту" onClick={open}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.3 4.3"/></svg></button><dialog ref={dialog} className="multum-search-dialog" aria-label="Поиск по сайту" onClose={()=>trigger.current?.focus({preventScroll:true})} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}><div className="multum-search-top"><label htmlFor="multum-search-input">Найти в MULTUM</label><button type="button" onClick={()=>dialog.current?.close()} aria-label="Закрыть">×</button></div><input id="multum-search-input" ref={input} type="search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Например, мультфильм или дизайн" autoComplete="off"/><div className="multum-search-results" aria-live="polite">{results.length?results.map((e,i)=><a key={e.href+i} href={e.href} onClick={()=>dialog.current?.close()}><div><small>{e.type}</small><b>{e.title}</b><span>{e.detail}</span></div><i aria-hidden="true">↗</i></a>):<p>Ничего не найдено. Попробуйте другой запрос.</p>}</div></dialog></>;
+ return <><button ref={trigger} className="site-nav__item site-nav__search" type="button" aria-label="Поиск по сайту" onClick={e=>{e.stopPropagation();open();}}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.3 4.3"/></svg></button>{mounted&&createPortal(<dialog ref={dialog} className="multum-search-dialog" aria-label="Поиск по сайту" onClose={()=>trigger.current?.focus({preventScroll:true})} onClick={e=>{e.stopPropagation();if(e.target===e.currentTarget)dialog.current?.close();}}><div className="multum-search-top"><label htmlFor="multum-search-input">Найти в MULTUM</label><button type="button" onClick={()=>dialog.current?.close()} aria-label="Закрыть">×</button></div><input id="multum-search-input" ref={input} type="search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Например, мультфильм или дизайн" autoComplete="off"/><div className="multum-search-results" aria-live="polite">{results.length?results.map((e,i)=><a key={e.href+i} href={e.href} onClick={()=>dialog.current?.close()}><div><small>{e.type}</small><b>{e.title}</b><span>{e.detail}</span></div><i aria-hidden="true">↗</i></a>):<p>Ничего не найдено. Попробуйте другой запрос.</p>}</div></dialog>,document.body)}</>;
 }
