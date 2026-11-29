@@ -2,6 +2,9 @@
 import { useEffect,useRef,useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
 import { serviceGroups } from "../data/services";
+import ProjectLab from "./ProjectLab";
+import type { ProjectDraft } from "./ProjectLab";
+import {recordEvent} from "./FunnelConsent";
 import { serviceExamples } from "../data/service-examples";
 import type { ServiceExample } from "../data/service-examples";
 const rub=(price:number)=>new Intl.NumberFormat("ru-RU").format(price)+" ₽";
@@ -29,7 +32,7 @@ const shortNames:Record<string,string>={visual:"Фото",design:"Дизайн",
 const priceOf=(g:Group)=>Math.min(...g.items.map(i=>i.price));
 const findGroup=(id:string)=>serviceGroups.find(g=>g.id===id);
 const readCategory=()=>{const hash=window.location.hash;const id=hash.startsWith("#service-")?hash.slice(9):"";return id==="all"||findGroup(id)?id:"landing";};
-function ProductionOrderForm({item,groupId}:{item:Item|null;groupId?:string}){
+function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:string;draft?:ProjectDraft}){
  const [state,setState]=useState<"idle"|"sending"|"success"|"error">("idle");
  const [message,setMessage]=useState("");
  const requestId=useRef<string|null>(null);
@@ -44,7 +47,7 @@ function ProductionOrderForm({item,groupId}:{item:Item|null;groupId?:string}){
    const response=await fetch("https://ohroslgdnpxtupwyqfed.supabase.co/functions/v1/submit-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,request_id:requestId.current,service:item?.name||String(values.get("service")||""),consent:values.get("consent")==="on"}),signal:AbortSignal.timeout(30000)});
    const result=await response.json();
    if(!response.ok||!result.ok)throw new Error(typeof result.error==="string"?result.error:"Не удалось отправить заявку.");
-   setMessage("Ваша заявка №"+result.number+" принята. Мы свяжемся с вами для согласования стоимости и сроков.");setState("success");
+   setMessage("Ваша заявка №"+result.number+" принята. Мы свяжемся с вами для согласования стоимости и сроков.");setState("success");recordEvent("order_confirmed");
   }catch(error){setMessage(error instanceof Error&&error.name!=="TimeoutError"&&error.name!=="TypeError"?error.message:"Не удалось подтвердить отправку. Попробуйте ещё раз.");setState("error");}
   finally{busy.current=false;}
  }
@@ -57,8 +60,8 @@ function ProductionOrderForm({item,groupId}:{item:Item|null;groupId?:string}){
    <label style={labelStyle}>Ваше имя<input name="customer_name" required minLength={2} maxLength={100} autoComplete="name" style={fieldStyle}/></label>
    <label style={labelStyle}>Телефон или Telegram<input name="contact" required minLength={5} maxLength={150} placeholder="+7… или @username" style={fieldStyle}/></label>
    {!item&&<label style={labelStyle}>Услуга<select name="service" required defaultValue="" style={fieldStyle}><option value="" disabled>Выберите услугу</option>{serviceGroups.filter(g=>!groupId||g.id===groupId).map(g=><optgroup key={g.id} label={g.title}>{g.items.map(i=><option key={i.name} value={i.name}>{i.name} — от {rub(i.price)}</option>)}</optgroup>)}</select></label>}
-   <label style={labelStyle}>Расскажите о проекте<textarea name="description" required minLength={10} maxLength={1500} rows={4} placeholder="Что нужно создать, для кого и в каком формате?" style={{...fieldStyle,resize:"vertical",minHeight:90}}/></label>
-   <label style={labelStyle}>Желаемый бюджет (необязательно)<input name="budget" maxLength={100} placeholder="Например, 15 000 ₽" style={fieldStyle}/></label>
+   <label style={labelStyle}>Расскажите о проекте<textarea name="description" defaultValue={draft?.description||""} required minLength={10} maxLength={1500} rows={4} placeholder="Что нужно создать, для кого и в каком формате?" style={{...fieldStyle,resize:"vertical",minHeight:90}}/></label>
+   <label style={labelStyle}>Желаемый бюджет (необязательно)<input name="budget" defaultValue={draft?.budget||""} maxLength={100} placeholder="Например, 15 000 ₽" style={fieldStyle}/></label>
    <label style={labelStyle}>Желаемый срок (необязательно)<input name="deadline" maxLength={100} placeholder="Например, до 15 декабря" style={fieldStyle}/></label>
    <div aria-hidden="true" style={{position:"absolute",left:-10000,width:1,height:1,overflow:"hidden"}}><input name="website" tabIndex={-1} autoComplete="off"/></div>
    <label style={{display:"flex",gap:8,alignItems:"flex-start",fontSize:12,lineHeight:1.5}}><input type="checkbox" name="consent" required style={{flexShrink:0,marginTop:3}}/><span>Согласен на обработку имени, контакта и сведений о проекте MULTUM AI для рассмотрения заявки и связи со мной, включая сохранение в Supabase и передачу администратору через Telegram. Не указывайте конфиденциальные сведения в описании.</span></label>
@@ -114,6 +117,7 @@ export default function ServicesCatalog(){
  const [limit,setLimit]=useState(8);
  const [selected,setSelected]=useState<Item|null>(null);
  const [requestOpen,setRequestOpen]=useState(false);
+ const [draft,setDraft]=useState<ProjectDraft|undefined>();
  const [requestGroup,setRequestGroup]=useState<string|undefined>();
  const dialog=useRef<HTMLDialogElement>(null);
  const opener=useRef<HTMLButtonElement|null>(null);
@@ -121,15 +125,16 @@ export default function ServicesCatalog(){
  const normal=query.trim().toLocaleLowerCase("ru");
  const items=serviceGroups.flatMap(group=>group.items.map(item=>({...item,group:group.title,id:group.id+"-"+item.name,category:group.id}))).filter(item=>(category==="all"||item.category===category)&&(!normal||(item.name+" "+item.scope+" "+item.group).toLocaleLowerCase("ru").includes(normal))).sort((a,b)=>sort==="asc"?a.price-b.price:b.price-a.price);
  useEffect(()=>{const sync=()=>{setCategory(readCategory());setQuery("");setLimit(8);};setCategory(readCategory());setQuery(new URLSearchParams(window.location.search).get("q")||"");window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync);},[]);
- useEffect(()=>{const frame=requestAnimationFrame(()=>{if(category!=="landing")window.scrollTo({top:0,behavior:"auto"});else if(window.location.hash==="#service-directions")document.getElementById("service-directions")?.scrollIntoView({block:"start",behavior:"instant"});});return()=>cancelAnimationFrame(frame);},[category]);
- function open(item:Item,button:HTMLButtonElement){opener.current=button;setRequestGroup(undefined);setSelected(item);setRequestOpen(true);}
- function openRequest(button:HTMLButtonElement,groupId?:string){opener.current=button;setSelected(null);setRequestGroup(groupId);setRequestOpen(true);}
+ useEffect(()=>{const frame=requestAnimationFrame(()=>{if(category!=="landing")window.scrollTo({top:0,behavior:"auto"});else if(["#service-directions","#project-lab"].includes(window.location.hash))document.getElementById(window.location.hash.slice(1))?.scrollIntoView({block:"start",behavior:"auto"});});return()=>cancelAnimationFrame(frame);},[category]);
+ function open(item:Item,button:HTMLButtonElement,prefill?:ProjectDraft){recordEvent("order_open");setDraft(prefill);opener.current=button;setRequestGroup(undefined);setSelected(item);setRequestOpen(true);}
+ function openRequest(button:HTMLButtonElement,groupId?:string){recordEvent("order_open");setDraft(undefined);opener.current=button;setSelected(null);setRequestGroup(groupId);setRequestOpen(true);}
  useEffect(()=>{if(requestOpen&&dialog.current&&!dialog.current.open)dialog.current.showModal();},[requestOpen]);
  const gallery=active||findGroup(galleryGroup);
  return <div className="studio-shell">
  {category==="landing"?<>
- <header className="studio-cinema"><div className="studio-cinema-visual" aria-hidden="true"><img src={asset("art-02")} alt="" fetchPriority="high" decoding="async"/></div><div className="studio-cinema-copy"><p className="studio-kicker"><i/> MULTUM — AI PRODUCTION</p><h1>СОЗДАЁМ<br/>БУДУЩЕЕ<br/><span className="studio-cinema-businessline">ВАШЕГО БИЗНЕСА</span><span className="studio-cinema-accent">С ПОМОЩЬЮ AI.</span></h1><p>От креативного контента до комплексной автоматизации бизнеса.</p><div className="studio-actions"><button type="button" className="studio-primary" onClick={e=>openRequest(e.currentTarget)}>Обсудить проект <Arrow/></button><a className="studio-cinema-secondary" href="/portfolio/#all-projects">Смотреть работы <Arrow/></a></div></div><div className="studio-value-strip">{[["01","Креативные AI-решения","Контент, визуалы, анимация"],["02","Автоматизация процессов","AI-агенты и интеграции"],["03","Цифровые продукты","Сайты и платформы"]].map(([n,title,desc])=><div key={n}><span>{n}</span><div><b>{title}</b><small>{desc}</small></div></div>)}</div></header>
+ <header className="studio-cinema"><div className="studio-cinema-visual" aria-hidden="true"><img src={asset("art-02")} alt="" fetchPriority="high" decoding="async"/></div><div className="studio-cinema-copy"><p className="studio-kicker"><i/> MULTUM — AI PRODUCTION</p><h1>СОЗДАЁМ<br/>БУДУЩЕЕ<br/><span className="studio-cinema-businessline">ВАШЕГО БИЗНЕСА</span><span className="studio-cinema-accent">С ПОМОЩЬЮ AI.</span></h1><p>От креативного контента до комплексной автоматизации бизнеса.</p><div className="studio-actions"><button type="button" className="studio-primary" onClick={e=>openRequest(e.currentTarget)}>Обсудить проект <Arrow/></button><a className="studio-cinema-secondary" href="#project-lab">Рассчитать проект <Arrow/></a></div></div><div className="studio-value-strip">{[["01","Креативные AI-решения","Контент, визуалы, анимация"],["02","Автоматизация процессов","AI-агенты и интеграции"],["03","Цифровые продукты","Сайты и платформы"]].map(([n,title,desc])=><div key={n}><span>{n}</span><div><b>{title}</b><small>{desc}</small></div></div>)}</div></header>
  <ExpandableServiceGallery onRequest={openRequest} onSelect={setGalleryGroup}/>
+ <ProjectLab onRequest={open}/>
  {gallery&&<div className="studio-linked-gallery"><div className="studio-gallery-context"><span>Примеры выбранного направления: <b>{gallery.title}</b></span><button type="button" onClick={()=>{const el=document.getElementById("service-directions");el?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}}>Выбрать другое направление</button></div>{(serviceExamples[gallery.id]||[]).some(example=>gallery.items.some(item=>item.name===example.service))?<ExampleGallery key={gallery.id} group={gallery} onOrder={open}/>:<p className="studio-gallery-empty">Для этого направления уточним примеры и формат проекта при обсуждении. <a href={"#service-"+gallery.id}>Смотреть услуги и цены ↗</a></p>}</div>}
  <div className="studio-portfolio-link"><a className="studio-secondary" href="/portfolio/#all-projects">Смотреть всё портфолио <Arrow/></a></div>
  <Capabilities/><BusinessDemo/><Workflow/><Industries/>
@@ -140,7 +145,7 @@ export default function ServicesCatalog(){
  {active&&<ExampleGallery key={active.id} group={active} onOrder={open}/>}
  </>}
  <footer className="studio-final"><div><p className="studio-kicker">07 / LET’S CREATE</p><h2>ДАВАЙТЕ СОЗДАДИМ<br/>ЧТО-ТО БОЛЬШЕЕ.</h2><p>Расскажите о проекте — обсудим формат, стоимость и сроки.</p></div><button type="button" className="studio-primary" onClick={e=>openRequest(e.currentTarget,active?.id)}>Обсудить проект <Arrow/></button></footer>
-  <dialog ref={dialog} className="services-order-dialog" style={{maxHeight:"90dvh",overflowY:"auto"}} aria-label="Запрос на услугу" onClose={()=>{setRequestOpen(false);setSelected(null);setRequestGroup(undefined);opener.current?.focus({preventScroll:true});}} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}>{requestOpen&&<div><button className="services-order-close" type="button" data-glass="white" onClick={()=>dialog.current?.close()} aria-label="Закрыть">×</button><p className="portfolio-gallery-kicker">MULTUM AI / PROJECT REQUEST</p><h2>{selected?.name||"Обсудить проект"}</h2>{selected&&<><p>{selected.scope}</p><strong>от {rub(selected.price)}</strong></>}<ProductionOrderForm item={selected} groupId={requestGroup}/></div>}</dialog>
+  <dialog ref={dialog} className="services-order-dialog" style={{maxHeight:"90dvh",overflowY:"auto"}} aria-label="Запрос на услугу" onClose={()=>{setRequestOpen(false);setSelected(null);setRequestGroup(undefined);opener.current?.focus({preventScroll:true});}} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}>{requestOpen&&<div><button className="services-order-close" type="button" data-glass="white" onClick={()=>dialog.current?.close()} aria-label="Закрыть">×</button><p className="portfolio-gallery-kicker">MULTUM AI / PROJECT REQUEST</p><h2>{selected?.name||"Обсудить проект"}</h2>{selected&&<><p>{selected.scope}</p><strong>от {rub(selected.price)}</strong></>}<ProductionOrderForm item={selected} groupId={requestGroup} draft={draft}/></div>}</dialog>
 
  </div>;
 }

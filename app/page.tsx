@@ -15,7 +15,7 @@ export default function Home() {
      <p className="school-campaign-description">Образовательная платформа по нейросетям, автоматизациям и AI-продуктам.</p>
      <div className="editorial-actions"><a className="editorial-primary" href="#advisor">Подобрать обучение <span aria-hidden="true">↗</span></a><a className="editorial-secondary" href="https://multum-ai-platform.vercel.app/" target="_blank" rel="noopener noreferrer">Смотреть возможности <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div className="school-campaign-links"><a href="#directions"><span>01</span><div><b>Обучение</b><small>Выберите направление</small></div><i aria-hidden="true">↗</i></a><a href="/portfolio/"><span>02</span><div><b>Портфолио</b><small>Посмотрите возможности AI</small></div><i aria-hidden="true">↗</i></a><a href="/services/"><span>03</span><div><b>AI-студия</b><small>Закажите свой проект</small></div><i aria-hidden="true">↗</i></a></div>
+    <div className="school-campaign-links"><a href="#directions"><span>01</span><div><b>Обучение</b><small>Выберите направление</small></div><i aria-hidden="true">↗</i></a><a href="/portfolio/"><span>02</span><div><b>Портфолио</b><small>Посмотрите возможности AI</small></div><i aria-hidden="true">↗</i></a><a href="/services/#project-lab"><span>03</span><div><b>AI-студия</b><small>Рассчитайте свой проект</small></div><i aria-hidden="true">↗</i></a></div>
    </div>
   </section>
   <div className="courses-page courses-embedded" id="courses" aria-label="Курсы MULTUM AI"><CoursesContent embedded afterPortfolio={<div className="home-about editorial-about" id="about" aria-labelledby="about-title"><AboutContent embedded /></div>} /></div>
