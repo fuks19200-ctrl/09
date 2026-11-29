@@ -136,9 +136,12 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
     scrollEditorial(node,".portfolio-gallery-card",direction);
   }
   const trigger=useRef<HTMLAnchorElement|null>(null);
+  const touchStart=useRef<{x:number;y:number}|null>(null);
   const visible=cards.filter(card=>(!collection||card.theme===collection)&&(filter==="all"||card.category===filter));
   const active=visible.find(card=>card.src===selected);
   const index=visible.findIndex(card=>card.src===selected);
+  const previewStart=Math.max(0,Math.min(index-1,visible.length-4));
+  const previews=index>=0?visible.slice(previewStart,previewStart+4):[];
   function move(step:number) {
     if(visible.length<2)return;
     setSelected(visible[(index+step+visible.length)%visible.length].src);
@@ -218,15 +221,27 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
         </div>
       </>}
     </dialog>
-    <dialog ref={dialog} className="portfolio-gallery-dialog" data-glass="white" aria-label={active?.title||"Просмотр работы"} onClose={()=>{setSelected(null);trigger.current?.focus({preventScroll:true});}} onClick={e=>{if(e.target===e.currentTarget)close();}} onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1);}}}>
-      {active&&<div className="portfolio-gallery-viewer">
-        <div className="portfolio-gallery-viewer-top"><div><p>{themeLabel(active.theme)}</p><h3>{active.title}</h3></div><button type="button" data-glass="white" onClick={close} aria-label="Закрыть просмотр" autoFocus>×</button></div>
-        <div className="portfolio-gallery-viewer-media"><img src={active.src} alt={active.title}/></div>
-        <div className="portfolio-gallery-viewer-bottom">
-          <button type="button" data-glass="white" disabled={visible.length<2} onClick={()=>move(-1)} aria-label="Предыдущая работа">←</button>
-          <a href={active.src} target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a>
-          <button type="button" data-glass="white" disabled={visible.length<2} onClick={()=>move(1)} aria-label="Следующая работа">→</button>
+    <dialog ref={dialog} className="portfolio-gallery-dialog portfolio-art-dialog" aria-label={active?.title||"Просмотр работы"} onClose={()=>{setSelected(null);trigger.current?.focus({preventScroll:true});}} onClick={e=>{if(e.target===e.currentTarget)close();}} onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1);}}}>
+      {active&&<div className="portfolio-art-viewer">
+        <div className="portfolio-art-media" onTouchStart={e=>{const t=e.touches[0];touchStart.current=t?{x:t.clientX,y:t.clientY}:null;}} onTouchCancel={()=>{touchStart.current=null;}} onTouchEnd={e=>{const start=touchStart.current;touchStart.current=null;const t=e.changedTouches[0];if(!start||!t)return;const dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1);}}>
+          <img key={active.src} src={active.src} alt={active.title} decoding="async"/>
         </div>
+        <aside className="portfolio-art-info">
+          <div className="portfolio-art-brand"><span>MULTUM <em>AI</em></span><span>CREATIVE STUDIO</span></div>
+          <button className="portfolio-art-close" type="button" onClick={close} aria-label="Закрыть просмотр" autoFocus><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+          <div className="portfolio-art-copy" aria-live="polite">
+            <p className="portfolio-art-category"><span aria-hidden="true"/>{themeLabel(active.theme)}</p>
+            <h3>{active.title}</h3>
+            <a className="portfolio-art-original" href={active.src} target="_blank" rel="noopener noreferrer">Открыть оригинал <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </div>
+          <div className="portfolio-art-controls">
+            {visible.length>1&&<div className="portfolio-art-preview"><p>В этой галерее</p><div className="portfolio-art-thumbs">{previews.map(card=><button type="button" key={card.src} aria-label={"Открыть: "+card.title} aria-pressed={card.src===active.src} onClick={()=>setSelected(card.src)}><img src={card.src} alt="" loading="lazy" decoding="async"/></button>)}</div></div>}
+            <div className="portfolio-art-navigation">
+              <button type="button" disabled={visible.length<2} onClick={()=>move(-1)} aria-label="Предыдущая работа"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+              <button type="button" disabled={visible.length<2} onClick={()=>move(1)} aria-label="Следующая работа"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+          </div>
+        </aside>
       </div>}
     </dialog>
   </div>;
