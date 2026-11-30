@@ -1,1 +1,2 @@
-import EditorialShell from "../../components/EditorialShell";import PortfolioContent from "../../components/PortfolioContent";export const metadata={title:"Все работы | MULTUM AI"};export default function Works(){return <EditorialShell active="portfolio"><PortfolioContent galleryOnly/></EditorialShell>}
+import {seo} from "../../data/seo";
+import EditorialShell from "../../components/EditorialShell";import PortfolioContent from "../../components/PortfolioContent";export const metadata=seo("Все работы | MULTUM AI","Тематические коллекции AI-визуалов и творческих проектов.","/portfolio/works/");export default function Works(){return <EditorialShell active="portfolio"><PortfolioContent galleryOnly/></EditorialShell>}
