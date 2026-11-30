@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState} from "react";
 import styles from "./EditorialHome.module.css";
 type Work={src:string;title:string};
-export default function EditorialPortfolio({works}:{works:Work[]}){
+export default function EditorialPortfolio({works,standalone=false}:{works:Work[];standalone?:boolean}){
  const root=useRef<HTMLElement>(null);
  const [visible,setVisible]=useState(false);
  const [paused,setPaused]=useState(false);
@@ -20,9 +20,10 @@ export default function EditorialPortfolio({works}:{works:Work[]}){
   observer.observe(node);
   return()=>{observer.disconnect();mq.removeEventListener("change",preference);document.removeEventListener("visibilitychange",visibility);};
  },[]);
+ const Heading=standalone?"h1":"h2";
  const running=visible&&!paused&&!reduced&&!hidden&&works.length>1;
  return <section ref={root} className={styles.portfolio} aria-labelledby="editorial-portfolio-title" id="portfolio">
-  <div className={styles.portfolioHeading}><div><span className={styles.eyebrow}>Портфолио</span><h2 className={styles.title} id="editorial-portfolio-title">Идеи становятся реальностью.</h2></div><a className={styles.textLink} href="/portfolio/works/">Все работы <span aria-hidden="true">↗</span></a></div>
+  <div className={styles.portfolioHeading}><div><span className={styles.eyebrow}>Портфолио</span><Heading className={styles.title} id="editorial-portfolio-title">Идеи становятся реальностью.</Heading></div><a className={styles.textLink} href="/portfolio/works/">Все работы <span aria-hidden="true">↗</span></a></div>
   {works.length>0&&<><div className={styles.rail} data-running={running?"true":"false"} tabIndex={0} aria-label="Галерея работ"><div className={styles.track}>{[0,1].map(copy=><div className={styles.group} aria-hidden={copy===1?true:undefined} key={copy}>{works.map(w=><figure className={styles.tile} key={w.src}><img src={w.src} alt={copy===0?w.title:""} loading="lazy" decoding="async" draggable={false}/></figure>)}</div>)}</div></div>
   <div className={styles.portfolioControls}><button type="button" onClick={()=>setPaused(p=>!p)} disabled={reduced} aria-pressed={paused}>{reduced?"Движение отключено":paused?"Возобновить движение":"Остановить движение"}</button></div></>}
  </section>;

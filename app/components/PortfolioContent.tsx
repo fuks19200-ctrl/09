@@ -56,7 +56,7 @@ export default function PortfolioContent({ standalone = false, galleryOnly = fal
   // a complete animated viewport without recycling the same images nearby.
   const coverSet=new Set(covers.map(card=>card.src));
   const showcase=[...covers.filter(card=>!card.moving),...cards.filter(card=>!card.moving&&!coverSet.has(card.src))].slice(0,30);
-  if (editorial && !standalone && !galleryOnly) return <EditorialPortfolio works={showcase.slice(0,12).map(({src,title})=>({src,title}))}/>;
+  if (editorial && !galleryOnly) return <EditorialPortfolio standalone={standalone} works={showcase.slice(0,12).map(({src,title})=>({src,title}))}/>;
   return <section id="portfolio" className={"portfolio-section portfolio-section--live"+(standalone?" portfolio-section--standalone":"")} aria-label="Портфолио MULTUM AI">
       {!galleryOnly&&<PortfolioCarousel cards={showcase} standalone={standalone}/>}
       {galleryOnly&&<PortfolioGallery cards={cards} initialCollection={initialCollection}/>}

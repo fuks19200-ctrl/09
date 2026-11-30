@@ -1,19 +1,5 @@
-import type { Metadata } from "next";
-import SiteNav from "../components/SiteNav";
-import AboutContent from "../components/AboutContent";
-
-
-export const metadata: Metadata = {
-  title: "О школе | MULTUM AI",
-  description: "Школа нейросетей MULTUM AI: направления и формат обучения.",
-};
-
-export default function About() {
-  return (
-    <main className="site-background about-page multum-editorial">
-      <SiteNav active="about" />
-      <div className="editorial-about"><AboutContent view="intro" /></div>
-
-    </main>
-  );
-}
+import type {Metadata} from "next";
+import EditorialShell from "../components/EditorialShell";
+import styles from "../components/EditorialHome.module.css";
+export const metadata:Metadata={title:"О школе | MULTUM AI",description:"Школа нейросетей MULTUM AI: направления и формат обучения."};
+export default function About(){return <EditorialShell active="about"><section className={styles.section+" "+styles.split}><div className={styles.copy}><span className={styles.eyebrow}>О нас</span><h1 className={styles.title}>Будущее принадлежит тем, кто умеет думать</h1><p>Мы — Алина и Дарья, основательницы MULTUM AI.</p><p>Создавая школу, мы хотели изменить привычный подход к образованию и показать, что искусственный интеллект способен раскрывать потенциал человека.</p><p>Мир меняется быстрее, чем человек к нему адаптируется.</p><div className={styles.actions}><a className={styles.primary} href="/courses/">Выбрать обучение</a><a className={styles.secondary} href="/about/approach/">Наш подход к обучению</a></div></div><figure className={styles.photo}><img src={"/images/"+encodeURIComponent("Модный дуэт в стиле M.png")} alt="Основательницы MULTUM AI" decoding="async" fetchPriority="high"/></figure></section></EditorialShell>;}

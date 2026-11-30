@@ -140,3 +140,27 @@
 .root section[id]{scroll-margin-top:90px;}
 @media(max-width:1000px){.navToggle{display:inline-flex;}.navLinks{display:none;position:absolute;top:100%;left:0;right:0;background:white;border-bottom:1px solid var(--ed-rule);padding:20px var(--ed-gutter);flex-wrap:wrap;align-items:center;gap:20px;}.navHeader[data-menu-open="true"] .navLinks{display:flex;}}
 @media(max-width:650px){.programList{grid-template-columns:1fr;}.program:first-child{padding-right:0;border-right:0;}.program:nth-child(2){padding-left:0;}.courseRow{grid-template-columns:1fr;gap:14px;}.courseAction{justify-content:flex-start;}.navHeader{min-height:64px;}.pageIntro{padding-top:44px;}.purchase{align-items:flex-start;}}
+
+.faqList{border-top:1px solid var(--ed-rule);}
+.faqList details{padding:26px 0;border-bottom:1px solid var(--ed-rule);}
+.faqList summary{font-size:clamp(20px,2vw,32px);font-weight:650;letter-spacing:-.035em;display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;list-style:none;}
+.faqList summary::-webkit-details-marker{display:none;}
+.faqList summary span{color:#a93600;font-size:28px;font-weight:400;}
+.faqList details[open] summary span{transform:rotate(45deg);}
+.faqList details p{font-size:var(--ed-body);line-height:1.7;max-width:75ch;margin:20px 0 0;}
+.advisor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);}
+.advisor fieldset{margin:30px 0 0;padding:0;border:none;min-width:0;}
+.advisor legend{font-size:14px;font-weight:650;margin-bottom:14px;}
+.options{display:flex;gap:10px;flex-wrap:wrap;}
+.root .options button{background:white;color:#111;border:1px solid #bbb;box-shadow:none;font-size:14px;min-height:44px;padding:10px 16px;}
+.root .options button[aria-pressed="true"]{background:#111;color:white;border-color:#111;}
+.advisorResult{background:#f4f4f2;padding:clamp(24px,3.5vw,56px);min-width:0;}
+.advisorResult h3{font-size:clamp(26px,3vw,45px);letter-spacing:-.045em;line-height:1.15;margin:0 0 18px;}
+.advisorResult p{font-size:var(--ed-body);line-height:1.6;}
+.matches{border-top:1px solid #ccc;margin:28px 0;}
+.matches a{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 0;border-bottom:1px solid #ccc;font-size:14px;}
+.matches a b{display:block;margin-bottom:6px;}
+.matches a small{display:block;line-height:1.45;}
+.matches a>span{white-space:nowrap;}
+.note{display:block;margin-top:18px;color:#555;font-size:12px;line-height:1.5;}
+@media(max-width:850px){.advisor{grid-template-columns:1fr;}}
