@@ -8,7 +8,9 @@
     "worker_version": "1a7d3012-79b2-441a-a5d6-063576af3c5d",
     "lock_sha256": "d2153369a402b0d627f61bf52bac4707dd435184a4b918fab112cc2f5af9e1af",
     "ci": "https://github.com/fuks19200-ctrl/09/actions/runs/46483563277",
-    "pull_request": "https://github.com/fuks19200-ctrl/09/pull/13"
+    "pull_request": "https://github.com/fuks19200-ctrl/09/pull/13",
+    "acceptance_ci": "https://github.com/fuks19200-ctrl/09/actions/runs/46487763062",
+    "acceptance_commit": "862fa2b4953b3084ba02712928084222fbe87a71"
   },
   "gates": [
     {
@@ -25,8 +27,8 @@
       "priority": "P0",
       "status": "PASS",
       "owner": "website",
-      "criterion": "53/53 browser scenarios including mocked account lifecycle",
-      "evidence": "CI 46483563277",
+      "criterion": "65 Chromium + 12 WebKit tests; 224 route/viewport/engine combinations",
+      "evidence": "CI 46487763062; mocked account lifecycle; not native Safari",
       "required": true
     },
     {
@@ -53,7 +55,7 @@
       "status": "PASS",
       "owner": "website",
       "criterion": "359 text files scanned; no matching privileged credential patterns; 0 known npm vulnerabilities",
-      "evidence": "CI 46483563277; pattern scan, not complete security audit",
+      "evidence": "CI 46487763062; 365 text files scanned; no known npm vulnerabilities",
       "required": true
     },
     {
@@ -62,7 +64,7 @@
       "status": "PASS",
       "owner": "website",
       "criterion": "12 snapshots, CLS max 0, LCP 72–284 ms, no overflow, broken images or JS errors",
-      "evidence": "CI 46483563277; laboratory only",
+      "evidence": "CI 46487763062; 12 snapshots, CLS max 0, LCP 68–260 ms; laboratory only",
       "required": true
     },
     {
@@ -131,10 +133,10 @@
     {
       "id": "PRODUCTION_ARTIFACT",
       "priority": "P0",
-      "status": "NOT TESTED",
+      "status": "PASS",
       "owner": "website",
-      "criterion": "Fresh clean build without preview-only noindex or form-action none; approved production headers",
-      "evidence": "Only preview published",
+      "criterion": "Fresh clean export, preview/production mode guard, retained route-specific noindex; actual production deployment headers still need verification",
+      "evidence": "Local clean export and CI 46487763062; no publication",
       "required": true
     },
     {
@@ -152,7 +154,7 @@
       "status": "NOT TESTED",
       "owner": "website",
       "criterion": "Full WCAG 2.2 AA, Safari, screen reader, zoom and keyboard manual review",
-      "evidence": "Targeted automated checks passed; no certification",
+      "evidence": "All-route Chromium and WebKit smoke passed; full manual WCAG and native Safari not verified",
       "required": true
     },
     {

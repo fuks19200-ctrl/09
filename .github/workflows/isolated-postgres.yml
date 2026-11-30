@@ -1,0 +1,32 @@
+name: Isolated PostgreSQL contract
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tests/sql/**'
+      - '.github/workflows/isolated-postgres.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_DB: multum_contract_qa
+          POSTGRES_PASSWORD: local-ci-fixture-only
+        options: >-
+          --health-cmd "pg_isready -U postgres -d multum_contract_qa"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify isolated SQL contract
+        run: bash tests/sql/run-contract.sh "${{ job.services.postgres.id }}"
