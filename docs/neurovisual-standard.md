@@ -12,3 +12,5 @@ Source: multum-attention-lab(1).html and multum-attention-tokens(2).css. V1 = se
 
 ## Living portfolio restoration
 Restore historical five parallel tilted vertical lanes (three mobile), alternating directions, original 54/63/58/69/60s timings, fixed central copy and two visible links. Use current palette, typography, shape and attention tokens. Keep the independent /portfolio/works gallery intact. Decorative wall is inaccessible to pointer and screen readers; pause control and reduced motion remain available.
+
+Master 3.0 execution and requirement matrix: see docs/master-protocol-3.md. Runtime foundation tokens in app/brand-foundations.css.

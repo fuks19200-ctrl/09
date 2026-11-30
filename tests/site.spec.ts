@@ -4,7 +4,7 @@ test.beforeEach(async({page})=>{
  // No request can reach real Supabase, Telegram, or other external services.
  await page.route("**/*",async route=>{const u=new URL(route.request().url());if(u.hostname==="127.0.0.1"||u.protocol==="data:")return route.continue();return route.abort();});
 });
-for(const [width,height] of [[390,844],[768,1024],[1440,900],[1920,1080],[3840,2160]]){
+for(const [width,height] of [[320,740],[390,844],[768,1024],[1024,768],[1440,900],[1920,1080],[2560,1440]]){
  test("responsive navigation and page bounds "+width+"x"+height,async({page},info)=>{
   await page.setViewportSize({width,height});
   for(const path of routes){
@@ -19,7 +19,7 @@ for(const [width,height] of [[390,844],[768,1024],[1440,900],[1920,1080],[3840,2
    }
   }
   await page.goto("/");
-  if(width<=1000){await page.getByRole("button",{name:"Открыть меню"}).click();await expect(page.getByRole("navigation",{name:"Основная навигация"})).toBeVisible();}
+  if(width<=1199){await page.getByRole("button",{name:"Открыть меню"}).click();await expect(page.getByRole("navigation",{name:"Основная навигация"})).toBeVisible();}
   await page.getByRole("link",{name:"Courses",exact:true}).click();
   await expect(page).toHaveURL(/\/courses\/$/);
  });
@@ -117,8 +117,8 @@ test("training application without payment uses existing order endpoint",async({
  await page.getByRole("button",{name:"Корзина, курсов: 1"}).click();
  const cart=page.getByRole("dialog",{name:"Корзина"});
  await cart.getByRole("button",{name:"Оформить заявку на обучение"}).click();
- await cart.getByLabel("Ваше имя").fill("QA Test");
- await cart.getByLabel("Телефон или Telegram").fill("@test_only");
+ await cart.getByLabel("Ваше имя (обязательно)").fill("QA Test");
+ await cart.getByLabel("Телефон или Telegram (обязательно)").fill("@test_only");
  await cart.getByRole("checkbox").check();
  await cart.getByRole("button",{name:"Отправить заявку на обучение"}).click();
  await expect(cart.getByRole("alert")).toContainText("Тестовый сбой");
@@ -187,4 +187,17 @@ test("restored portfolio has parallel opposing vertical lanes and pause control"
  await page.setViewportSize({width:390,height:844});await expect(wall.locator('[data-portfolio-lane]')).toHaveCount(3);
  await expect(wall.getByRole("link",{name:"Все работы"})).toBeVisible();
  await page.emulateMedia({reducedMotion:"reduce"});await expect(tracks.nth(0)).toHaveCSS("animation-name","none");
+});
+
+
+test("master protocol hero, footer, fonts and action contrast states",async({page})=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto("/");
+ const hero=page.locator('[data-attention-scope="hero"]'),cta=hero.getByRole("link",{name:"Выбрать обучение"});
+ await expect(hero.getByText("Мыслить | Создавать | Опережать",{exact:true})).toBeVisible();
+ await expect(hero.getByRole("link")).toHaveCount(2);
+ await page.evaluate(()=>document.fonts.ready);expect(await page.evaluate(()=>[...document.fonts].some(f=>/montserrat/i.test(f.family)&&f.status==="loaded"))).toBeTruthy();
+ await cta.hover();await expect(cta).toHaveCSS("background-color","rgb(227, 99, 36)");
+ const box=await cta.boundingBox();if(!box)throw Error("CTA missing");await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await expect(cta).toHaveCSS("background-color","rgb(199, 76, 23)");await expect(cta).toHaveCSS("color","rgb(255, 255, 255)");await page.mouse.move(0,0);await page.mouse.up();
+ await expect(page.getByRole("contentinfo",{name:"Контакты и разделы MULTUM"})).toBeVisible();
+ for(const width of [320,390,768]){await page.setViewportSize({width,height:844});await page.goto("/");const photo=hero.getByRole("img",{name:"Основательницы MULTUM AI"});await expect(photo).toHaveCSS("object-fit","contain");expect(await hero.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{const r=a.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}))).toBeTruthy();}
 });

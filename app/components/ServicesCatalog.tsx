@@ -40,7 +40,7 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
  const fieldStyle:CSSProperties={boxSizing:"border-box",width:"100%",padding:"10px 12px",border:"1px solid var(--multum-line)",borderRadius:"var(--shape-control)",minHeight:"var(--control-height)",background:"var(--multum-white)",color:"var(--multum-ink)",font:"inherit"};
  const labelStyle:CSSProperties={display:"grid",gap:"var(--space-8)",fontSize:14,fontWeight:600};
  if(state==="success")return <div role="status" style={{padding:16,borderRadius:"var(--shape-panel)",background:"var(--multum-sage)",color:"var(--multum-ink)"}}><strong>Заявка принята</strong><p>{message}</p></div>;
- return <form onSubmit={submit} style={{display:"grid",gap:"var(--space-24)",marginTop:16}}>
+ return <form onSubmit={submit} aria-busy={state==="sending"} style={{display:"grid",gap:"var(--space-24)",marginTop:16}}>
   <p>Заполните заявку. Мы свяжемся с вами лично. Отправка не означает оплату или подтверждение сроков.</p>
   <fieldset disabled={state==="sending"} style={{display:"grid",gap:"var(--space-16)",border:0,padding:0,margin:0,minWidth:0}}>
    <label style={labelStyle}>Ваше имя<input name="customer_name" required minLength={2} maxLength={100} autoComplete="name" style={fieldStyle}/></label>
@@ -53,7 +53,7 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
    <label style={{display:"flex",gap:8,alignItems:"flex-start",fontSize:12,lineHeight:1.5}}><input type="checkbox" name="consent" required style={{flexShrink:0,marginTop:3}}/><span>Согласен на обработку имени, контакта и сведений о проекте MULTUM AI для рассмотрения заявки и связи со мной, включая сохранение в Supabase и передачу администратору через Telegram. Не указывайте конфиденциальные сведения в описании.</span></label>
    <button type="submit" data-attention="V2" className={styles.primary} style={{width:"100%",justifyContent:"center"}}>{state==="sending"?"Отправляем…":"Отправить заявку"}</button>
   </fieldset>
-  {state==="error"&&<p role="alert" style={{color:"#9b251b"}}>{message}</p>}
+  {state==="error"&&<p role="alert" style={{color:"var(--color-error)"}}>{message}</p>}
  </form>;
 }
 

@@ -43,3 +43,6 @@
 
 .multum-lab .studio-primary[data-attention="V2"]{background:var(--attention-signal);color:var(--attention-ink);border-color:var(--attention-ink);border-radius:var(--shape-feature);min-height:var(--attention-action-min);}
 .multum-lab .studio-primary[data-attention="V2"]:hover{box-shadow:inset 0 0 0 2px var(--attention-ink);}
+
+/* Shared task action states. Ink on hover, White on pressed (contrast >= 4.5:1). */
+.multum-lab .studio-primary[data-attention=V2]:hover{background:var(--color-action-hover);color:var(--color-on-action);box-shadow:none;}.multum-lab .studio-primary[data-attention=V2]:active{background:var(--color-action-pressed);color:var(--color-on-action-pressed);}.lab-fields,.lab-result{gap:var(--cog-group-gap);}.lab-goals,.lab-related{gap:var(--cog-related-gap);}

@@ -28,13 +28,13 @@ export default function TrainingApplication({snapshot,onBack}:{snapshot:Training
   finally{busy.current=false;}
  }
  if(state==="success")return <section className={styles.trainingApplication} aria-label="Заявка на обучение"><h3>Заявка принята</h3><p role="status">Номер заявки: {message}. Менеджер свяжется с вами и уточнит условия обучения.</p><p>Оплата не проводилась, доступ к курсам пока не предоставлен.</p><button type="button" className={styles["account-secondary"]} onClick={onBack}>Вернуться в корзину</button><a className={styles["account-link"]} href={contact} target="_blank" rel="noopener noreferrer">Связаться с менеджером</a></section>;
- return <section className={styles.trainingApplication} aria-label="Заявка на обучение"><h3 data-attention="V1">Записаться на обучение</h3><p>Без онлайн-оплаты. Менеджер подтвердит программу, стоимость и дату начала.</p>
- <ul>{snapshot.items.map(x=><li key={x.id}><span>{x.name}</span><strong>{money(x.price)}</strong></li>)}</ul>
+ return <section className={styles.trainingApplication} aria-label="Заявка на обучение"><h3 data-attention="V1">Записаться на обучение</h3><p className="multum-context-help">Без онлайн-оплаты. Менеджер подтвердит программу, стоимость и дату начала.</p>
+ <ul aria-label="Состав вашей программы">{snapshot.items.map(x=><li key={x.id}><span>{x.name}</span><strong>{money(x.price)}</strong></li>)}</ul>
  <div className={styles["course-cart-total"]}><span>Предварительно</span><strong>{money(snapshot.total)}</strong></div>
- <form className={styles["account-form"]} onSubmit={submit}>
+ <form className={styles["account-form"]} onSubmit={submit} aria-busy={state==="sending"}>
  <fieldset disabled={submitted} className={styles.trainingFields}>
- <label className={styles["account-field"]}><span>Ваше имя</span><input name="customer_name" required minLength={2} maxLength={100} autoComplete="name"/></label>
- <label className={styles["account-field"]}><span>Телефон или Telegram</span><input name="contact" required minLength={5} maxLength={150} placeholder="+7… или @username"/></label>
+ <label className={styles["account-field"]}><span>Ваше имя (обязательно)</span><input name="customer_name" required minLength={2} maxLength={100} autoComplete="name"/></label>
+ <label className={styles["account-field"]}><span>Телефон или Telegram (обязательно)</span><input name="contact" required minLength={5} maxLength={150} placeholder="+7… или @username"/></label>
  <label className={styles["account-field"]}><span>Комментарий (необязательно)</span><textarea name="comment" maxLength={350} rows={3} placeholder="Удобное время или вопрос по обучению"/></label>
  <div className={styles["course-cart-sr"]} aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off"/></div>
  <label className={styles.trainingConsent}><input type="checkbox" name="consent" required/><span>Согласен на обработку имени, контакта и состава программы для рассмотрения заявки и связи со мной, включая сохранение в Supabase и передачу менеджеру через Telegram.</span></label>

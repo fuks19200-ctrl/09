@@ -1,5 +1,6 @@
 @import "./neurovisual-tokens.css";
 @import "./typography-tokens.css";
+@import "./brand-foundations.css";
 @import "./attention-tokens.css";
 
 :root{color-scheme:light;--color-white:#fff;--color-black:var(--multum-ink);--color-orange:var(--multum-signal);--brand-orange:var(--multum-signal);}
@@ -37,3 +38,8 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit;line-hei
 :where(h4){font-size:var(--type-h4);font-weight:var(--weight-semibold);}
 :where(p){overflow-wrap:anywhere;}
 :where(small){font-size:var(--type-small);}
+
+/* Form semantics and non-color feedback; do not change native form behavior. */
+:where(input,textarea,select)[aria-invalid=true]{border-color:var(--color-error);}
+:where([role=alert]){color:var(--color-error);}
+:where([data-attention=V2]:not(:disabled)){transition:background var(--motion-normal) var(--ease-standard),color var(--motion-fast) var(--ease-standard);}

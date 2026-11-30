@@ -25,3 +25,6 @@
 .hero .toggle{background:var(--multum-paper);color:var(--multum-ink);border:1px solid var(--multum-line);border-radius:var(--shape-control);font-size:var(--type-small);min-height:48px;}
 @media(max-width:800px){.wall{inset:-15% -22%;gap:10px;transform:rotate(-7deg);}.tile{height:clamp(190px,42vw,300px);}.tile:nth-child(3n+2){height:clamp(220px,48vw,360px);}.tile:nth-child(3n){height:clamp(155px,35vw,260px);}.veil{background:radial-gradient(ellipse 88% 37% at center,rgba(214,203,239,.99),rgba(214,203,239,.94) 44%,rgba(214,203,239,.52) 76%,transparent 100%);}.hero{padding:110px 20px 140px;}.copy h1,.copy h2{font-size:clamp(2rem,8vw,4rem);}.status{bottom:72px;}}
 @media(prefers-reduced-motion:reduce){.track{animation:none!important;transform:none;}}
+
+/* Shared task action states. Ink on hover, White on pressed (contrast >= 4.5:1). */
+.hero .primary:hover{background:var(--color-action-hover);color:var(--color-on-action);box-shadow:none;}.hero .primary:active{background:var(--color-action-pressed);color:var(--color-on-action-pressed);}

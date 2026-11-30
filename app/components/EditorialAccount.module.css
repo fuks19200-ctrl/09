@@ -108,3 +108,9 @@
 .account-panel [data-attention="V2"].account-primary,.course-cart-panel [data-attention="V2"]:is(.course-cart-continue,.account-primary){background:var(--attention-signal);color:var(--attention-ink);border-color:var(--attention-ink);border-radius:var(--shape-feature);min-height:var(--attention-action-min);}
 .account-panel [data-attention="V2"].account-primary:hover,.course-cart-panel [data-attention="V2"]:is(.course-cart-continue,.account-primary):hover{background:var(--attention-signal);color:var(--attention-ink);box-shadow:inset 0 0 0 2px var(--attention-ink);}
 .account-panel [data-attention="V1"],.course-cart-panel [data-attention="V1"]{font-weight:700;}
+
+/* Shared task action states. Ink on hover, White on pressed (contrast >= 4.5:1). */
+.account-panel [data-attention=V2].account-primary:hover,.course-cart-panel [data-attention=V2]:is(.course-cart-continue,.account-primary):hover{background:var(--color-action-hover);color:var(--color-on-action);box-shadow:none;}
+.account-panel [data-attention=V2].account-primary:active,.course-cart-panel [data-attention=V2]:is(.course-cart-continue,.account-primary):active{background:var(--color-action-pressed);color:var(--color-on-action-pressed);}
+.account-body{gap:var(--cog-group-gap);}.account-form{gap:var(--cog-related-gap);}.trainingFields{gap:var(--space-16);}.trainingApplication [role=alert]{color:var(--color-error);}.trainingFields textarea{min-height:var(--control-height);}
+@media(max-width:480px){.account-page-content{padding:var(--space-32) var(--page-inset);}.account-page-content .account-panel{padding:var(--space-16);}.course-cart-total{flex-wrap:wrap;}.account-controls{gap:var(--space-8);}.account-controls>*{min-width:0;}}
