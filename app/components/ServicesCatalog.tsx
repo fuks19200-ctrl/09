@@ -37,12 +37,12 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
   }catch(error){setMessage(error instanceof Error&&error.name!=="TimeoutError"&&error.name!=="TypeError"?error.message:"Не удалось подтвердить отправку. Попробуйте ещё раз.");setState("error");}
   finally{busy.current=false;}
  }
- const fieldStyle:CSSProperties={boxSizing:"border-box",width:"100%",padding:"10px 12px",border:"1px solid #d0d0d0",borderRadius:0,background:"#fff",color:"#171717",font:"inherit"};
- const labelStyle:CSSProperties={display:"grid",gap:5,fontSize:14,fontWeight:600};
- if(state==="success")return <div role="status" style={{padding:16,borderRadius:12,background:"#e5f2e7",color:"#163e29"}}><strong>Заявка принята</strong><p>{message}</p></div>;
- return <form onSubmit={submit} style={{display:"grid",gap:12,marginTop:16}}>
+ const fieldStyle:CSSProperties={boxSizing:"border-box",width:"100%",padding:"10px 12px",border:"1px solid var(--multum-line)",borderRadius:"var(--shape-control)",minHeight:"var(--control-height)",background:"var(--multum-white)",color:"var(--multum-ink)",font:"inherit"};
+ const labelStyle:CSSProperties={display:"grid",gap:"var(--space-8)",fontSize:14,fontWeight:600};
+ if(state==="success")return <div role="status" style={{padding:16,borderRadius:"var(--shape-panel)",background:"var(--multum-sage)",color:"var(--multum-ink)"}}><strong>Заявка принята</strong><p>{message}</p></div>;
+ return <form onSubmit={submit} style={{display:"grid",gap:"var(--space-24)",marginTop:16}}>
   <p>Заполните заявку. Мы свяжемся с вами лично. Отправка не означает оплату или подтверждение сроков.</p>
-  <fieldset disabled={state==="sending"} style={{display:"grid",gap:12,border:0,padding:0,margin:0,minWidth:0}}>
+  <fieldset disabled={state==="sending"} style={{display:"grid",gap:"var(--space-16)",border:0,padding:0,margin:0,minWidth:0}}>
    <label style={labelStyle}>Ваше имя<input name="customer_name" required minLength={2} maxLength={100} autoComplete="name" style={fieldStyle}/></label>
    <label style={labelStyle}>Телефон или Telegram<input name="contact" required minLength={5} maxLength={150} placeholder="+7… или @username" style={fieldStyle}/></label>
    {!item&&<label style={labelStyle}>Услуга<select name="service" required defaultValue="" style={fieldStyle}><option value="" disabled>Выберите услугу</option>{serviceGroups.filter(g=>!groupId||g.id===groupId).map(g=><optgroup key={g.id} label={g.title}>{g.items.map(i=><option key={i.name} value={i.name}>{i.name} — от {rub(i.price)}</option>)}</optgroup>)}</select></label>}

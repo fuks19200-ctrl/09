@@ -7,10 +7,11 @@ body{font-family:var(--font-montserrat),Montserrat,Arial,sans-serif;}
 a{color:inherit;}
 img{max-width:100%;vertical-align:middle;}
 button,input,select,textarea{font:inherit;}
-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border:1px solid var(--multum-ink);border-radius:999px;background:var(--multum-forest);color:#fff;cursor:pointer;font-size:14px;font-weight:600;}
+button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8);min-height:var(--control-height);padding:10px 18px;border:1px solid var(--multum-ink);border-radius:var(--shape-control);background:var(--multum-forest);color:#fff;cursor:pointer;font-size:14px;font-weight:600;}
 button:disabled{opacity:.45;cursor:not-allowed;}
 :where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--multum-focus);outline-offset:3px;}
 dialog:not([open]){display:none;}
+input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--multum-forest);}
 ::selection{background:var(--multum-signal);color:var(--multum-ink);}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;}}
 

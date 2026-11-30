@@ -126,3 +126,19 @@ test("training application without payment uses existing order endpoint",async({
  await expect(cart.getByRole("status")).toContainText("QA-TRAINING-001");
  expect(requests).toHaveLength(2);expect(requests[0]).toEqual(requests[1]);expect(requests[1].description).toContain("BASIC [basis]");expect(requests[1].consent).toBe(true);
 });
+
+
+test("Neurovisual and Soft Precision design tokens are applied",async({page})=>{
+ await page.goto("/");
+ const hero=page.getByRole("link",{name:"Выбрать обучение",exact:true}).first();
+ await expect(hero).toHaveCSS("background-color","rgb(244, 119, 50)");
+ await expect(hero).toHaveCSS("border-radius","16px");
+ await expect(hero).toHaveCSS("min-height","48px");
+ await page.goto("/courses/");
+ for(const [name,color] of [["BASIC","rgb(184, 200, 176)"],["ULTRA","rgb(23, 61, 50)"],["Своя программа","rgb(214, 203, 239)"]]){
+  const card=page.locator("article").filter({has:page.getByRole("heading",{name,exact:true})});
+  await expect(card).toHaveCSS("background-color",color);await expect(card).toHaveCSS("border-radius","16px");
+ }
+ await page.goto("/account/");
+ await expect(page.getByLabel("Email",{exact:true})).toHaveCSS("border-radius","12px");
+});
