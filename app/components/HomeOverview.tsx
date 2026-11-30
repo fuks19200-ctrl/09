@@ -6,7 +6,7 @@ const portrait = "/images/" + encodeURIComponent("Модный дуэт в с�
 export default function HomeOverview() {
  return <>
   <section className={styles.section + " " + styles.split} id="about" aria-labelledby="editorial-about-title">
-    <figure className={styles.photo}><img src={portrait} alt="Основательницы MULTUM AI" loading="lazy" decoding="async"/></figure>
+    <figure className={styles.photo+" "+styles.founderPhoto}><img src={portrait} alt="Основательницы MULTUM AI" loading="lazy" decoding="async"/></figure>
     <div className={styles.copy}>
       <span className={styles.eyebrow}>О нас</span>
       <h2 className={styles.title} id="editorial-about-title">Будущее принадлежит тем, кто умеет думать</h2>

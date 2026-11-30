@@ -8,7 +8,7 @@ const originalHero="/images/"+encodeURIComponent("Взгляд сквозь ор
 const serviceVisual="/images/multum-portfolio-upload/multum-work-architecture-01.webp";
 
 export default function Home() {
- return <main className={styles.root}>
+ return <main className={styles.root+" "+styles.homeRoot}>
   <SiteNav active="home" editorial/>
   <section className={styles.hero} aria-labelledby="home-title">
     <div className={styles.heroCopy}>

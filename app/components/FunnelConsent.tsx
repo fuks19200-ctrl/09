@@ -1,5 +1,6 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useEffect,useState,useRef} from "react";
+import styles from "./FunnelConsent.module.css";
 const KEY="multum_metrics_consent_v1";
 type EventName="page_home"|"page_courses"|"page_services"|"page_portfolio"|"page_about"|"builder_view"|"estimate_ready"|"assistant_open"|"assistant_match"|"demo_complete"|"recommendation_click"|"order_open"|"order_confirmed";
 const sent=new Set<EventName>();
@@ -16,8 +17,13 @@ function pageEvent(){
  recordEvent(event);
 }
 export default function FunnelConsent(){
- const [choice,setChoice]=useState("unknown"),[expanded,setExpanded]=useState(false);
+ const [choice,setChoice]=useState("unknown");
+ const dialog=useRef<HTMLDialogElement>(null);
  useEffect(()=>{try{setChoice(localStorage.getItem(KEY)||"unset");pageEvent();}catch{setChoice("unset");}},[]);
- function choose(value:string){try{localStorage.setItem(KEY,value);}catch{}setChoice(value);setExpanded(false);if(value==="yes")pageEvent();}
- return <footer className="multum-privacy" data-header-theme="dark"><span>MULTUM AI</span><button type="button" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)}>Настройки аналитики</button>{(expanded||choice==="unset")&&<div className="multum-consent"><p>Разрешить отправку обезличенных счётчиков просмотров и действий? Мы не передаём в эту аналитику имя, контакты, текст запросов или содержимое заявок. Отказ не ограничивает функции сайта.</p><button type="button" onClick={()=>choose("no")}>Не разрешать</button><button type="button" onClick={()=>choose("yes")}>Разрешить</button></div>}</footer>;
+ function choose(value:string){try{localStorage.setItem(KEY,value);}catch{}setChoice(value);dialog.current?.close();if(value==="yes")pageEvent();}
+ return <aside className={styles.privacy} aria-label="Конфиденциальность">
+ <button className={styles.trigger} type="button" onClick={()=>dialog.current?.showModal()} aria-label="Настройки аналитики">Конфиденциальность</button>
+ <dialog ref={dialog} className={styles.dialog} aria-labelledby="multum-privacy-title" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}>
+ <div><h2 id="multum-privacy-title">Настройки аналитики</h2><p>Разрешить отправку обезличенных счётчиков просмотров и действий? Мы не передаём в эту аналитику имя, контакты, текст запросов или содержимое заявок. Отказ не ограничивает функции сайта.</p><p>Текущий выбор: {choice==="yes"?"разрешено":choice==="no"?"не разрешено":"не выбрано"}.</p><div className={styles.actions}><button type="button" onClick={()=>choose("no")}>Не разрешать</button><button type="button" onClick={()=>choose("yes")}>Разрешить</button></div><button type="button" className={styles.close} onClick={()=>dialog.current?.close()} aria-label="Закрыть">×</button></div>
+ </dialog></aside>;
 }
