@@ -6,6 +6,7 @@ import PreviewFormNotice from "./PreviewFormNotice";
 import {backendAllowed,useBackendAllowed} from "../data/backend-policy";
 import {readOrderAttribution} from "./FunnelConsent";
 import {commercialEvent} from "../data/commercial-events";
+import {confirmedOrderNumber} from "../data/order-response";
 import {contact} from "../data/courses";
 export type TrainingApplicationSnapshot={mode:"regular"|"custom";items:{id:string;name:string;price:number}[];total:number};
 const money=(v:number)=>new Intl.NumberFormat("ru-RU").format(v)+" ₽";
@@ -27,9 +28,8 @@ export default function TrainingApplication({snapshot,onBack}:{snapshot:Training
   busy.current=true;setState("sending");setMessage("");
   try{
    const response=await fetch("https://ohroslgdnpxtupwyqfed.supabase.co/functions/v1/submit-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload.current,attribution:readOrderAttribution()}),signal:AbortSignal.timeout(30000)});
-   const result=await response.json();
-   if(!response.ok||!result.ok||!result.number)throw Error(typeof result.error==="string"?result.error:"Не удалось подтвердить заявку.");
-   setMessage(String(result.number));setState("success");commercialEvent("application_response_confirmed",{properties:{kind:"training",mode:snapshot.mode},onceKey:String(payload.current?.request_id)});
+   const number=await confirmedOrderNumber(response);
+   setMessage(number);setState("success");commercialEvent("application_response_confirmed",{properties:{kind:"training",mode:snapshot.mode},onceKey:String(payload.current?.request_id)});
   }catch(error){setMessage(error instanceof Error&&error.name!=="TimeoutError"&&error.name!=="TypeError"?error.message:"Не удалось подтвердить отправку. Повторите с тем же номером запроса.");setState("error");}
   finally{busy.current=false;}
  }

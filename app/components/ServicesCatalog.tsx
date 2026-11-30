@@ -11,6 +11,7 @@ import ProjectLab from "./ProjectLab";
 import type { ProjectDraft } from "./ProjectLab";
 import {recordEvent,readOrderAttribution} from "./FunnelConsent";
 import {commercialEvent} from "../data/commercial-events";
+import {confirmedOrderNumber} from "../data/order-response";
 import { serviceExamples } from "../data/service-examples";
 const rub=(price:number)=>new Intl.NumberFormat("ru-RU").format(price)+" ₽";
 type Group=(typeof serviceGroups)[number];
@@ -37,9 +38,8 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
   busy.current=true;setState("sending");setMessage("");
   try{
    const response=await fetch("https://ohroslgdnpxtupwyqfed.supabase.co/functions/v1/submit-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...submittedPayload.current,attribution:readOrderAttribution()}),signal:AbortSignal.timeout(30000)});
-   const result=await response.json();
-   if(!response.ok||!result.ok||!result.number)throw new Error(typeof result.error==="string"?result.error:"Не удалось отправить заявку.");
-   setReceiptNumber(String(result.number));setMessage("Ваша заявка №"+result.number+" принята. Мы свяжемся с вами для согласования стоимости и сроков.");setState("success");recordEvent("order_confirmed");commercialEvent("application_response_confirmed",{properties:{kind:"service"},onceKey:String(requestId.current)});
+   const number=await confirmedOrderNumber(response);
+   setReceiptNumber(number);setMessage("Ваша заявка №"+number+" принята. Мы свяжемся с вами для согласования стоимости и сроков.");setState("success");recordEvent("order_confirmed");commercialEvent("application_response_confirmed",{properties:{kind:"service"},onceKey:String(requestId.current)});
   }catch(error){setMessage(error instanceof Error&&error.name!=="TimeoutError"&&error.name!=="TypeError"?error.message:"Не удалось подтвердить отправку. Попробуйте ещё раз.");setState("error");}
   finally{busy.current=false;}
  }

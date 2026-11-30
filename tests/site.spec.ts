@@ -486,3 +486,20 @@ test("project form control boundaries meet non-text contrast and search shortcut
  await page.keyboard.press("Escape");await expect(search).not.toBeVisible();await expect(field).toBeFocused();
  await page.getByRole("button",{name:/Передать проект менеджеру/}).click();const order=page.getByRole("dialog",{name:"Запрос на услугу"});await expect(order).toBeVisible();await page.keyboard.press("Control+k");await expect(search).not.toBeVisible();await expect(order).toBeVisible();
 });
+
+
+test("malformed success response cannot produce a receipt and retry keeps the original request id",async({page})=>{
+ const requests:any[]=[];
+ await page.route("**/functions/v1/submit-order",async route=>{
+  if(route.request().method()==="OPTIONS"){await route.fulfill({status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"POST, OPTIONS","access-control-allow-headers":"content-type"}});return;}
+  requests.push(route.request().postDataJSON());
+  const body=requests.length===1?{ok:true,number:{invalid:true}}:requests.length===2?{ok:"true",number:123}:{ok:true,number:123};
+  await route.fulfill({status:200,headers:{"access-control-allow-origin":"*"},contentType:"application/json",body:JSON.stringify(body)});
+ });
+ await page.goto("/courses/programs/basis/");await page.getByRole("button",{name:"Добавить в корзину: BASIC"}).click();await page.getByRole("button",{name:"Корзина, курсов: 1"}).click();
+ const cart=page.getByRole("dialog",{name:"Корзина"});await cart.getByRole("button",{name:"Оформить заявку на обучение"}).click();
+ await cart.getByLabel("Ваше имя (обязательно)").fill("QA Test");await cart.getByLabel("Телефон или Telegram (обязательно)").fill("@test_only");await cart.getByRole("checkbox").check();
+ await cart.getByRole("button",{name:"Отправить заявку на обучение"}).click();await expect(cart.getByRole("alert")).toBeVisible();await expect(cart.getByRole("button",{name:"Скачать подтверждение заявки"})).toHaveCount(0);
+ await cart.getByRole("button",{name:"Повторить отправку"}).click();await expect.poll(()=>requests.length).toBe(2);await expect(cart.getByRole("alert")).toBeVisible();await expect(cart.getByRole("button",{name:"Скачать подтверждение заявки"})).toHaveCount(0);
+ await cart.getByRole("button",{name:"Повторить отправку"}).click();await expect(cart.getByRole("status")).toContainText("123");expect(requests).toHaveLength(3);expect(requests[0]).toEqual(requests[1]);expect(requests[1]).toEqual(requests[2]);
+});

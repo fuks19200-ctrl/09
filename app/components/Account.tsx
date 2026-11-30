@@ -55,6 +55,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const [passwordVisible,setPasswordVisible]=useState(false);
   const [notice,setNotice]=useState("");
   const [busy,setBusy]=useState(false);
+  const authBusy=useRef(false);
   const [editing,setEditing]=useState(false);
   const [purchases,setPurchases]=useState<Purchase[]>([]);
   const [purchaseStatus,setPurchaseStatus]=useState<"loading"|"ready"|"error">("loading");
@@ -122,9 +123,9 @@ export function AccountProvider({children}:{children:ReactNode}) {
     }else change("signup");
   }
   async function submit(event:FormEvent<HTMLFormElement>){
-    event.preventDefault();setNotice("");
+    event.preventDefault();if(authBusy.current)return;setNotice("");
     if(!backendAllowed()||!client){setNotice("Авторизация пока не подключена. Можно заполнить анкету и посмотреть рекомендации.");return;}
-    setBusy(true);
+    authBusy.current=true;setBusy(true);
     try{
       const redirect=window.location.origin+"/";
       if(screen==="login"){
@@ -151,7 +152,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
         else {setNotice("Не удалось автоматически войти. Обратитесь в поддержку.");}
       }
     }catch{setNotice(screen==="login"?"Не удалось войти. Проверьте почту и пароль.": "Не удалось выполнить действие. Проверьте данные или повторите позже.");}
-    finally{setBusy(false);}
+    finally{authBusy.current=false;setBusy(false);}
   }
   async function signOut(){if(!client)return;setBusy(true);try{const {error}=await client.auth.signOut();if(error)throw error;setUser(null);setAnswers({});setStep(0);setPurchases([]);try{sessionStorage.removeItem(draftKey);}catch{}change("login");}catch{setNotice("Не удалось выйти. Повторите попытку.");}finally{setBusy(false);}}
   useEffect(()=>{if(accountBody.current)accountBody.current.scrollTop=0;},[screen,accountTab]);
