@@ -8,7 +8,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -32,4 +32,5 @@ jobs:
             echo "::error::Configure Cloudflare credentials in GitHub Actions secrets."
             exit 1
           fi
-          npx --yes wrangler@4 deploy --config wrangler.jsonc
+          printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> out/_headers
+          npx --yes wrangler@4 versions upload --config wrangler.jsonc
