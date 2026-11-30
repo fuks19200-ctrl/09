@@ -168,6 +168,23 @@ test("attention hierarchy keeps a single primary hero action and visible alterna
  await expect(hero.locator('[data-attention="V5"]')).toHaveCSS("pointer-events","none");
  await hero.getByRole("link",{name:"Выбрать обучение"}).focus();
  await expect(hero.getByRole("link",{name:"Выбрать обучение"})).toHaveCSS("outline-width","3px");
- await expect(page.locator('[data-attention-motion="portfolio"]')).toHaveCSS("animation-name","none");
+ for(const track of await page.locator('[data-attention-motion="portfolio"]').all())await expect(track).toHaveCSS("animation-name","none");
  await page.goto("/services/project/");await expect(page.locator('[data-attention-scope="project"] [data-attention="V2"]')).toHaveCount(1);
+});
+
+test("restored portfolio has parallel opposing vertical lanes and pause control",async({page})=>{
+ await page.emulateMedia({reducedMotion:"no-preference"});await page.setViewportSize({width:1440,height:900});await page.goto("/portfolio/");
+ const wall=page.locator('[data-attention-scope="portfolio"]');
+ await expect(wall.locator('[data-portfolio-lane]')).toHaveCount(5);
+ const tracks=wall.locator('[data-attention-motion="portfolio"]');
+ await expect(tracks.nth(0)).toHaveCSS("animation-direction","normal");
+ await expect(tracks.nth(1)).toHaveCSS("animation-direction","reverse");
+ await expect(tracks.nth(0)).toHaveCSS("animation-play-state","running");
+ await wall.getByRole("button",{name:"Остановить движение"}).click();
+ await expect(tracks.nth(0)).toHaveCSS("animation-play-state","paused");
+ await wall.getByRole("button",{name:"Возобновить движение"}).click();
+ await expect(tracks.nth(0)).toHaveCSS("animation-play-state","running");
+ await page.setViewportSize({width:390,height:844});await expect(wall.locator('[data-portfolio-lane]')).toHaveCount(3);
+ await expect(wall.getByRole("link",{name:"Все работы"})).toBeVisible();
+ await page.emulateMedia({reducedMotion:"reduce"});await expect(tracks.nth(0)).toHaveCSS("animation-name","none");
 });

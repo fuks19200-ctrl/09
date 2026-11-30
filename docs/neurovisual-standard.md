@@ -9,3 +9,6 @@ Sources: user-provided multum-typography-lab(1).html and multum-typography-token
 
 ## Attention Lab 004 / Visual Attention Engineering
 Source: multum-attention-lab(1).html and multum-attention-tokens(2).css. V1 = semantic dominant; V2 = one main task action; V3 = grouped information; V4 = predictable navigation and keyboard focus; V5 = decoration isolated from interaction. Signal is reserved for the marked main action in a task context; alternatives and repeated catalogue rows remain visible and neutral. Map the supplied --multum-orange fallback to the established --multum-signal token. Preserve existing brand photography and portfolio with reduced-motion support; V1–V5 attributes are semantic annotations, not measured gaze. No simulated eye tracking, experimental recording, or new analytics. No payment changes.
+
+## Living portfolio restoration
+Restore historical five parallel tilted vertical lanes (three mobile), alternating directions, original 54/63/58/69/60s timings, fixed central copy and two visible links. Use current palette, typography, shape and attention tokens. Keep the independent /portfolio/works gallery intact. Decorative wall is inaccessible to pointer and screen readers; pause control and reduced motion remain available.
