@@ -4,7 +4,7 @@
  --color-bg:var(--multum-paper);--color-surface:var(--multum-white);--color-text:var(--multum-ink);
  --color-text-muted:var(--multum-muted);--color-action:var(--multum-signal);--color-on-action:var(--multum-ink);
  --color-action-hover:#E36324;--color-action-pressed:#C74C17;--color-on-action-pressed:var(--multum-white);
- --color-link:var(--multum-signal-text);--color-border:var(--multum-line);--color-focus:var(--multum-focus);
+ --color-link:var(--multum-signal-text);--color-border:var(--multum-line);--color-control-border:var(--multum-line);--color-focus:var(--multum-focus);
  --color-success:#216B47;--color-error:#B52D38;--color-warning:#805300;--color-info:#365B96;
  --space-4:4px;--space-64:64px;--space-96:96px;--space-144:144px;--space-192:192px;
  --grid-columns:12;--grid-gutter:24px;--page-inset:64px;--content-max:1600px;--section-gap:144px;

@@ -471,3 +471,18 @@ test("AI Lab direction indices remain single-line at narrow mobile widths",async
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  }
 });
+
+
+test("project form control boundaries meet non-text contrast and search shortcut restores focus",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/services/project/");
+ const field=page.locator("main input:not([type=hidden]):visible, main select:visible, main textarea:visible").first();
+ await expect(field).toBeVisible();
+ const ratio=await field.evaluate(el=>{
+  const style=getComputedStyle(el);const lum=(color:string)=>{const a=color.match(/\d+(?:\.\d+)?/g)!.slice(0,3).map(Number).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*a[0]+.7152*a[1]+.0722*a[2];};
+  const a=lum(style.borderTopColor),b=lum(style.backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+ });
+ expect(ratio).toBeGreaterThanOrEqual(3);
+ await field.focus();await page.keyboard.press("Control+k");const search=page.getByRole("dialog",{name:"Поиск по сайту"});await expect(search).toBeVisible();await expect(search.getByRole("searchbox")).toBeFocused();
+ await page.keyboard.press("Escape");await expect(search).not.toBeVisible();await expect(field).toBeFocused();
+ await page.getByRole("button",{name:/Передать проект менеджеру/}).click();const order=page.getByRole("dialog",{name:"Запрос на услугу"});await expect(order).toBeVisible();await page.keyboard.press("Control+k");await expect(search).not.toBeVisible();await expect(order).toBeVisible();
+});

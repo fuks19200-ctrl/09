@@ -17,3 +17,6 @@ Decision: HOLD production. Release branch release/website-os-5.0, draft PR #13. 
 3. Automation agent: verify server validation, idempotency, RLS, retention and isolated account/order lifecycle. No real customer submissions or test Telegram notifications.
 4. Website: green CI on exact candidate, full HTTP audit, manual WCAG checks, Safari/mobile, clean production artifact with no preview-only CSP/noindex, independently verified rollback path.
 5. Owner: explicitly approve production release; verify after launch. Do not enable new analytics transport until separate server acceptance.
+
+## Accessibility follow-up
+CI 46422090521 passed 47/47 browser tests; CLS zero in all twelve lab snapshots. DNS still SERVFAIL. Follow-up fixes: contrast token for project fields and unselected advisor/gallery controls; keyboard search returns focus to the actual invoking element and does not open over another modal. New regression added; full WCAG/Safari/manual acceptance remains outstanding.

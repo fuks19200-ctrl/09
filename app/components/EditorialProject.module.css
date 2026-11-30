@@ -46,3 +46,6 @@
 
 /* Shared task action states. Ink on hover, White on pressed (contrast >= 4.5:1). */
 .multum-lab .studio-primary[data-attention=V2]:hover{background:var(--color-action-hover);color:var(--color-on-action);box-shadow:none;}.multum-lab .studio-primary[data-attention=V2]:active{background:var(--color-action-pressed);color:var(--color-on-action-pressed);}.lab-fields,.lab-result{gap:var(--cog-group-gap);}.lab-goals,.lab-related{gap:var(--cog-related-gap);}
+
+/* Interactive field boundaries use the existing contrast-checked semantic line. */
+.lab-fields :is(input,select,textarea){border-color:var(--color-control-border);}
