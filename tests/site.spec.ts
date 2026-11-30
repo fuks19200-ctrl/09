@@ -96,7 +96,7 @@ test("order form retry, consent and request id with mocked API",async({page})=>{
  await expect(dialog.getByRole("alert")).toHaveText("Тестовый сбой");
  await dialog.getByRole("button",{name:"Отправить заявку"}).click();
  await expect(dialog.getByText(/QA-001/)).toBeVisible();
- expect(requests).toHaveLength(2);expect(requests[0].request_id).toBe(requests[1].request_id);expect(requests[1].consent).toBe(true);
+ expect(requests).toHaveLength(2);expect(requests[0].request_id).toBe(requests[1].request_id);expect(requests[0]).toEqual(requests[1]);expect(requests[1].consent).toBe(true);
 });
 test("gallery viewer and keyboard navigation",async({page})=>{
  await page.goto("/portfolio/works/");
@@ -228,4 +228,11 @@ test("service detail links scope, starting price and request without false case 
  await page.goto("/services/design/");await expect(page.getByText("Варианты результата и базовые объёмы из каталога услуг.",{exact:false})).toBeVisible();
  await expect(page.getByRole("heading",{name:"От задачи к проекту."})).toBeVisible();
  for(const width of [390,768,1440]){await page.setViewportSize({width,height:900});await page.goto("/services/visual/");await page.screenshot({path:info.outputPath("services-"+width+".png"),fullPage:true});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();}
+});
+
+
+test("Product clarity: password visibility, questionnaire progress and conditional cart action",async({page},info)=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/account/");const password=page.getByLabel("Пароль",{exact:true});await password.fill("test-password");await page.getByRole("button",{name:"Показать пароль"}).click();await expect(password).toHaveAttribute("type","text");await page.getByRole("button",{name:"Скрыть пароль"}).click();await expect(password).toHaveAttribute("type","password");await page.screenshot({path:info.outputPath("account-390.png")});
+ await page.getByRole("button",{name:"Регистрация",exact:true}).click();await expect(page.getByRole("progressbar",{name:"Прогресс анкеты"})).toHaveAttribute("value","1");await page.getByRole("textbox").fill("Тест");await page.getByRole("button",{name:"Далее",exact:true}).click();await expect(page.getByRole("progressbar",{name:"Прогресс анкеты"})).toHaveAttribute("value","2");
+ await page.goto("/courses/programs/custom/");await page.getByRole("button",{name:"Добавить в корзину: Создание контента"}).click();await page.getByRole("button",{name:"Открыть корзину",exact:true}).click();const cart=page.getByRole("dialog",{name:"Корзина"});await expect(cart.getByRole("progressbar",{name:"Курсы для своей программы"})).toHaveAttribute("aria-valuenow","1");await expect(cart.getByText(/Возможная экономия/)).toBeVisible();await expect(cart.getByRole("button",{name:"Сформировать программу"})).toBeDisabled();await expect(cart.locator('[data-attention="V2"]')).toHaveCount(1);await expect(cart.getByRole("link",{name:"Продолжить выбор"})).toHaveAttribute("data-attention","V2");await page.screenshot({path:info.outputPath("cart-390.png")});
 });

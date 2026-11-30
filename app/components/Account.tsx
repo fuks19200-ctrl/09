@@ -47,6 +47,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const [hydrated,setHydrated]=useState(false);
   const [email,setEmail]=useState("");
   const [password,setPassword]=useState("");
+  const [passwordVisible,setPasswordVisible]=useState(false);
   const [notice,setNotice]=useState("");
   const [busy,setBusy]=useState(false);
   const [editing,setEditing]=useState(false);
@@ -54,7 +55,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const [purchaseStatus,setPurchaseStatus]=useState<"loading"|"ready"|"error">("loading");
   const show=()=>{if(dialog.current&&!dialog.current.open)dialog.current.showModal();};
   const close=()=>{dialog.current?.close();setPassword("");};
-  function change(next:Screen){setNotice("");setPassword("");setScreen(next);}
+  function change(next:Screen){setNotice("");setPassword("");setPasswordVisible(false);setScreen(next);}
   useEffect(()=>{
     try {const draft=JSON.parse(sessionStorage.getItem(draftKey)||"{}");setAnswers(sanitizeAnswers(draft.answers));setStep(Math.max(0,Math.min(questions.length-1,Number(draft.step)||0)));}catch{}
     setHydrated(true);
@@ -143,9 +144,9 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const panel=(      <div className={styles["account-panel"]} data-profile={isProfile?"true":"false"}>
         <div className={styles["account-header"]}><span className={styles["account-wordmark"]}>MULTUM <em>AI</em></span>{!standalone&&<button type="button" onClick={close} className={styles["account-close"]} aria-label="Закрыть">×</button>}</div>
         <div className={styles["account-body"]} ref={accountBody}>
-        {isQuestion?<><div className={styles["account-step"]}><span>Ваш профиль</span><span>{step+1} / {questions.length}</span></div><progress max={questions.length} value={step+1}/><h2 id="account-title" data-attention="V1">{current.title}</h2>
-          {current.hint&&<p className={styles["account-muted"]}>{current.hint}</p>}
-          {current.kind==="choice"||current.kind==="multiple"?<div className={styles["account-choices"]}>{current.options?.map(option=>{
+        {isQuestion?<><div className={styles["account-step"]}><span>{editing?"Редактирование профиля":"Анкета для подбора обучения"}</span><span>{step+1} / {questions.length}</span></div><progress aria-label="Прогресс анкеты" max={questions.length} value={step+1}/><h2 id="account-title" data-attention="V1">{current.title}</h2>
+          {current.hint&&<p className={styles["account-muted"]}>{current.hint}</p>}{current.kind==="multiple"&&<p className={styles.questionHelp}>Можно выбрать несколько вариантов.</p>}
+          {current.kind==="choice"||current.kind==="multiple"?<div className={styles["account-choices"]} role="group" aria-labelledby="account-title">{current.options?.map(option=>{
             const selected=Array.isArray(value)?value.includes(option):value===option;
             return <button key={option} type="button" aria-pressed={selected} onClick={()=>update(current.kind==="multiple"?(Array.isArray(value)?selected?value.filter(x=>x!==option):[...value,option]:[option]):option)}>{optionLabel(option)}<span aria-hidden="true">{selected?"✓":""}</span></button>;
           })}</div>:<label className={styles["account-field"]}><span>{current.kind==="number"?"Возраст":"Ваш ответ"}</span><input key={current.key} type={current.kind==="number"?"number":"text"} min={current.kind==="number"?1:undefined} max={current.kind==="number"?120:undefined} maxLength={current.key==="firstName"||current.key==="lastName"?80:500} value={typeof value==="string"?value:""} onChange={e=>update(e.target.value)} placeholder={current.hint||"Введите ответ"}/></label>}
@@ -162,15 +163,18 @@ export function AccountProvider({children}:{children:ReactNode}) {
           {(screen==="preview"||accountTab==="recommendations")&&<section className={styles["account-section"]}><h3>Рекомендуем вам</h3><p className={styles["account-muted"]}>Подбор по вашим интересам, уровню и задачам. Доход не гарантируется.</p>
             {recs.map(r=><a className={styles["account-recommendation"]} key={r.id} href={r.href}><div><strong>{r.name}</strong><p>{r.reason}</p></div><span>{r.price} →</span></a>)}
           </section>}
-          {screen==="account"&&accountTab==="purchases"&&<section className={styles["account-section"]}><h3>Купленные продукты</h3>{purchaseStatus==="loading"?<p>Загрузка…</p>:purchaseStatus==="error"?<p className={styles["account-muted"]}>Не удалось загрузить покупки.</p>:!purchases.length?<p className={styles["account-muted"]}>Подтверждённых покупок пока нет.</p>:purchases.map(p=><div className={styles["account-line"]} key={p.id}><div><strong>{p.product_name}</strong><p>{p.description}</p></div><span>{money(p.amount)}</span></div>)}</section>}
+          {screen==="account"&&accountTab==="purchases"&&<section className={styles["account-section"]}><h3>Купленные продукты</h3>{purchaseStatus==="loading"?<p>Загрузка…</p>:purchaseStatus==="error"?<p className={styles["account-muted"]}>Не удалось загрузить покупки.</p>:!purchases.length?<div className={styles.emptyState}><p>Подтверждённых покупок пока нет.</p><a className={styles["account-link"]} href="/courses/">Посмотреть программы обучения</a></div>:purchases.map(p=><div className={styles["account-line"]} key={p.id}><div><strong>{p.product_name}</strong><p>{p.description}</p></div><span>{money(p.amount)}</span></div>)}</section>}
           {screen==="account"&&accountTab==="basket"&&<section className={styles["account-section"]}><h3>В корзине</h3><p className={styles["account-muted"]}>Выбранные курсы в этом браузере.</p><CartSummary close={close}/></section>}
-          {screen==="preview"&&<button className={styles["account-primary"]} type="button" onClick={()=>change("signup")}>Продолжить регистрацию</button>}
+          {screen==="preview"&&<button data-attention="V2" className={styles["account-primary"]} type="button" onClick={()=>change("signup")}>Продолжить регистрацию</button>}
         </>:screen==="confirm"?<><h2 id="account-title" data-attention="V1">Подтвердите почту</h2><p>Откройте письмо со ссылкой для подтверждения. После этого войдите в кабинет.</p><button type="button" data-attention="V2" className={styles["account-primary"]} onClick={()=>change("login")}>Ко входу</button></>:<>
           <p className={styles["account-eyebrow"]}>{screen==="signup"?"Завершение регистрации":"Личный кабинет"}</p><h2 id="account-title" data-attention="V1">{screen==="forgot"?"Восстановление пароля":screen==="reset"?"Новый пароль":screen==="signup"?"Создайте аккаунт":"Вход"}</h2>
           {!client&&<p className={styles["account-muted"]}>Авторизация пока не подключена. Анкету можно пройти в режиме предварительного просмотра.</p>}
-          <form className={styles["account-form"]} onSubmit={submit}>
+          {screen==="login"&&<p className={styles.questionHelp}>Ваши рекомендации, выбранные курсы и подтверждённые покупки — в одном кабинете.</p>}
+          {screen==="forgot"&&<p className={styles.questionHelp}>Укажите адрес электронной почты, с которым создавали аккаунт.</p>}
+          <form className={styles["account-form"]} onSubmit={submit} aria-busy={busy}>
             {screen!=="reset"&&<label className={styles["account-field"]}><span>Email</span><input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com"/></label>}
-            {screen!=="forgot"&&<label className={styles["account-field"]}><span>{screen==="reset"?"Новый пароль":"Пароль"}</span><input type="password" required minLength={screen==="login"?1:8} autoComplete={screen==="login"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)}/></label>}
+            {screen!=="forgot"&&<label className={styles["account-field"]}><span>{screen==="reset"?"Новый пароль":"Пароль"}</span><div className={styles.passwordField}><input type={passwordVisible?"text":"password"} required minLength={screen==="login"?1:8} autoComplete={screen==="login"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)}/><button type="button" className={styles.passwordToggle} aria-label={passwordVisible?"Скрыть пароль":"Показать пароль"} onClick={()=>setPasswordVisible(v=>!v)}>{passwordVisible?"Скрыть":"Показать"}</button></div></label>}
+            {(screen==="signup"||screen==="reset")&&<p className={styles.questionHelp}>Пароль должен содержать минимум 8 символов.</p>}
             {screen==="signup"&&<p className={styles["account-muted"]}>Ответы сохранятся в вашем профиле после регистрации. Пароль не входит в анкету.</p>}
             <button data-attention="V2" className={styles["account-primary"]} type="submit" disabled={busy||!client}>{busy?"Загрузка…":screen==="forgot"?"Отправить ссылку":screen==="reset"?"Сохранить пароль":screen==="signup"?"Зарегистрироваться":"Войти"}</button>
           </form>

@@ -22,17 +22,16 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
  const [state,setState]=useState<"idle"|"sending"|"success"|"error">("idle");
  const [message,setMessage]=useState("");
  const requestId=useRef<string|null>(null);
+ const submittedPayload=useRef<Record<string,unknown>|null>(null);
  const busy=useRef(false);
  async function submit(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(busy.current)return;
-  const values=new FormData(e.currentTarget);
-  const payload=Object.fromEntries(values.entries());
-  if(!requestId.current)requestId.current=crypto.randomUUID();
+  if(!submittedPayload.current){const values=new FormData(e.currentTarget);const payload=Object.fromEntries(values.entries());if(!requestId.current)requestId.current=crypto.randomUUID();submittedPayload.current={...payload,request_id:requestId.current,service:item?.name||String(values.get("service")||""),consent:values.get("consent")==="on"};}
   busy.current=true;setState("sending");setMessage("");
   try{
-   const response=await fetch("https://ohroslgdnpxtupwyqfed.supabase.co/functions/v1/submit-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,request_id:requestId.current,service:item?.name||String(values.get("service")||""),consent:values.get("consent")==="on"}),signal:AbortSignal.timeout(30000)});
+   const response=await fetch("https://ohroslgdnpxtupwyqfed.supabase.co/functions/v1/submit-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(submittedPayload.current),signal:AbortSignal.timeout(30000)});
    const result=await response.json();
-   if(!response.ok||!result.ok)throw new Error(typeof result.error==="string"?result.error:"Не удалось отправить заявку.");
+   if(!response.ok||!result.ok||!result.number)throw new Error(typeof result.error==="string"?result.error:"Не удалось отправить заявку.");
    setMessage("Ваша заявка №"+result.number+" принята. Мы свяжемся с вами для согласования стоимости и сроков.");setState("success");recordEvent("order_confirmed");
   }catch(error){setMessage(error instanceof Error&&error.name!=="TimeoutError"&&error.name!=="TypeError"?error.message:"Не удалось подтвердить отправку. Попробуйте ещё раз.");setState("error");}
   finally{busy.current=false;}
@@ -42,7 +41,7 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
  if(state==="success")return <div role="status" style={{padding:16,borderRadius:"var(--shape-panel)",background:"var(--multum-sage)",color:"var(--multum-ink)"}}><strong>Заявка принята</strong><p>{message}</p></div>;
  return <form onSubmit={submit} aria-busy={state==="sending"} style={{display:"grid",gap:"var(--space-24)",marginTop:16}}>
   <p>Заполните заявку. Мы свяжемся с вами лично. Отправка не означает оплату или подтверждение сроков.</p>
-  <fieldset disabled={state==="sending"} style={{display:"grid",gap:"var(--space-16)",border:0,padding:0,margin:0,minWidth:0}}>
+  <fieldset disabled={state==="sending"||state==="error"} style={{display:"grid",gap:"var(--space-16)",border:0,padding:0,margin:0,minWidth:0}}>
    <label style={labelStyle}>Ваше имя<input name="customer_name" required minLength={2} maxLength={100} autoComplete="name" style={fieldStyle}/></label>
    <label style={labelStyle}>Телефон или Telegram<input name="contact" required minLength={5} maxLength={150} placeholder="+7… или @username" style={fieldStyle}/></label>
    {!item&&<label style={labelStyle}>Услуга<select name="service" required defaultValue="" style={fieldStyle}><option value="" disabled>Выберите услугу</option>{serviceGroups.filter(g=>!groupId||g.id===groupId).map(g=><optgroup key={g.id} label={g.title}>{g.items.map(i=><option key={i.name} value={i.name}>{i.name} — от {rub(i.price)}</option>)}</optgroup>)}</select></label>}
@@ -51,8 +50,9 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
    <label style={labelStyle}>Желаемый срок (необязательно)<input name="deadline" maxLength={100} placeholder="Например, до 15 декабря" style={fieldStyle}/></label>
    <div aria-hidden="true" style={{position:"absolute",left:-10000,width:1,height:1,overflow:"hidden"}}><input name="website" tabIndex={-1} autoComplete="off"/></div>
    <label style={{display:"flex",gap:8,alignItems:"flex-start",fontSize:12,lineHeight:1.5}}><input type="checkbox" name="consent" required style={{flexShrink:0,marginTop:3}}/><span>Согласен на обработку имени, контакта и сведений о проекте MULTUM AI для рассмотрения заявки и связи со мной, включая сохранение в Supabase и передачу администратору через Telegram. Не указывайте конфиденциальные сведения в описании.</span></label>
-   <button type="submit" data-attention="V2" className={styles.primary} style={{width:"100%",justifyContent:"center"}}>{state==="sending"?"Отправляем…":"Отправить заявку"}</button>
   </fieldset>
+  {state==="error"&&<p>Повторная отправка использует исходные данные и тот же идентификатор заявки.</p>}
+  <button type="submit" disabled={state==="sending"} data-attention="V2" className={styles.primary} style={{width:"100%",justifyContent:"center"}}>{state==="sending"?"Отправляем…":"Отправить заявку"}</button>
   {state==="error"&&<p role="alert" style={{color:"var(--color-error)"}}>{message}</p>}
  </form>;
 }
