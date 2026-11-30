@@ -433,3 +433,18 @@ test("commercial event pilot respects consent, allowlists fields and does not se
  await expect.poll(()=>legacy.length).toBeGreaterThan(0);expect(legacy.every(e=>Object.keys(e).join(",")==="event")).toBeTruthy();
  await page.getByRole("button",{name:"Настройки аналитики"}).click();await page.getByRole("button",{name:"Не разрешать",exact:true}).click();expect(await page.evaluate(()=>sessionStorage.getItem("multum_commercial_session_v1"))).toBeNull();
 });
+
+
+test("preview host disables real order forms, login and analytics transport",async({page})=>{
+ const host="https://qa-09.fuks19200.workers.dev";let outbound=0;
+ await page.route("**/functions/v1/**",r=>{outbound++;return r.abort();});
+ await page.route("**/auth/v1/**",r=>{outbound++;return r.abort();});
+ await page.route(host+"/**",async r=>{const u=new URL(r.request().url());const response=await r.fetch({url:"http://127.0.0.1:4173"+u.pathname+u.search,maxRedirects:0});await r.fulfill({response});});
+ await page.addInitScript(()=>localStorage.setItem("multum_metrics_consent_v1","yes"));
+ await page.goto(host+"/courses/programs/basis/");await page.getByRole("button",{name:"Добавить в корзину: BASIC"}).click();await page.getByRole("button",{name:"Корзина, курсов: 1"}).click();
+ const cart=page.getByRole("dialog",{name:"Корзина"});await cart.getByRole("button",{name:"Оформить заявку на обучение"}).click();
+ await expect(cart.getByRole("complementary",{name:"Ограничения тестовой версии"})).toBeVisible();await expect(cart.getByLabel("Ваше имя (обязательно)")).toBeDisabled();await expect(cart.getByRole("button",{name:"Отправить заявку на обучение"})).toBeDisabled();
+ await page.goto(host+"/services/project/");await page.getByRole("button",{name:/Передать проект менеджеру/}).click();const order=page.getByRole("dialog",{name:"Запрос на услугу"});await expect(order.getByLabel("Ваше имя")).toBeDisabled();await expect(order.getByRole("button",{name:"Отправить заявку",exact:true})).toBeDisabled();
+ await page.goto(host+"/account/");await expect(page.getByLabel("Email")).toBeDisabled();await expect(page.getByLabel("Пароль",{exact:true})).toBeDisabled();await expect(page.getByRole("button",{name:"Войти",exact:true})).toBeDisabled();await expect(page.getByRole("complementary",{name:"Ограничения тестовой версии"})).toBeVisible();
+ expect(outbound).toBe(0);
+});
