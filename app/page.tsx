@@ -14,8 +14,8 @@ const serviceVisual="/images/multum-portfolio-upload/multum-work-electronics-02.
 
 export default function Home() {
  return <main className={styles.root+" "+styles.homeRoot}>
-  <SiteNav active="home" editorial/>
-  <section className={styles.hero} data-rhythm="attraction" data-attention-scope="hero" aria-labelledby="home-title">
+  <a className={styles.skipLink} href="#page-content">К содержанию</a><SiteNav active="home" editorial/>
+  <section id="page-content" tabIndex={-1} className={styles.hero} data-rhythm="attraction" data-attention-scope="hero" aria-labelledby="home-title">
     <div className={styles.heroCopy}>
       <h1 id="home-title" data-attention="V1">MULTUM <span>AI</span></h1>
       <p className={styles.heroSlogan}>Мыслить | Создавать | Опережать</p>

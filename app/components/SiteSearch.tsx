@@ -9,6 +9,7 @@ const entries=[
  {title:"О нас и наш подход",detail:"Философия MULTUM AI",href:"/about/",type:"Школа"},
  {title:"Портфолио",detail:"Работы, фото, коллекции",href:"/portfolio/works/",type:"Студия"},
  {title:"Подбор курса",detail:"По цели и бюджету",href:"/courses/advisor/",type:"Обучение"},
+ {title:"MULTUM AI Lab",detail:"Карта направлений, конструктор промптов, словарь ИИ",href:"/lab/",type:"Обучение"},
  ...programs.map(p=>({title:p.name,detail:p.description+" · "+p.price+" ₽",href:"/courses/programs/"+p.theme+"/",type:"Программа"})),
  ...courses.map(c=>({title:c.name,detail:c.description+" · "+c.price,href:"/courses/course/"+c.theme+"/",type:"Курс"})),
  ...serviceGroups.flatMap(g=>[{title:g.title,detail:g.description,href:"/services/"+g.id+"/",type:"Направление"},...g.items.map(i=>({title:i.name,detail:i.scope+" · от "+i.price.toLocaleString("ru-RU")+" ₽",href:"/services/"+g.id+"/?q="+encodeURIComponent(i.name),type:"Услуга"}))])
