@@ -11,3 +11,6 @@
 .dialog .close{position:absolute;right:10px;top:10px;width:40px;min-height:40px;padding:0;background:white;color:var(--multum-ink);box-shadow:none;font-size:22px;}
 
 .dialog{--type-h2:1.5rem;--leading-body:1.5;--tracking-heading:-.015em;--measure-body:60ch;}
+
+/* OS 5.0: reserve room for a full-size close control and retain scrolling. */
+.privacy .dialog{overflow:auto;overscroll-behavior:contain;padding:clamp(20px,5vw,30px);}.dialog h2{margin-inline-end:48px;overflow-wrap:anywhere;}.dialog .close{width:var(--control-height);min-height:var(--control-height);border-color:var(--multum-line);}.actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere;}

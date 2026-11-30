@@ -343,3 +343,26 @@ test("training attribution is opt-in and excludes invalid campaign data",async({
  expect(requests).toHaveLength(1);
  expect(requests[0].attribution).toEqual({utm_source:"instagram",utm_campaign:"ai_creator",landing:"/courses/programs/basis/",consent:true});
 });
+
+
+test("mobile menu Escape restores focus and OS 5 touch targets",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/");
+ const toggle=page.getByRole("button",{name:"Открыть меню"});await toggle.click();
+ const nav=page.getByRole("navigation",{name:"Основная навигация"});
+ const course=nav.getByRole("link",{name:"Courses",exact:true});
+ await course.focus();await expect(course).toBeFocused();
+ for(const target of [course,nav.getByRole("button",{name:"Поиск по сайту"})]){const b=await target.boundingBox();expect(b?.height).toBeGreaterThanOrEqual(48);}
+ await page.keyboard.press("Escape");await expect(toggle).toBeFocused();await expect(toggle).toHaveAttribute("aria-expanded","false");
+ await toggle.click();await nav.getByRole("button",{name:"Поиск по сайту"}).click();
+ const search=page.getByRole("dialog",{name:"Поиск по сайту"});const close=search.getByRole("button",{name:"Закрыть"});await expect(close).toBeVisible();
+ const b=await close.boundingBox();expect(b?.width).toBeGreaterThanOrEqual(48);expect(b?.height).toBeGreaterThanOrEqual(48);
+ await page.keyboard.press("Escape");await expect(search).not.toBeVisible();await expect(nav.getByRole("button",{name:"Поиск по сайту"})).toBeFocused();await expect(toggle).toHaveAttribute("aria-expanded","true");
+});
+
+test("privacy and account disclosure maintain 48px targets at 320px",async({page})=>{
+ await page.setViewportSize({width:320,height:740});await page.goto("/about/");
+ await page.getByRole("button",{name:"Настройки аналитики"}).click();
+ const privacy=page.getByRole("dialog",{name:"Настройки аналитики"});const close=privacy.getByRole("button",{name:"Закрыть",exact:true});const b=await close.boundingBox();expect(b?.width).toBeGreaterThanOrEqual(48);expect(b?.height).toBeGreaterThanOrEqual(48);await close.click();
+ await page.goto("/account/");const disclosure=page.getByText("Сохранённые курсы из AI Lab",{exact:true});expect((await disclosure.boundingBox())?.height).toBeGreaterThanOrEqual(48);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});

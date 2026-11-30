@@ -416,3 +416,8 @@
 /* Real WebKit capture exposed an invisible hero copy; essential content never depends on entrance animations. */
 .root .heroCopy{animation:none;opacity:1;transform:none;}
 .root .section .photo img{animation:none;opacity:1;transform:none;}
+
+/* OS 5.0 visual QA: consistent 48px navigation targets, no palette change. */
+.root .navHeader :is(.navLink,.navLogin){min-block-size:var(--control-height);display:inline-flex;align-items:center;}
+.root .navHeader :is(.navSearch,.navToggle){min-inline-size:var(--control-height);}
+@media(max-width:1199px){.root .navHeader .navLinks{overscroll-behavior:contain;scroll-padding-block:var(--space-8);}.root .navHeader :is(.navLink,.navLogin){white-space:normal;overflow-wrap:anywhere;}}
