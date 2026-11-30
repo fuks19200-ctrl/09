@@ -37,12 +37,12 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
   }catch(error){setMessage(error instanceof Error&&error.name!=="TimeoutError"&&error.name!=="TypeError"?error.message:"Не удалось подтвердить отправку. Попробуйте ещё раз.");setState("error");}
   finally{busy.current=false;}
  }
- const fieldStyle:CSSProperties={boxSizing:"border-box",width:"100%",padding:"10px 12px",border:"1px solid #d0d0d0",borderRadius:0,background:"#fff",color:"#171717",font:"inherit"};
- const labelStyle:CSSProperties={display:"grid",gap:5,fontSize:14,fontWeight:600};
- if(state==="success")return <div role="status" style={{padding:16,borderRadius:12,background:"#e5f2e7",color:"#163e29"}}><strong>Заявка принята</strong><p>{message}</p></div>;
- return <form onSubmit={submit} style={{display:"grid",gap:12,marginTop:16}}>
+ const fieldStyle:CSSProperties={boxSizing:"border-box",width:"100%",padding:"10px 12px",border:"1px solid var(--multum-line)",borderRadius:"var(--shape-control)",minHeight:"var(--control-height)",background:"var(--multum-white)",color:"var(--multum-ink)",font:"inherit"};
+ const labelStyle:CSSProperties={display:"grid",gap:"var(--space-8)",fontSize:14,fontWeight:600};
+ if(state==="success")return <div role="status" style={{padding:16,borderRadius:"var(--shape-panel)",background:"var(--multum-sage)",color:"var(--multum-ink)"}}><strong>Заявка принята</strong><p>{message}</p></div>;
+ return <form onSubmit={submit} aria-busy={state==="sending"} style={{display:"grid",gap:"var(--space-24)",marginTop:16}}>
   <p>Заполните заявку. Мы свяжемся с вами лично. Отправка не означает оплату или подтверждение сроков.</p>
-  <fieldset disabled={state==="sending"} style={{display:"grid",gap:12,border:0,padding:0,margin:0,minWidth:0}}>
+  <fieldset disabled={state==="sending"} style={{display:"grid",gap:"var(--space-16)",border:0,padding:0,margin:0,minWidth:0}}>
    <label style={labelStyle}>Ваше имя<input name="customer_name" required minLength={2} maxLength={100} autoComplete="name" style={fieldStyle}/></label>
    <label style={labelStyle}>Телефон или Telegram<input name="contact" required minLength={5} maxLength={150} placeholder="+7… или @username" style={fieldStyle}/></label>
    {!item&&<label style={labelStyle}>Услуга<select name="service" required defaultValue="" style={fieldStyle}><option value="" disabled>Выберите услугу</option>{serviceGroups.filter(g=>!groupId||g.id===groupId).map(g=><optgroup key={g.id} label={g.title}>{g.items.map(i=><option key={i.name} value={i.name}>{i.name} — от {rub(i.price)}</option>)}</optgroup>)}</select></label>}
@@ -51,9 +51,9 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
    <label style={labelStyle}>Желаемый срок (необязательно)<input name="deadline" maxLength={100} placeholder="Например, до 15 декабря" style={fieldStyle}/></label>
    <div aria-hidden="true" style={{position:"absolute",left:-10000,width:1,height:1,overflow:"hidden"}}><input name="website" tabIndex={-1} autoComplete="off"/></div>
    <label style={{display:"flex",gap:8,alignItems:"flex-start",fontSize:12,lineHeight:1.5}}><input type="checkbox" name="consent" required style={{flexShrink:0,marginTop:3}}/><span>Согласен на обработку имени, контакта и сведений о проекте MULTUM AI для рассмотрения заявки и связи со мной, включая сохранение в Supabase и передачу администратору через Telegram. Не указывайте конфиденциальные сведения в описании.</span></label>
-   <button type="submit" className={styles.primary} style={{width:"100%",justifyContent:"center"}}>{state==="sending"?"Отправляем…":"Отправить заявку"}</button>
+   <button type="submit" data-attention="V2" className={styles.primary} style={{width:"100%",justifyContent:"center"}}>{state==="sending"?"Отправляем…":"Отправить заявку"}</button>
   </fieldset>
-  {state==="error"&&<p role="alert" style={{color:"#9b251b"}}>{message}</p>}
+  {state==="error"&&<p role="alert" style={{color:"var(--color-error)"}}>{message}</p>}
  </form>;
 }
 
@@ -84,7 +84,7 @@ export default function ServicesCatalog({initialCategory="landing"}:{initialCate
  useEffect(()=>{if(requestOpen&&dialog.current&&!dialog.current.open)dialog.current.showModal();},[requestOpen]);
  return <div className={styles.serviceRoot}>
  {category==="landing"?<>
-  <section className={styles.section+" "+styles.split+" "+styles.serviceHero}><div className={styles.copy}><span className={styles.eyebrow}>MULTUM — AI PRODUCTION</span><h1 className={styles.pageTitle}>Создаём будущее вашего бизнеса с помощью AI.</h1><p>От креативного контента до комплексной автоматизации бизнеса.</p><div className={styles.actions}><button type="button" className={styles.primary} onClick={e=>openRequest(e.currentTarget)}>Обсудить проект</button><a className={styles.secondary} href="/services/project/">Рассчитать проект</a></div></div><figure className={styles.photo}><img src="/images/multum-portfolio-upload/multum-work-architecture-02.webp" alt="Архитектурный визуал MULTUM AI" fetchPriority="high" decoding="async"/></figure></section>
+  <section className={styles.section+" "+styles.split+" "+styles.serviceHero}><div className={styles.copy}><span className={styles.eyebrow}>MULTUM — AI PRODUCTION</span><h1 className={styles.pageTitle} data-attention="V1">Создаём будущее вашего бизнеса с помощью AI.</h1><p>От креативного контента до комплексной автоматизации бизнеса.</p><div className={styles.actions}><button type="button" data-attention="V2" className={styles.primary} onClick={e=>openRequest(e.currentTarget)}>Обсудить проект</button><a className={styles.secondary} href="/services/project/">Рассчитать проект</a></div></div><figure className={styles.photo}><img src="/images/multum-portfolio-upload/multum-work-architecture-02.webp" alt="Архитектурный визуал MULTUM AI" fetchPriority="high" decoding="async"/></figure></section>
   <section className={styles.section} id="service-directions"><header className={styles.directionHeader}><div><span className={styles.eyebrow}>Услуги</span><h2 className={styles.title}>Выберите направление.</h2></div><a className={styles.textLink} href="/services/all/">Весь прайс ↗</a></header>
   {collections.map(group=><div className={styles.serviceCategory} key={group.title}><h3>{group.title}</h3><div className={styles.directionList}>{serviceGroups.filter(g=>group.ids.includes(g.id)).map(g=><a key={g.id} className={styles.serviceRow} href={"/services/"+g.id+"/"}><div><h4>{g.title}</h4><p>{g.description}</p></div><strong>от {rub(priceOf(g))}</strong><span aria-hidden="true" className={styles.arrow}>↗</span></a>)}</div></div>)}</section>
   <section className={styles.section+" "+styles.split+" "+styles.subtle}><figure className={styles.photo}><img src="/images/multum-portfolio-upload/multum-work-fashion-01.webp" alt="Пример визуальной работы MULTUM AI" loading="lazy" decoding="async"/></figure><div className={styles.copy}><span className={styles.eyebrow}>Портфолио</span><h2 className={styles.title}>От идеи до проекта.</h2><p>Посмотрите примеры работ, подберите решение и передайте бриф нашей команде.</p><div className={styles.actions}><a className={styles.primary} href="/portfolio/works/">Все работы</a><a className={styles.secondary} href="/services/project/">Рассчитать проект</a></div></div></section>

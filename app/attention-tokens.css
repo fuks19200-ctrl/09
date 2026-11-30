@@ -1,0 +1,17 @@
+/* MULTUM Visual Attention Engineering 1.0 — semantic priority, not eye tracking. */
+:root{
+ --attention-ink:var(--multum-ink,#181B19);
+ --attention-signal:var(--multum-signal,#F47732);
+ --attention-paper:var(--multum-paper,#F7F5F0);
+ --attention-link:#A43D12;
+ --attention-focus:#6544A5;
+ --attention-action-min:48px;
+ --attention-isolation:24px;
+ --attention-transition:220ms;
+}
+[data-attention="V1"]{font-weight:700;}
+[data-attention="V2"]{background:var(--attention-signal);color:var(--attention-ink);border:1px solid var(--attention-ink);min-block-size:var(--attention-action-min);border-radius:var(--shape-feature,16px);}
+[data-attention="V3"]{line-height:1.6;}
+[data-attention="V5"]{isolation:isolate;}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--attention-focus);outline-offset:3px;}
+@media(prefers-reduced-motion:reduce){[data-attention-motion]{animation:none!important;transition:none!important;}}

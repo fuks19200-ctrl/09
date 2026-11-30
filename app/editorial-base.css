@@ -1,16 +1,21 @@
+@import "./neurovisual-tokens.css";
+@import "./typography-tokens.css";
+@import "./brand-foundations.css";
+@import "./attention-tokens.css";
 
-:root{color-scheme:light;--color-white:#fff;--color-black:#111;--color-orange:#ff5500;--brand-orange:#ff5500;}
+:root{color-scheme:light;--color-white:#fff;--color-black:var(--multum-ink);--color-orange:var(--multum-signal);--brand-orange:var(--multum-signal);}
 *,*::before,*::after{box-sizing:border-box;}
-html,body{margin:0;min-height:100%;background:#fff;color:#111;}
+html,body{margin:0;min-height:100%;background:var(--multum-paper);color:var(--multum-ink);}
 body{font-family:var(--font-montserrat),Montserrat,Arial,sans-serif;}
 a{color:inherit;}
 img{max-width:100%;vertical-align:middle;}
 button,input,select,textarea{font:inherit;}
-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border:1px solid #111;border-radius:999px;background:#111;color:#fff;cursor:pointer;font-size:14px;font-weight:600;}
+button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8);min-height:var(--control-height);padding:10px 18px;border:1px solid var(--multum-ink);border-radius:var(--shape-control);background:var(--multum-forest);color:#fff;cursor:pointer;font-size:14px;font-weight:600;}
 button:disabled{opacity:.45;cursor:not-allowed;}
-:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #ff5500;outline-offset:3px;}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--multum-focus);outline-offset:3px;}
 dialog:not([open]){display:none;}
-::selection{background:#ff5500;color:#111;}
+input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--multum-forest);}
+::selection{background:var(--multum-signal);color:var(--multum-ink);}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;}}
 
 /* Native cross-document transitions, ignored by browsers without support. */
@@ -23,3 +28,18 @@ dialog:not([open]){display:none;}
  ::view-transition-old(root),::view-transition-new(root){animation:none;}
 }
 html{scroll-padding-top:90px;}
+
+body{font-family:var(--font-family);font-size:var(--type-body);line-height:var(--leading-body);letter-spacing:var(--tracking-body);font-weight:var(--weight-regular);}
+button,input,select,textarea{font-family:inherit;letter-spacing:inherit;line-height:inherit;}
+:where(h1,h2,h3,h4){line-height:var(--leading-heading);letter-spacing:var(--tracking-heading);overflow-wrap:anywhere;}
+:where(h1){font-size:var(--type-h1);font-weight:var(--weight-bold);}
+:where(h2){font-size:var(--type-h2);font-weight:var(--weight-semibold);}
+:where(h3){font-size:var(--type-h3);font-weight:var(--weight-semibold);}
+:where(h4){font-size:var(--type-h4);font-weight:var(--weight-semibold);}
+:where(p){overflow-wrap:anywhere;}
+:where(small){font-size:var(--type-small);}
+
+/* Form semantics and non-color feedback; do not change native form behavior. */
+:where(input,textarea,select)[aria-invalid=true]{border-color:var(--color-error);}
+:where([role=alert]){color:var(--color-error);}
+:where([data-attention=V2]:not(:disabled)){transition:background var(--motion-normal) var(--ease-standard),color var(--motion-fast) var(--ease-standard);}

@@ -4,7 +4,7 @@ test.beforeEach(async({page})=>{
  // No request can reach real Supabase, Telegram, or other external services.
  await page.route("**/*",async route=>{const u=new URL(route.request().url());if(u.hostname==="127.0.0.1"||u.protocol==="data:")return route.continue();return route.abort();});
 });
-for(const [width,height] of [[390,844],[768,1024],[1440,900],[1920,1080],[3840,2160]]){
+for(const [width,height] of [[320,740],[390,844],[768,1024],[1024,768],[1440,900],[1920,1080],[2560,1440]]){
  test("responsive navigation and page bounds "+width+"x"+height,async({page},info)=>{
   await page.setViewportSize({width,height});
   for(const path of routes){
@@ -16,10 +16,11 @@ for(const [width,height] of [[390,844],[768,1024],[1440,900],[1920,1080],[3840,2
     const photo=page.getByRole("img",{name:"Основательницы MULTUM AI"}).first();
     await expect.poll(()=>photo.evaluate((e:HTMLImageElement)=>e.complete&&e.naturalWidth>0)).toBeTruthy();
     await page.screenshot({path:info.outputPath("home-"+width+".png")});
+    if([390,768,1440].includes(width))await page.screenshot({path:info.outputPath("home-full-"+width+".png"),fullPage:true});
    }
   }
   await page.goto("/");
-  if(width<=1000){await page.getByRole("button",{name:"Открыть меню"}).click();await expect(page.getByRole("navigation",{name:"Основная навигация"})).toBeVisible();}
+  if(width<=1199){await page.getByRole("button",{name:"Открыть меню"}).click();await expect(page.getByRole("navigation",{name:"Основная навигация"})).toBeVisible();}
   await page.getByRole("link",{name:"Courses",exact:true}).click();
   await expect(page).toHaveURL(/\/courses\/$/);
  });
@@ -117,12 +118,87 @@ test("training application without payment uses existing order endpoint",async({
  await page.getByRole("button",{name:"Корзина, курсов: 1"}).click();
  const cart=page.getByRole("dialog",{name:"Корзина"});
  await cart.getByRole("button",{name:"Оформить заявку на обучение"}).click();
- await cart.getByLabel("Ваше имя").fill("QA Test");
- await cart.getByLabel("Телефон или Telegram").fill("@test_only");
+ await cart.getByLabel("Ваше имя (обязательно)").fill("QA Test");
+ await cart.getByLabel("Телефон или Telegram (обязательно)").fill("@test_only");
  await cart.getByRole("checkbox").check();
  await cart.getByRole("button",{name:"Отправить заявку на обучение"}).click();
  await expect(cart.getByRole("alert")).toContainText("Тестовый сбой");
  await cart.getByRole("button",{name:"Повторить отправку"}).click();
  await expect(cart.getByRole("status")).toContainText("QA-TRAINING-001");
  expect(requests).toHaveLength(2);expect(requests[0]).toEqual(requests[1]);expect(requests[1].description).toContain("BASIC [basis]");expect(requests[1].consent).toBe(true);
+});
+
+
+test("Neurovisual and Soft Precision design tokens are applied",async({page})=>{
+ await page.goto("/");
+ const hero=page.getByRole("link",{name:"Выбрать обучение",exact:true}).first();
+ await expect(hero).toHaveCSS("background-color","rgb(244, 119, 50)");
+ await expect(hero).toHaveCSS("border-radius","16px");
+ await expect(hero).toHaveCSS("min-height","48px");
+ await page.goto("/courses/");
+ for(const [name,color] of [["BASIC","rgb(184, 200, 176)"],["ULTRA","rgb(23, 61, 50)"],["Своя программа","rgb(214, 203, 239)"]]){
+  const card=page.locator("article").filter({has:page.getByRole("heading",{name,exact:true})});
+  await expect(card).toHaveCSS("background-color",color);await expect(card).toHaveCSS("border-radius","16px");
+ }
+ await page.goto("/account/");
+ await expect(page.getByLabel("Email",{exact:true})).toHaveCSS("border-radius","12px");
+});
+
+
+test("typography scale and text spacing",async({page})=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto("/");
+ await expect(page.locator("#home-title")).toHaveCSS("font-size","112px");
+ await expect(page.locator("#home-title")).toHaveCSS("font-weight","700");
+ await expect(page.locator("body")).toHaveCSS("font-size","16px");
+ await page.goto("/account/");await expect(page.locator("main")).toHaveAttribute("data-density","product");
+ await expect(page.locator("#account-title")).toHaveCSS("font-size","32px");
+ await page.setViewportSize({width:390,height:844});
+ for(const path of ["/","/courses/","/account/","/services/project/","/faq/"]){
+ await page.goto(path);await page.addStyleTag({content:"*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important;}p{margin-bottom:2em!important;}"});
+ await expect(page.locator("main")).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path).toBeTruthy();
+ }
+});
+
+
+test("attention hierarchy keeps a single primary hero action and visible alternative",async({page})=>{
+ await page.goto("/");const hero=page.locator('[data-attention-scope="hero"]');
+ await expect(hero.locator('[data-attention="V1"]')).toHaveCount(1);
+ await expect(hero.locator('[data-attention="V2"]')).toHaveCount(1);
+ await expect(hero.getByRole("link",{name:"Выбрать обучение"})).toHaveCSS("background-color","rgb(244, 119, 50)");
+ await expect(hero.getByRole("link",{name:"Платформа"})).toBeVisible();
+ await expect(hero.locator('[data-attention="V5"]')).toHaveCSS("pointer-events","none");
+ await hero.getByRole("link",{name:"Выбрать обучение"}).focus();
+ await expect(hero.getByRole("link",{name:"Выбрать обучение"})).toHaveCSS("outline-width","3px");
+ for(const track of await page.locator('[data-attention-motion="portfolio"]').all())await expect(track).toHaveCSS("animation-name","none");
+ await page.goto("/services/project/");await expect(page.locator('[data-attention-scope="project"] [data-attention="V2"]')).toHaveCount(1);
+});
+
+test("restored portfolio has parallel opposing vertical lanes and pause control",async({page})=>{
+ await page.emulateMedia({reducedMotion:"no-preference"});await page.setViewportSize({width:1440,height:900});await page.goto("/portfolio/");
+ const wall=page.locator('[data-attention-scope="portfolio"]');
+ await expect(wall.locator('[data-portfolio-lane]')).toHaveCount(5);
+ const tracks=wall.locator('[data-attention-motion="portfolio"]');
+ await expect(tracks.nth(0)).toHaveCSS("animation-direction","normal");
+ await expect(tracks.nth(1)).toHaveCSS("animation-direction","reverse");
+ await expect(tracks.nth(0)).toHaveCSS("animation-play-state","running");
+ await wall.getByRole("button",{name:"Остановить движение"}).click();
+ await expect(tracks.nth(0)).toHaveCSS("animation-play-state","paused");
+ await wall.getByRole("button",{name:"Возобновить движение"}).click();
+ await expect(tracks.nth(0)).toHaveCSS("animation-play-state","running");
+ await page.setViewportSize({width:390,height:844});await expect(wall.locator('[data-portfolio-lane]')).toHaveCount(3);
+ await expect(wall.getByRole("link",{name:"Все работы"})).toBeVisible();
+ await page.emulateMedia({reducedMotion:"reduce"});await expect(tracks.nth(0)).toHaveCSS("animation-name","none");
+});
+
+
+test("master protocol hero, footer, fonts and action contrast states",async({page})=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto("/");
+ const hero=page.locator('[data-attention-scope="hero"]'),cta=hero.getByRole("link",{name:"Выбрать обучение"});
+ await expect(hero.getByText("Мыслить | Создавать | Опережать",{exact:true})).toBeVisible();
+ await expect(hero.getByRole("link")).toHaveCount(2);
+ await page.evaluate(()=>document.fonts.ready);expect(await page.evaluate(()=>[...document.fonts].some(f=>/montserrat/i.test(f.family)&&f.status==="loaded"))).toBeTruthy();
+ await cta.hover();await expect(cta).toHaveCSS("background-color","rgb(227, 99, 36)");
+ const box=await cta.boundingBox();if(!box)throw Error("CTA missing");await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await expect(cta).toHaveCSS("background-color","rgb(199, 76, 23)");await expect(cta).toHaveCSS("color","rgb(255, 255, 255)");await page.mouse.move(0,0);await page.mouse.up();
+ await expect(page.getByRole("contentinfo",{name:"Контакты и разделы MULTUM"})).toBeVisible();
+ for(const width of [320,390,768]){await page.setViewportSize({width,height:844});await page.goto("/");const photo=hero.getByRole("img",{name:"Основательницы MULTUM AI"});await expect(photo).toHaveCSS("object-fit","cover");expect(await photo.evaluate((img:HTMLImageElement)=>img.naturalWidth>0)).toBeTruthy();expect(await hero.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{const r=a.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}))).toBeTruthy();}
 });
