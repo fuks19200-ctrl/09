@@ -8,10 +8,9 @@
   --ed-space: clamp(68px, 9vw, 150px);
   --ed-title: clamp(30px, 4.15vw, 72px);
   --ed-body: clamp(15px, 1.25vw, 19px);
-  position: fixed;
-  inset: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
+  position: relative;
+  min-height: 100svh;
+  overflow-x: clip;
   overscroll-behavior-y: contain;
   background: var(--ed-paper);
   color: var(--ed-ink);
@@ -225,3 +224,12 @@
 @media(max-width:1000px){.collectionGrid,.worksGrid{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media(max-width:650px){.collectionGrid,.worksGrid{grid-template-columns:repeat(2,minmax(0,1fr));}.artViewer{grid-template-columns:1fr;}.artMedia{height:70dvh;padding:8px;}.artInfo{padding:25px 20px;border-left:0;border-top:1px solid #ffffff30;}.artClose{position:fixed;top:12px;right:12px;z-index:2;}.workCaption h3{font-size:13px;}}
 @media(prefers-reduced-motion:reduce){.workImage img,.collectionCard img{transition:none;}}
+
+.serviceRoot{min-width:0;}
+.exampleGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:30px;}
+.exampleItem{display:flex;flex-direction:column;align-items:flex-start;gap:12px;border-bottom:1px solid var(--ed-rule);padding-bottom:24px;min-width:0;}
+.exampleItem img{width:100%;aspect-ratio:9/16;object-fit:cover;background:#f4f4f2;}
+.exampleItem h3{font-size:clamp(18px,2vw,30px);line-height:1.2;letter-spacing:-.03em;margin:0;}
+.exampleItem p{font-size:15px;margin:0;}
+.exampleItem button{margin-top:auto;}
+@media(max-width:650px){.exampleGrid{grid-template-columns:repeat(2,minmax(0,1fr));}}
