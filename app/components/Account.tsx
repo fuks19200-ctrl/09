@@ -7,7 +7,7 @@ import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { questions, sanitizeAnswers, recommendations, answerText, optionLabel, type Answers } from "../data/account-questions";
 import { useCart } from "./CourseCart";
 import AccountShortlist from "./AccountShortlist";
-import PreviewFormNotice from "./PreviewFormNotice";
+import {contact} from "../data/courses";
 import {backendAllowed,useBackendAllowed} from "../data/backend-policy";
 import { courses, programs, creativeBundle, customCoursePrice, parseCoursePrice, customProgramMin } from "../data/courses";
 
@@ -164,7 +164,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const panel=(      <div className={styles["account-panel"]} data-profile={isProfile?"true":"false"}>
         <div className={styles["account-header"]}><span className={styles["account-wordmark"]}>MULTUM <em>AI</em></span>{!standalone&&<button type="button" onClick={close} className={styles["account-close"]} aria-label="Закрыть">×</button>}</div>
         <div className={styles["account-body"]} ref={accountBody}>
-        <PreviewFormNotice/>
+        {!user&&<aside className={styles.authStatusSlot} aria-label={hydrated&&!allowed?"Ограничения тестовой версии":"Состояние авторизации"} data-restricted={hydrated&&!allowed}><p aria-hidden="true" className={styles.authStatusMeasure}>Тестовая версия: вход и регистрация отключены. Используйте вымышленные данные. Написать менеджеру MULTUM.</p><p aria-live="polite">{!hydrated?"Проверяем доступ к аккаунту…":!allowed?<>Тестовая версия: вход и регистрация отключены. Используйте вымышленные данные. <a href={contact} target="_blank" rel="noopener noreferrer">Написать менеджеру MULTUM.</a></>:authState==="unavailable"?"Авторизация недоступна. Можно пройти демонстрационную анкету.":authState==="ready"?"Войдите или создайте аккаунт.":"Проверяем доступ к аккаунту…"}</p></aside>}
         {isQuestion?<><div className={styles["account-step"]}><span>{editing?"Редактирование профиля":"Анкета для подбора обучения"}</span><span>{step+1} / {questions.length}</span></div><progress aria-label="Прогресс анкеты" max={questions.length} value={step+1}/><AccountHeading id="account-title" data-attention="V1">{current.title}</AccountHeading>
           {current.hint&&<p className={styles["account-muted"]}>{current.hint}</p>}{current.kind==="multiple"&&<p className={styles.questionHelp}>Можно выбрать несколько вариантов.</p>}
           {current.kind==="choice"||current.kind==="multiple"?<div className={styles["account-choices"]} role="group" aria-labelledby="account-title">{current.options?.map(option=>{
@@ -190,7 +190,6 @@ export function AccountProvider({children}:{children:ReactNode}) {
           {screen==="preview"&&<button data-attention="V2" className={styles["account-primary"]} type="button" onClick={()=>change("signup")}>Продолжить регистрацию</button>}
         </>:screen==="confirm"?<><AccountHeading id="account-title" data-attention="V1">Подтвердите почту</AccountHeading><p>Откройте письмо со ссылкой для подтверждения. После этого войдите в кабинет.</p><button type="button" data-attention="V2" className={styles["account-primary"]} onClick={()=>change("login")}>Ко входу</button></>:<>
           <p className={styles["account-eyebrow"]}>{screen==="signup"?"Завершение регистрации":"Личный кабинет"}</p><AccountHeading id="account-title" data-attention="V1">{screen==="forgot"?"Восстановление пароля":screen==="reset"?"Новый пароль":screen==="signup"?"Создайте аккаунт":"Вход"}</AccountHeading>
-          {!client&&<p className={styles["authAvailability"]} aria-live="polite">{authState==="unavailable"?"Авторизация недоступна. Анкету можно пройти в режиме предварительного просмотра.":"Подключение авторизации…"}</p>}
           {screen==="login"&&<p className={styles.questionHelp}>Ваши рекомендации, выбранные курсы и подтверждённые покупки — в одном кабинете.</p>}
           {screen==="forgot"&&<p className={styles.questionHelp}>Укажите адрес электронной почты, с которым создавали аккаунт.</p>}
           <form method="post" className={styles["account-form"]} onSubmit={submit} aria-busy={busy}>

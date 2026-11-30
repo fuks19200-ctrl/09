@@ -141,3 +141,6 @@
 
 /* OS 5.0: shared touch target for account links and saved-course disclosure. */
 .account-panel .account-link,.course-cart-panel .account-link,.savedGuest summary{min-block-size:var(--control-height);}
+
+/* Same intrinsic footprint before/after hydration: measure the longest status, without showing or announcing it. */
+.authStatusSlot{display:grid;min-width:0;padding:var(--space-12);border:1px solid var(--multum-line);border-radius:var(--shape-control);background:var(--multum-paper);}.account-body .authStatusSlot p{grid-area:1/1;font-size:var(--type-small);line-height:1.5;margin:0;}.authStatusMeasure{visibility:hidden;pointer-events:none;}.authStatusSlot[data-restricted=true]{border-inline-start-color:var(--multum-signal);}.authStatusSlot a{color:var(--multum-signal-text);text-decoration:underline;text-underline-offset:3px;}

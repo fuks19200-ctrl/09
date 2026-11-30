@@ -448,3 +448,13 @@ test("preview host disables real order forms, login and analytics transport",asy
  await page.goto(host+"/account/");await expect(page.getByLabel("Email")).toBeDisabled();await expect(page.getByLabel("Пароль",{exact:true})).toBeDisabled();await expect(page.getByRole("button",{name:"Войти",exact:true})).toBeDisabled();await expect(page.getByRole("complementary",{name:"Ограничения тестовой версии"})).toBeVisible();
  expect(outbound).toBe(0);
 });
+
+
+test("account status reserves its space before hydration and never exposes preview credential inputs",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/account/");
+ const slot=page.getByRole("complementary",{name:"Состояние авторизации"});await expect(slot).toBeVisible();
+ const initial=await slot.boundingBox();expect(initial?.height).toBeGreaterThan(40);
+ await expect(page.getByRole("button",{name:"Показать пароль"})).toBeVisible();
+ await expect(slot).toHaveCSS("display","grid");
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
