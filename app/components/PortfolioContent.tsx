@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import PortfolioCarousel from "./PortfolioCarousel";
+import EditorialPortfolio from "./EditorialPortfolio";
 import PortfolioGallery from "./PortfolioGallery";
 import { uploadedPortfolioAssets } from "../data/portfolio-upload";
 
@@ -25,7 +26,7 @@ const portfolioAssets = [
 // Temporarily unpublish these collections without removing original assets.
 const hiddenThemes = new Set(["animals","digital","motion","design"]);
 
-export default function PortfolioContent({ standalone = false, galleryOnly = false, initialCollection }: { standalone?: boolean; galleryOnly?: boolean; initialCollection?: string }) {
+export default function PortfolioContent({ standalone = false, galleryOnly = false, initialCollection, editorial = false }: { standalone?: boolean; galleryOnly?: boolean; initialCollection?: string; editorial?: boolean }) {
   const legacyThemes = ["digital","design","architecture","beauty","motion","portrait","portrait","design","fashion","digital","fashion","digital","animals","motion","motion"];
   const existingCards = portfolioAssets.filter(([file])=>existsSync(join(process.cwd(),"public","images",file)))
     .map(([file,title,category])=>({src:"/images/"+encodeURIComponent(file),title,category,theme:legacyThemes[portfolioAssets.findIndex(row=>row[0]===file)]||category,featured:false,moving:file.endsWith(".gif")}));
@@ -55,6 +56,7 @@ export default function PortfolioContent({ standalone = false, galleryOnly = fal
   // a complete animated viewport without recycling the same images nearby.
   const coverSet=new Set(covers.map(card=>card.src));
   const showcase=[...covers.filter(card=>!card.moving),...cards.filter(card=>!card.moving&&!coverSet.has(card.src))].slice(0,30);
+  if (editorial && !standalone && !galleryOnly) return <EditorialPortfolio works={showcase.slice(0,12).map(({src,title})=>({src,title}))}/>;
   return <section id="portfolio" className={"portfolio-section portfolio-section--live"+(standalone?" portfolio-section--standalone":"")} aria-label="Портфолио MULTUM AI">
       {!galleryOnly&&<PortfolioCarousel cards={showcase} standalone={standalone}/>}
       {galleryOnly&&<PortfolioGallery cards={cards} initialCollection={initialCollection}/>}
