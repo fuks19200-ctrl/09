@@ -142,3 +142,18 @@ test("Neurovisual and Soft Precision design tokens are applied",async({page})=>{
  await page.goto("/account/");
  await expect(page.getByLabel("Email",{exact:true})).toHaveCSS("border-radius","12px");
 });
+
+
+test("typography scale and text spacing",async({page})=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto("/");
+ await expect(page.locator("#home-title")).toHaveCSS("font-size","112px");
+ await expect(page.locator("#home-title")).toHaveCSS("font-weight","700");
+ await expect(page.locator("body")).toHaveCSS("font-size","16px");
+ await page.goto("/account/");await expect(page.locator("main")).toHaveAttribute("data-density","product");
+ await expect(page.locator("#account-title")).toHaveCSS("font-size","32px");
+ await page.setViewportSize({width:390,height:844});
+ for(const path of ["/","/courses/","/account/","/services/project/","/faq/"]){
+ await page.goto(path);await page.addStyleTag({content:"*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important;}p{margin-bottom:2em!important;}"});
+ await expect(page.locator("main")).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path).toBeTruthy();
+ }
+});
