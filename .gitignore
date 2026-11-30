@@ -8,3 +8,5 @@ out/
 .env.*.local
 /public/images/optimized/
 /app/data/optimized-images.json
+
+/app/data/responsive-images.json

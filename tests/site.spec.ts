@@ -280,3 +280,13 @@ test("visual QA regressions: readable password toggle and aligned program facts"
 test("privacy settings remain available without floating over primary actions",async({page})=>{
  await page.goto("/about/");const footer=page.getByRole("contentinfo",{name:"Контакты и разделы MULTUM"});const settings=footer.getByRole("button",{name:"Настройки аналитики"});await expect(settings).toBeVisible();await expect(settings.locator("..")).toHaveCSS("position","relative");await settings.click();const dialog=page.getByRole("dialog",{name:"Настройки аналитики"});await expect(dialog).toBeVisible();await dialog.getByRole("button",{name:"Не разрешать"}).click();await expect(dialog).not.toBeVisible();expect(await page.evaluate(()=>localStorage.getItem("multum_metrics_consent_v1"))).toBe("no");await page.goto("/courses/");await page.getByRole("button",{name:"Настройки аналитики"}).click();await expect(dialog.getByText("Текущий выбор: не разрешено.")).toBeVisible();
 });
+
+
+test("responsive stills use smaller derivatives while gallery originals remain accessible",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/portfolio/works/");
+ const card=page.locator('a').filter({has:page.locator('img[data-responsive-image="true"]')}).filter({has:page.locator('img[alt]:not([alt=""])')}).first();
+ await card.scrollIntoViewIfNeeded();const photo=card.locator('img');await expect(photo).toHaveAttribute("srcset",/photo-/);await expect.poll(()=>photo.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBeTruthy();
+ expect(await photo.evaluate((img:HTMLImageElement)=>img.currentSrc)).toContain("/images/optimized/photo-");
+ const original=await card.getAttribute("href");expect(original).not.toContain("/optimized/");await card.click();const dialog=page.locator("dialog[open]");await expect(dialog.getByRole("link",{name:"Открыть оригинал"})).toHaveAttribute("href",original!);
+ await page.keyboard.press("Escape");await page.goto("/about/approach/");const portrait=page.locator('img[data-responsive-image="true"]').first();await expect(portrait).toHaveAttribute("srcset",/480w/);
+});

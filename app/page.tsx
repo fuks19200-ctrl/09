@@ -1,3 +1,4 @@
+import ResponsiveImage from "./components/ResponsiveImage";
 import SiteNav from "./components/SiteNav";
 import SiteFooter from "./components/SiteFooter";
 import EditorialPhoto from "./components/EditorialPhoto";
@@ -30,7 +31,7 @@ export default function Home() {
   <PortfolioContent editorial/>
   <section className={styles.section+" "+styles.split+" "+styles.splitReverse} data-rhythm="proof" data-grid="editorial" aria-labelledby="editorial-services-title">
     <div className={styles.copy}><span className={styles.eyebrow}>Услуги</span><h2 className={styles.title} id="editorial-services-title">Создаём. Воплощаем.</h2><p>От креативного контента до комплексной автоматизации бизнеса.</p><a className={styles.textLink} href="/services/">Подробнее об услугах <span aria-hidden="true">↗</span></a></div>
-    <figure className={styles.photo+" "+styles.photoWide}><img src={serviceVisual} alt="Архитектурный визуал из портфолио MULTUM AI" loading="lazy" decoding="async"/></figure>
+    <figure className={styles.photo+" "+styles.photoWide}><ResponsiveImage sizes="(max-width: 767px) 90vw, 42vw" src={serviceVisual} alt="Архитектурный визуал из портфолио MULTUM AI" loading="lazy" decoding="async"/></figure>
   </section>
   <section className={styles.section+" "+styles.contact} data-rhythm="decision" aria-labelledby="editorial-contact-title">
     <h2 className={styles.title} id="editorial-contact-title">Нужна помощь с выбором курса?</h2>

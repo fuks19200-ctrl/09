@@ -1,4 +1,5 @@
 "use client";
+import ResponsiveImage from "./ResponsiveImage";
 import {useEffect,useRef,useState,type CSSProperties} from "react";
 import styles from "./EditorialLivePortfolio.module.css";
 type Work={src:string;title:string;theme:string};
@@ -26,7 +27,7 @@ export default function EditorialPortfolio({works,standalone=false}:{works:Work[
   <div className={styles.wall} data-attention="V5" aria-hidden="true" style={{"--lane-count":count} as CSSProperties}>
    {lanes.map((lane,n)=><div className={styles.lane} data-portfolio-lane={n} key={n} style={{"--lane-duration":durations[n]+"s","--lane-delay":(-durations[n]*phases[n])+"s"} as CSSProperties}>
     <div className={styles.track} data-attention-motion="portfolio">
-     {[0,1].map(copy=><div className={styles.group} key={copy}>{lane.map((w,i)=><figure className={styles.tile} key={w.src+"-"+i}><img src={w.src} alt="" draggable={false} decoding="async" loading="lazy"/></figure>)}</div>)}
+     {[0,1].map(copy=><div className={styles.group} key={copy}>{lane.map((w,i)=><figure className={styles.tile} key={w.src+"-"+i}><ResponsiveImage sizes="(max-width: 800px) 48vw, 28vw" src={w.src} alt="" draggable={false} decoding="async" loading="lazy"/></figure>)}</div>)}
     </div>
    </div>)}
   </div>

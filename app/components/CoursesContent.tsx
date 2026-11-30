@@ -1,3 +1,4 @@
+import ResponsiveImage from "./ResponsiveImage";
 import type {ReactNode} from "react";
 import ProgramComparison from "./ProgramComparison";
 import LearningDecision from "./LearningDecision";
@@ -12,7 +13,7 @@ export default function CoursesContent({embedded=false,afterPortfolio}:{embedded
  <EditorialDirections heading="Выберите своё направление."/>
  <section className={styles.section+" "+styles.contact} data-rhythm="decision"><h2 className={styles.title}>С чего начать?</h2><div className={styles.copy}><p>Выберите цель и бюджет — покажем подходящие варианты из действующего каталога.</p><a className={styles.primary} data-attention="V2" href="/courses/advisor/">Подобрать обучение</a></div></section>
  <LearningDecision/>
- <section className={styles.section+" "+styles.split+" "+styles.subtle} data-rhythm="identity" data-grid="editorial"><div className={styles.copy}><span className={styles.eyebrow}>Философия MULTUM AI</span><h2 className={styles.title}>Мыслить.<br/>Создавать.<br/>Опережать.</h2><p>Технологии меняют мир. Мы учим менять его вместе с ними.</p><a className={styles.textLink} href="/courses/advisor/">Выбрать курс ↗</a></div><figure className={styles.photo}><img src={"/images/"+encodeURIComponent("Serenität im orangefarbenen Sonnenlicht.png")} alt="Фирменный редакционный портрет MULTUM AI" loading="lazy" decoding="async"/></figure></section>
+ <section className={styles.section+" "+styles.split+" "+styles.subtle} data-rhythm="identity" data-grid="editorial"><div className={styles.copy}><span className={styles.eyebrow}>Философия MULTUM AI</span><h2 className={styles.title}>Мыслить.<br/>Создавать.<br/>Опережать.</h2><p>Технологии меняют мир. Мы учим менять его вместе с ними.</p><a className={styles.textLink} href="/courses/advisor/">Выбрать курс ↗</a></div><figure className={styles.photo}><ResponsiveImage sizes="(max-width: 767px) 90vw, 42vw" src={"/images/"+encodeURIComponent("Serenität im orangefarbenen Sonnenlicht.png")} alt="Фирменный редакционный портрет MULTUM AI" loading="lazy" decoding="async"/></figure></section>
  {afterPortfolio}
 
  </>;
