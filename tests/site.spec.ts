@@ -96,7 +96,7 @@ test("order form retry, consent and request id with mocked API",async({page})=>{
  await expect(dialog.getByRole("alert")).toHaveText("Тестовый сбой");
  await dialog.getByRole("button",{name:"Отправить заявку"}).click();
  await expect(dialog.getByText(/QA-001/)).toBeVisible();
- expect(requests).toHaveLength(2);expect(requests[0].request_id).toBe(requests[1].request_id);expect(requests[1].consent).toBe(true);
+ expect(requests).toHaveLength(2);expect(requests[0].request_id).toBe(requests[1].request_id);expect(requests[0]).toEqual(requests[1]);expect(requests[1].consent).toBe(true);
 });
 test("gallery viewer and keyboard navigation",async({page})=>{
  await page.goto("/portfolio/works/");
@@ -201,4 +201,92 @@ test("master protocol hero, footer, fonts and action contrast states",async({pag
  const box=await cta.boundingBox();if(!box)throw Error("CTA missing");await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await expect(cta).toHaveCSS("background-color","rgb(199, 76, 23)");await expect(cta).toHaveCSS("color","rgb(255, 255, 255)");await page.mouse.move(0,0);await page.mouse.up();
  await expect(page.getByRole("contentinfo",{name:"Контакты и разделы MULTUM"})).toBeVisible();
  for(const width of [320,390,768]){await page.setViewportSize({width,height:844});await page.goto("/");const photo=hero.getByRole("img",{name:"Основательницы MULTUM AI"});await expect(photo).toHaveCSS("object-fit","cover");expect(await photo.evaluate((img:HTMLImageElement)=>img.naturalWidth>0)).toBeTruthy();expect(await hero.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{const r=a.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}))).toBeTruthy();}
+});
+
+
+test("Visual Conversion 4 program comparison and transparent detail",async({page},info)=>{
+ for(const width of [320,390,768,1440]){
+ await page.setViewportSize({width,height:900});await page.goto("/courses/");
+ const comparison=page.getByRole("region",{name:"Сравнение программ обучения"});
+ await expect(comparison.locator("article")).toHaveCount(3);
+ for(const card of await comparison.locator("article").all()){await expect(card.getByText("Что изучаем",{exact:true})).toBeVisible();await expect(card.getByText("Кому подходит",{exact:true})).toBeVisible();await expect(card.getByText("Стоимость",{exact:true})).toBeVisible();await expect(card.getByRole("link")).toBeVisible();}
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ if([390,768,1440].includes(width)){await comparison.scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath("courses-"+width+".png"),fullPage:true});}
+ }
+ await page.goto("/courses/");await page.getByRole("link",{name:"Подробнее: BASIC",exact:true}).click();await expect(page).toHaveURL(/\/courses\/programs\/basis\/$/);
+ await expect(page.getByText("7 900 ₽",{exact:true})).toBeVisible();await expect(page.getByRole("heading",{name:"Как записаться на обучение"})).toBeVisible();await expect(page.getByText("Добавление в корзину не означает оплату.",{exact:false})).toBeVisible();
+ await page.getByRole("button",{name:"Добавить в корзину: BASIC"}).click();await expect(page.getByRole("button",{name:"Открыть корзину: BASIC"})).toHaveText("Перейти в корзину ✓");await page.getByRole("button",{name:"Открыть корзину: BASIC"}).click();await expect(page.getByRole("dialog",{name:"Корзина"})).toBeVisible();
+});
+
+
+test("service detail links scope, starting price and request without false case claims",async({page},info)=>{
+ await page.goto("/services/visual/");await expect(page.getByRole("heading",{name:"Как формируется стоимость"})).toBeVisible();
+ await expect(page.getByText("Визуальные концепции MULTUM — примеры возможного оформления, не отчёты о клиентских проектах.")).toBeVisible();
+ const example=page.locator("article").filter({has:page.getByRole("heading",{name:"Предметная съёмка",exact:true})});
+ await expect(example.getByText("Один рекламный кадр товара")).toBeVisible();await expect(example.getByText(/от 1[\s\u00a0\u202f]750 ₽/)).toBeVisible();
+ await example.getByRole("button",{name:"Обсудить идею: Предметная съёмка"}).click();const dialog=page.getByRole("dialog",{name:"Запрос на услугу"});await expect(dialog.getByRole("heading",{name:"Предметная нейрофотография"})).toBeVisible();await expect(dialog.getByText("Один рекламный кадр товара")).toBeVisible();await page.keyboard.press("Escape");
+ await page.goto("/services/design/");await expect(page.getByText("Варианты результата и базовые объёмы из каталога услуг.",{exact:false})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"От задачи к проекту."})).toBeVisible();
+ for(const width of [390,768,1440]){await page.setViewportSize({width,height:900});await page.goto("/services/visual/");await page.screenshot({path:info.outputPath("services-"+width+".png"),fullPage:true});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();}
+});
+
+
+test("Product clarity: password visibility, questionnaire progress and conditional cart action",async({page},info)=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/account/");const password=page.getByLabel("Пароль",{exact:true});await password.fill("test-password");await page.getByRole("button",{name:"Показать пароль"}).click();await expect(password).toHaveAttribute("type","text");await page.getByRole("button",{name:"Скрыть пароль"}).click();await expect(password).toHaveAttribute("type","password");await page.screenshot({path:info.outputPath("account-390.png")});
+ await page.getByRole("button",{name:"Регистрация",exact:true}).click();await expect(page.getByRole("progressbar",{name:"Прогресс анкеты"})).toHaveAttribute("value","1");await page.getByRole("textbox").fill("Тест");await page.getByRole("button",{name:"Далее",exact:true}).click();await expect(page.getByRole("progressbar",{name:"Прогресс анкеты"})).toHaveAttribute("value","2");
+ await page.goto("/courses/programs/custom/");await page.getByRole("button",{name:"Добавить в корзину: Создание контента"}).click();await page.getByRole("button",{name:"Открыть корзину",exact:true}).click();const cart=page.getByRole("dialog",{name:"Корзина"});await expect(cart.getByRole("progressbar",{name:"Курсы для своей программы"})).toHaveAttribute("aria-valuenow","1");await expect(cart.getByText(/Возможная экономия/)).toBeVisible();await expect(cart.getByRole("button",{name:"Сформировать программу"})).toBeDisabled();await expect(cart.locator('[data-attention="V2"]')).toHaveCount(1);await expect(cart.getByRole("link",{name:"Продолжить выбор"})).toHaveAttribute("data-attention","V2");await page.screenshot({path:info.outputPath("cart-390.png")});
+});
+
+test("Material realism and distinct brand arcs are decorative and respect motion preference",async({page},info)=>{
+ await page.setViewportSize({width:1440,height:900});await page.emulateMedia({reducedMotion:"no-preference"});await page.goto("/courses/");
+ const header=page.locator('[data-material="glass"]');await expect(header).toBeVisible();
+ await header.hover({position:{x:200,y:12}});await expect(header).toHaveAttribute("data-light-tracking","true");
+ await page.mouse.move(300,250);await expect(header).not.toHaveAttribute("data-light-tracking","true");
+ const arcs=page.locator('[data-brand-signature="intelligence-arc"]');await expect(arcs).toHaveCount(3);
+ const xs=await arcs.evaluateAll(nodes=>nodes.map(n=>n.querySelector("circle")?.getAttribute("cx")));
+ expect(xs).toEqual(["16","84","50"]);for(const arc of await arcs.all()){await expect(arc).toHaveAttribute("aria-hidden","true");await expect(arc).toHaveCSS("pointer-events","none");}
+ await page.emulateMedia({reducedMotion:"reduce"});await header.hover({position:{x:200,y:12}});await expect(header).not.toHaveAttribute("data-light-tracking","true");
+ await page.screenshot({path:info.outputPath("material-courses-1440.png"),fullPage:true});
+});
+
+test("Editorial rhythm and real responsive grid preserve navigation and portfolio",async({page},info)=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto("/");
+ const sections=page.locator('main > section[data-rhythm]');
+ expect(await sections.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-rhythm")))).toEqual(["attraction","identity","confidence","exploration","creativity","proof","decision"]);
+ const identity=page.locator('[data-rhythm="identity"]').first();
+ await expect(identity).toHaveCSS("background-color","rgb(255, 255, 255)");
+ await expect(page.locator('[data-rhythm="confidence"]')).toHaveCSS("background-color","rgb(23, 61, 50)");
+ for(const [width,cols] of [[1440,12],[768,8],[390,4]]){
+  await page.setViewportSize({width,height:900});await page.goto("/");
+  expect(await identity.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(cols);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ }
+ await page.goto("/courses/");
+ const titles=await page.locator("main h2").allTextContents();
+ expect(titles.findIndex(t=>t.includes("Выберите своё направление"))).toBeLessThan(titles.findIndex(t=>t.includes("Мыслить.")));
+ await expect(page.getByRole("heading",{name:"Как записаться на обучение"})).toHaveCount(1);
+ for(const path of ["/about/","/about/approach/","/services/","/courses/"]){await page.setViewportSize({width:1440,height:900});await page.goto(path);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();await page.screenshot({path:info.outputPath("rhythm-"+path.replaceAll("/","-")+".png"),fullPage:true});}
+});
+
+
+test("visual QA regressions: readable password toggle and aligned program facts",async({page},info)=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/account/");const toggle=page.getByRole("button",{name:"Показать пароль"});await expect(toggle).toHaveCSS("color","rgb(24, 27, 25)");await expect(toggle).toHaveCSS("background-color","rgb(255, 255, 255)");await page.screenshot({path:info.outputPath("final-account-390.png")});
+ await page.goto("/courses/programs/custom/");await page.getByRole("button",{name:"Добавить в корзину: Создание контента"}).click();await page.getByRole("button",{name:"Открыть корзину",exact:true}).click();const savings=page.getByText(/Возможная экономия/).locator("..").locator("span").last();await expect(savings).toHaveCSS("white-space","nowrap");await page.screenshot({path:info.outputPath("final-cart-390.png")});
+ await page.setViewportSize({width:1440,height:900});await page.goto("/courses/");await page.evaluate(()=>document.fonts.ready);const cards=page.locator("[data-program]");for(const label of ["Что изучаем","Кому подходит","Стоимость"]){const ys=await cards.locator("dt").filter({hasText:label}).evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top));expect(ys).toHaveLength(3);expect(Math.max(...ys)-Math.min(...ys)).toBeLessThanOrEqual(2);}
+ await page.screenshot({path:info.outputPath("final-courses-1440.png"),fullPage:true});
+});
+
+
+test("privacy settings remain available without floating over primary actions",async({page})=>{
+ await page.goto("/about/");const footer=page.getByRole("contentinfo",{name:"Контакты и разделы MULTUM"});const settings=footer.getByRole("button",{name:"Настройки аналитики"});await expect(settings).toBeVisible();await expect(settings.locator("..")).toHaveCSS("position","relative");await settings.click();const dialog=page.getByRole("dialog",{name:"Настройки аналитики"});await expect(dialog).toBeVisible();await dialog.getByRole("button",{name:"Не разрешать"}).click();await expect(dialog).not.toBeVisible();expect(await page.evaluate(()=>localStorage.getItem("multum_metrics_consent_v1"))).toBe("no");await page.goto("/courses/");await page.getByRole("button",{name:"Настройки аналитики"}).click();await expect(dialog.getByText("Текущий выбор: не разрешено.")).toBeVisible();
+});
+
+
+test("responsive stills use smaller derivatives while gallery originals remain accessible",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/portfolio/works/");
+ const card=page.locator('a').filter({has:page.locator('img[data-responsive-image="true"]')}).filter({has:page.locator('img[alt]:not([alt=""])')}).first();
+ await card.scrollIntoViewIfNeeded();const photo=card.locator('img');await expect(photo).toHaveAttribute("srcset",/photo-/);await expect.poll(()=>photo.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBeTruthy();
+ expect(await photo.evaluate((img:HTMLImageElement)=>img.currentSrc)).toContain("/images/optimized/photo-");
+ const original=await card.getAttribute("href");expect(original).not.toContain("/optimized/");await card.click();const dialog=page.locator("dialog[open]");await expect(dialog.getByRole("link",{name:"Открыть оригинал"})).toHaveAttribute("href",original!);
+ await page.keyboard.press("Escape");await page.goto("/about/approach/");const portrait=page.locator('img[data-responsive-image="true"]').first();await expect(portrait).toHaveAttribute("srcset",/480w/);
 });

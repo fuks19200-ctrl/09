@@ -1,6 +1,7 @@
 import sharp from "sharp";
-import {mkdir,stat,writeFile} from "node:fs/promises";
-import {join} from "node:path";
+import {mkdir,stat,writeFile,readdir,readFile} from "node:fs/promises";
+import {join,relative} from "node:path";
+import {createHash} from "node:crypto";
 const dir="public/images",output=join(dir,"optimized");
 await mkdir(output,{recursive:true});
 const manifest={};
@@ -23,3 +24,30 @@ for(const [name,file,widths] of [
 }
 
 await writeFile("app/data/optimized-images.json",JSON.stringify(manifest,null,2));
+
+// Generate responsive, content-addressed stills. Keep originals and all GIFs untouched.
+const responsive={};const generated=new Map();
+async function walk(folder){const rows=await readdir(folder,{withFileTypes:true});return (await Promise.all(rows.filter(r=>r.name!=="optimized").map(r=>r.isDirectory()?walk(join(folder,r.name)):[join(folder,r.name)]))).flat();}
+let originalBytes=0,largestBytes=0;
+for(const src of (await walk(dir)).sort()){
+ if(!/\.(png|jpe?g|webp)$/i.test(src))continue;
+ const size=(await stat(src)).size;if(size<100000)continue;
+ const meta=await sharp(src).metadata();if(!meta.width||!meta.height||(meta.pages||1)>1)continue;
+ const key=createHash("sha256").update(await readFile(src)).digest("hex").slice(0,24);
+ const rotated=[5,6,7,8].includes(meta.orientation||1),width=rotated?meta.height:meta.width,height=rotated?meta.width:meta.height;
+ if(!generated.has(key)){
+  const variants=[];
+  for(const w of [...new Set([480,800,1280].map(n=>Math.min(n,width)))]) {
+   const name="photo-"+key+"-"+w+".webp";
+   const result=await sharp(src).rotate().resize({width:w,withoutEnlargement:true}).webp({quality:85}).toFile(join(output,name));
+   if(result.size<size)variants.push({width:w,url:"/images/optimized/"+name,bytes:result.size});
+  }
+  generated.set(key,variants);
+ }
+ const variants=generated.get(key);if(!variants.length)continue;
+ const url="/images/"+relative(dir,src).split("/").map(encodeURIComponent).join("/");
+ responsive[decodeURIComponent(url).normalize("NFC")]={width,height,variants};
+ originalBytes+=size;largestBytes+=variants.at(-1).bytes;
+}
+await writeFile("app/data/responsive-images.json",JSON.stringify(responsive));
+console.log("Responsive stills: "+Object.keys(responsive).length+" paths, "+generated.size+" unique sources. Largest variant totals (not network measurement): "+originalBytes+" -> "+largestBytes+" bytes.");

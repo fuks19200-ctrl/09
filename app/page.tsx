@@ -1,3 +1,4 @@
+import ResponsiveImage from "./components/ResponsiveImage";
 import SiteNav from "./components/SiteNav";
 import SiteFooter from "./components/SiteFooter";
 import EditorialPhoto from "./components/EditorialPhoto";
@@ -14,7 +15,7 @@ const serviceVisual="/images/multum-portfolio-upload/multum-work-architecture-01
 export default function Home() {
  return <main className={styles.root+" "+styles.homeRoot}>
   <SiteNav active="home" editorial/>
-  <section className={styles.hero} data-attention-scope="hero" aria-labelledby="home-title">
+  <section className={styles.hero} data-rhythm="attraction" data-attention-scope="hero" aria-labelledby="home-title">
     <div className={styles.heroCopy}>
       <h1 id="home-title" data-attention="V1">MULTUM <span>AI</span></h1>
       <p className={styles.heroSlogan}>Мыслить | Создавать | Опережать</p>
@@ -28,13 +29,13 @@ export default function Home() {
   </section>
   <HomeOverview/>
   <PortfolioContent editorial/>
-  <section className={styles.section+" "+styles.split+" "+styles.splitReverse} aria-labelledby="editorial-services-title">
+  <section className={styles.section+" "+styles.split+" "+styles.splitReverse} data-rhythm="proof" data-grid="editorial" aria-labelledby="editorial-services-title">
     <div className={styles.copy}><span className={styles.eyebrow}>Услуги</span><h2 className={styles.title} id="editorial-services-title">Создаём. Воплощаем.</h2><p>От креативного контента до комплексной автоматизации бизнеса.</p><a className={styles.textLink} href="/services/">Подробнее об услугах <span aria-hidden="true">↗</span></a></div>
-    <figure className={styles.photo+" "+styles.photoWide}><img src={serviceVisual} alt="Архитектурный визуал из портфолио MULTUM AI" loading="lazy" decoding="async"/></figure>
+    <figure className={styles.photo+" "+styles.photoWide}><ResponsiveImage sizes="(max-width: 767px) 90vw, 42vw" src={serviceVisual} alt="Архитектурный визуал из портфолио MULTUM AI" loading="lazy" decoding="async"/></figure>
   </section>
-  <section className={styles.section+" "+styles.contact} aria-labelledby="editorial-contact-title">
+  <section className={styles.section+" "+styles.contact} data-rhythm="decision" aria-labelledby="editorial-contact-title">
     <h2 className={styles.title} id="editorial-contact-title">Нужна помощь с выбором курса?</h2>
-    <div className={styles.copy}><p>Обсудим ваши цели и подходящий формат обучения.</p><a className={styles.primary} href={contact}>Консультация</a></div>
+    <div className={styles.copy}><p>Обсудим ваши цели и подходящий формат обучения.</p><a className={styles.primary} data-attention="V2" href={contact}>Консультация</a></div>
   </section>
   <SiteFooter/>
  </main>;
