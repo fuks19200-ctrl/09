@@ -6,7 +6,7 @@ import type { CSSProperties, FormEvent } from "react";
 import { serviceGroups } from "../data/services";
 import ProjectLab from "./ProjectLab";
 import type { ProjectDraft } from "./ProjectLab";
-import {recordEvent} from "./FunnelConsent";
+import {recordEvent,readOrderAttribution} from "./FunnelConsent";
 import { serviceExamples } from "../data/service-examples";
 const rub=(price:number)=>new Intl.NumberFormat("ru-RU").format(price)+" ₽";
 type Group=(typeof serviceGroups)[number];
@@ -30,7 +30,7 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
   if(!submittedPayload.current){const values=new FormData(e.currentTarget);const payload=Object.fromEntries(values.entries());if(!requestId.current)requestId.current=crypto.randomUUID();submittedPayload.current={...payload,request_id:requestId.current,service:item?.name||String(values.get("service")||""),consent:values.get("consent")==="on"};}
   busy.current=true;setState("sending");setMessage("");
   try{
-   const response=await fetch("https://ohroslgdnpxtupwyqfed.supabase.co/functions/v1/submit-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(submittedPayload.current),signal:AbortSignal.timeout(30000)});
+   const response=await fetch("https://ohroslgdnpxtupwyqfed.supabase.co/functions/v1/submit-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...submittedPayload.current,attribution:readOrderAttribution()}),signal:AbortSignal.timeout(30000)});
    const result=await response.json();
    if(!response.ok||!result.ok||!result.number)throw new Error(typeof result.error==="string"?result.error:"Не удалось отправить заявку.");
    setMessage("Ваша заявка №"+result.number+" принята. Мы свяжемся с вами для согласования стоимости и сроков.");setState("success");recordEvent("order_confirmed");
