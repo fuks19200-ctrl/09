@@ -21,6 +21,8 @@ jobs:
       - run: npm install
       - name: Dependency audit (report only)
         run: npm audit --json > dependency-audit.json || true
+      - name: Shop training endpoint unit tests (mocked)
+        run: node --test scripts/test-shop-training.mjs
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e

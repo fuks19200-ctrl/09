@@ -1,0 +1,73 @@
+// Snapshot of app/data/courses.ts, keep in sync before deployment.
+const catalogue=[{"id":"basis","name":"BASIC","price":7900},{"id":"ultra","name":"ULTRA","price":75000},{"id":"creator","name":"Создание контента","price":14900},{"id":"design","name":"Дизайн и брендинг","price":14900},{"id":"video","name":"Видео и анимация","price":20900},{"id":"three","name":"3D-графика","price":25900},{"id":"websites","name":"Создание сайтов","price":49900},{"id":"games","name":"Разработка игр","price":45900},{"id":"agents","name":"ИИ-агенты","price":59900},{"id":"automation","name":"Автоматизация","price":59900},{"id":"marketing","name":"Маркетинг","price":5900},{"id":"product","name":"Создание ИИ-продуктов","price":10900},{"id":"creative-bundle","name":"Творчество и дизайн","price":38900}];
+function calculateQuote(mode:unknown,raw:unknown){
+ if((mode!=="regular"&&mode!=="custom")||!Array.isArray(raw)||!raw.length||raw.length>13||raw.some(id=>typeof id!=="string")||new Set(raw).size!==raw.length)return null;
+ const custom=mode==="custom";
+ if(custom&&(raw.length<3||raw.some(id=>["basis","ultra","creative-bundle"].includes(id))))return null;
+ const ids=raw.includes("creative-bundle")?raw.filter(id=>!["creator","design","video"].includes(id)):raw;
+ if(ids.some(id=>!catalogue.some(x=>x.id===id)))return null;
+ const items=catalogue.filter(x=>ids.includes(x.id)).map(x=>({...x,price:custom?Math.round(x.price*.6):x.price}));
+ return {items,total:items.reduce((s,x)=>s+x.price,0)};
+}
+
+Deno.serve(async (req: Request) => {
+ const origin=req.headers.get("origin")||"";
+ const allowed=["https://multum.online","https://www.multum.online","https://multum.vercel.app"];
+ const headers={"Content-Type":"application/json","Access-Control-Allow-Origin":allowed.includes(origin)?origin:allowed[0],"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"content-type,authorization","Vary":"Origin","Cache-Control":"no-store"};
+ const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers});
+ if(!allowed.includes(origin))return reply({error:"Недопустимый источник"},403);
+ if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
+ if(req.method!=="POST")return reply({error:"Method not allowed"},405);
+ try {
+  const raw=await req.text();if(new TextEncoder().encode(raw).length>16000)return reply({error:"Слишком длинная заявка"},413);
+  const d=JSON.parse(raw);
+  const key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),url=Deno.env.get("SUPABASE_URL"),token=Deno.env.get("TELEGRAM_BOT_TOKEN");
+  const apikey=Deno.env.get("SUPABASE_ANON_KEY")||key;
+  const auth=req.headers.get("authorization")||"";
+  if(!key||!url||!apikey)return reply({error:"Сервис временно недоступен"},503);
+  if(!auth.startsWith("Bearer "))return reply({error:"Войдите в аккаунт"},401);
+  const u=await fetch(url+"/auth/v1/user",{headers:{apikey,Authorization:auth},signal:AbortSignal.timeout(8000)});
+  if(!u.ok)return reply({error:"Сессия истекла. Войдите снова."},401);
+  const user=await u.json();if(typeof user.id!=="string"||!/^[0-9a-f-]{36}$/i.test(user.id))return reply({error:"Недопустимая сессия"},401);
+  const dbHeaders={"apikey":key,"Authorization":"Bearer "+key,"Content-Type":"application/json"};
+  if(d?.action==="list"){
+   const listUrl=new URL(url+"/rest/v1/production_orders");listUrl.searchParams.set("shop_user_id","eq."+user.id);listUrl.searchParams.set("select","queue_number,created_at,updated_at,service,description,status,agreed_price,agreed_deadline");listUrl.searchParams.set("order","created_at.desc");listUrl.searchParams.set("limit","100");
+   const rows=await fetch(listUrl,{headers:dbHeaders,signal:AbortSignal.timeout(8000)});if(!rows.ok)return reply({error:"Не удалось загрузить заявки"},503);return reply({ok:true,orders:await rows.json()});
+  }
+  if(d?.action!=="submit")return reply({error:"Недопустимое действие"},400);
+  const quote=calculateQuote(d.mode,d.course_ids);if(!quote)return reply({error:"Проверьте состав программы"},400);
+  const comment=typeof d.comment==="string"?d.comment.trim().slice(0,350):"";
+  d.service=d.mode==="custom"?"Обучение MULTUM — индивидуальная программа":"Обучение MULTUM — запись на курсы";
+  d.description=["Заявка на обучение, без онлайн-оплаты.",...quote.items.map(x=>x.name+" ["+x.id+"] — "+x.price+" ₽"),"Предварительная сумма по серверному каталогу: "+quote.total+" ₽. Стоимость и условия подтвердить вручную.",comment?"Комментарий: "+comment:""].filter(Boolean).join("\n");d.budget="";d.deadline="";
+  if(!d||typeof d!=="object"||d.website||d.consent!==true||typeof d.request_id!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(d.request_id))return reply({error:"Проверьте данные и согласие"},400);
+  const field=(k:string,min:number,max:number)=>{const v=d[k];if(typeof v!=="string"||v.trim().length<min||v.trim().length>max)throw new Error("validation");return v.trim();};
+  let name,contact,service,description,budget,deadline;
+  try{name=field("customer_name",2,100);contact=field("contact",5,150);service=field("service",2,180);description=field("description",10,1500);budget=field("budget",0,100);deadline=field("deadline",0,100);}catch{return reply({error:"Проверьте обязательные поля и длину текста"},400);}
+  if(!token)return reply({error:"Сервис временно недоступен"},503);
+  const source="shop-user:"+user.id;
+  const hkey=await crypto.subtle.importKey("raw",new TextEncoder().encode(key),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  const hash=Array.from(new Uint8Array(await crypto.subtle.sign("HMAC",hkey,new TextEncoder().encode(source)))).map(x=>x.toString(16).padStart(2,"0")).join("");
+  const r=await fetch(url+"/rest/v1/rpc/accept_shop_training_application",{method:"POST",headers:dbHeaders,body:JSON.stringify({p_id:d.request_id,p_key:hash,p_name:name,p_contact:contact,p_service:service,p_description:description,p_budget:budget||null,p_deadline:deadline||null,p_user:user.id}),signal:AbortSignal.timeout(10000)});
+  if(!r.ok){console.error("intake database status",r.status);return reply({error:"Не удалось сохранить заявку. Повторите попытку."},503);}
+  const result=await r.json();
+  if(result.limited)return reply({error:"Слишком много заявок. Попробуйте позже."},429);
+  if(result.duplicate)return reply({ok:true,number:result.number});
+  const message=["Новая заявка MULTUM №"+result.number,"Услуга: "+service,"Имя: "+name,"Контакт: "+contact,"Описание: "+description,"Бюджет: "+(budget||"Не указан"),"Срок: "+(deadline||"Не указан"),"Стоимость и сроки согласовать вручную."].join("\n");
+  try {
+   const admins=await fetch(url+"/rest/v1/production_admins?active=eq.true&select=telegram_id,role",{headers:dbHeaders,signal:AbortSignal.timeout(8000)});
+   if(!admins.ok)throw Error("Admin list unavailable");
+   const recipients=await admins.json();
+   await Promise.allSettled(recipients.map(async (admin:{telegram_id:number,role:string})=>{
+    const delivery={order_id:result.id,telegram_id:admin.telegram_id,delivered_at:null as string|null};
+    try {
+     const t=await fetch("https://api.telegram.org/bot"+token+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:admin.telegram_id,text:message,link_preview_options:{is_disabled:true},reply_markup:{inline_keyboard:[[{text:"Открыть заявку №"+result.number,callback_data:"o:"+result.number}],[{text:"Все заявки",callback_data:"l:all:0"}]]}}),signal:AbortSignal.timeout(10000)});
+     const j=await t.json();
+     if(t.ok&&j.ok){delivery.delivered_at=new Date().toISOString();if(admin.role==="owner"){const mark=await fetch(url+"/rest/v1/production_orders?id=eq."+result.id,{method:"PATCH",headers:dbHeaders,body:JSON.stringify({notified_at:delivery.delivered_at}),signal:AbortSignal.timeout(5000)});if(!mark.ok)console.error("notification marker failed",mark.status);}}
+     else console.error("telegram notification failed",t.status);
+    }catch{console.error("telegram recipient delivery failed");}
+    try{const rec=await fetch(url+"/rest/v1/production_order_deliveries",{method:"POST",headers:dbHeaders,body:JSON.stringify(delivery),signal:AbortSignal.timeout(5000)});if(!rec.ok)console.error("delivery audit failed",rec.status);}catch{console.error("delivery audit failed");}
+   }));
+  }catch{console.error("telegram notification failed");}
+  return reply({ok:true,number:result.number});
+ }catch{ return reply({error:"Не удалось обработать запрос"},400);}
+});

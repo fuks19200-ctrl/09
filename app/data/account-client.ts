@@ -1,12 +1,15 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import config from "./account-config.json";
 
+let browserClient:SupabaseClient|null=null;
 // Only a public/publishable browser key may be configured here.
 export function createAccountClient() {
   const url=config.url.trim();
   const key=config.publishableKey.trim();
   if (!url || !key || !key.startsWith("sb_publishable_")) return null;
-  return createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"multum-shop-auth-v1"}});
+  if(browserClient)return browserClient;
+  browserClient=createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"multum-shop-auth-v1"}});
+  return browserClient;
 }
 
 
