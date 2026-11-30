@@ -97,7 +97,7 @@ test("order form retry, consent and request id with mocked API",async({page})=>{
  await dialog.getByRole("button",{name:"Отправить заявку"}).click();
  await expect(dialog.getByText(/QA-001/)).toBeVisible();
  const serviceDownload=page.waitForEvent("download");await dialog.getByRole("button",{name:"Скачать подтверждение заявки"}).click();expect((await serviceDownload).suggestedFilename()).toBe("MULTUM-QA-001.txt");
- expect(requests).toHaveLength(2);expect(requests[0].request_id).toBe(requests[1].request_id);expect(requests[0]).toEqual(requests[1]);expect(requests[1].consent).toBe(true);
+ expect(requests).toHaveLength(2);expect(requests[0].request_id).toBe(requests[1].request_id);expect(requests[0]).toEqual(requests[1]);expect(requests[1].consent).toBe(true);expect(requests[1].attribution).toBeUndefined();
 });
 test("gallery viewer and keyboard navigation",async({page})=>{
  await page.goto("/portfolio/works/");
@@ -320,3 +320,26 @@ test("account semantic heading and canonical production metadata",async({page})=
 
 
 test("preview notice is absent in local mocked checkout",async({page})=>{await page.goto("/courses/programs/basis/");await page.getByRole("button",{name:"Добавить в корзину: BASIC"}).click();await page.getByRole("button",{name:"Корзина, курсов: 1"}).click();const cart=page.getByRole("dialog",{name:"Корзина"});await cart.getByRole("button",{name:"Оформить заявку на обучение"}).click();await expect(cart.getByRole("complementary",{name:"Ограничения тестовой версии"})).toHaveCount(0);});
+
+
+test("training attribution is opt-in and excludes invalid campaign data",async({page})=>{
+ const requests:any[]=[];
+ await page.addInitScript(()=>localStorage.setItem("multum_order_attribution_consent_v1","yes"));
+ await page.route("**/functions/v1/submit-order",async route=>{
+  if(route.request().method()==="OPTIONS"){await route.fulfill({status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"POST, OPTIONS","access-control-allow-headers":"content-type"}});return;}
+  requests.push(route.request().postDataJSON());
+  await route.fulfill({status:200,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify({ok:true,number:"QA-ATTR-001"})});
+ });
+ await page.goto("/courses/programs/basis/?utm_source=Instagram&utm_campaign=AI_Creator&utm_term=not%40allowed");
+ await page.getByRole("button",{name:"Добавить в корзину: BASIC"}).click();
+ await page.getByRole("button",{name:"Корзина, курсов: 1"}).click();
+ const cart=page.getByRole("dialog",{name:"Корзина"});
+ await cart.getByRole("button",{name:"Оформить заявку на обучение"}).click();
+ await cart.getByLabel("Ваше имя (обязательно)").fill("QA Test");
+ await cart.getByLabel("Телефон или Telegram (обязательно)").fill("@test_only");
+ await cart.getByRole("checkbox").check();
+ await cart.getByRole("button",{name:"Отправить заявку на обучение"}).click();
+ await expect(cart.getByRole("status")).toContainText("QA-ATTR-001");
+ expect(requests).toHaveLength(1);
+ expect(requests[0].attribution).toEqual({utm_source:"instagram",utm_campaign:"ai_creator",landing:"/courses/programs/basis/",consent:true});
+});
