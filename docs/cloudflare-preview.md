@@ -5,3 +5,6 @@ Local procedure: create a clean checkout of the design branch in an isolated dir
 
 ## Responsive photography
 Static responsive stills generated at 480/800/1280 widths using content-addressed WebP; identical source files reuse derivative paths. Originals retained for gallery detail links and GIFs unchanged. Only files over 100 KB and smaller derivatives are selected. Preview upload remains version-only. Size totals are estimates of variant bytes, not measured page or field performance.
+
+## Read-only release readiness
+Run `node scripts/release-readiness.mjs https://<version>-09.fuks19200.workers.dev` with the exact uploaded version. Checks public DNS NS/A, HTTPS, canonical, preview noindex and OPTIONS preflight for both origins. Never POSTs or writes configuration. A failed production reachability check blocks release. Preview CORS is reported independently; UI explicitly warns not to enter real contact data on version previews. No change to server CORS or DNS.

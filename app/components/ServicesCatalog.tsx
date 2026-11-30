@@ -3,6 +3,7 @@ import { useEffect,useRef,useState } from "react";
 import styles from "./EditorialHome.module.css";
 import ResponsiveImage from "./ResponsiveImage";
 import RequestReceiptDownload from "./RequestReceiptDownload";
+import PreviewFormNotice from "./PreviewFormNotice";
 import type { CSSProperties, FormEvent } from "react";
 import { serviceGroups } from "../data/services";
 import ProjectLab from "./ProjectLab";
@@ -43,7 +44,7 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
  const labelStyle:CSSProperties={display:"grid",gap:"var(--space-8)",fontSize:14,fontWeight:600};
  if(state==="success")return <div role="status" style={{padding:16,borderRadius:"var(--shape-panel)",background:"var(--multum-sage)",color:"var(--multum-ink)"}}><strong>Заявка принята</strong><p>{message}</p><RequestReceiptDownload number={receiptNumber} kind="service"/></div>;
  return <form onSubmit={submit} aria-busy={state==="sending"} style={{display:"grid",gap:"var(--space-24)",marginTop:16}}>
-  <p>Заполните заявку. Мы свяжемся с вами лично. Отправка не означает оплату или подтверждение сроков.</p>
+  <p>Заполните заявку. Мы свяжемся с вами лично. Отправка не означает оплату или подтверждение сроков.</p><PreviewFormNotice/>
   <fieldset disabled={state==="sending"||state==="error"} style={{display:"grid",gap:"var(--space-16)",border:0,padding:0,margin:0,minWidth:0}}>
    <label style={labelStyle}>Ваше имя<input name="customer_name" required minLength={2} maxLength={100} autoComplete="name" style={fieldStyle}/></label>
    <label style={labelStyle}>Телефон или Telegram<input name="contact" required minLength={5} maxLength={150} placeholder="+7… или @username" style={fieldStyle}/></label>

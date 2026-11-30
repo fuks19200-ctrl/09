@@ -2,6 +2,7 @@
 import {useRef,useState,type FormEvent} from "react";
 import styles from "./EditorialAccount.module.css";
 import RequestReceiptDownload from "./RequestReceiptDownload";
+import PreviewFormNotice from "./PreviewFormNotice";
 import {contact} from "../data/courses";
 export type TrainingApplicationSnapshot={mode:"regular"|"custom";items:{id:string;name:string;price:number}[];total:number};
 const money=(v:number)=>new Intl.NumberFormat("ru-RU").format(v)+" ₽";
@@ -32,7 +33,7 @@ export default function TrainingApplication({snapshot,onBack}:{snapshot:Training
  return <section className={styles.trainingApplication} aria-label="Заявка на обучение"><ol className={styles.checkoutSteps} aria-label="Этапы оформления"><li><b>01</b> Выбор ✓</li><li aria-current="step"><b>02</b> Заявка</li><li><b>03</b> Согласование</li></ol><h3 data-attention="V1">Записаться на обучение</h3><p className="multum-context-help">Без онлайн-оплаты. Менеджер подтвердит программу, стоимость и дату начала.</p>
  <h4 className={styles.formGroupTitle}>Состав программы</h4><ul aria-label="Состав вашей программы">{snapshot.items.map(x=><li key={x.id}><span>{x.name}</span><strong>{money(x.price)}</strong></li>)}</ul>
  <div className={styles["course-cart-total"]}><span>Предварительно</span><strong>{money(snapshot.total)}</strong></div>
- <form className={styles["account-form"]} onSubmit={submit} aria-busy={state==="sending"}>
+ <PreviewFormNotice/><form className={styles["account-form"]} onSubmit={submit} aria-busy={state==="sending"}>
  <fieldset disabled={submitted} className={styles.trainingFields}><legend className={styles.formGroupTitle}>Контактные данные</legend>
  <label className={styles["account-field"]}><span>Ваше имя (обязательно)</span><input name="customer_name" required minLength={2} maxLength={100} autoComplete="name"/></label>
  <label className={styles["account-field"]}><span>Телефон или Telegram (обязательно)</span><input name="contact" required minLength={5} maxLength={150} placeholder="+7… или @username"/></label>

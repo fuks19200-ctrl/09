@@ -39,6 +39,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const pathname=usePathname();
   const standalone=pathname?.replace(/\/$/,"")==="/account";
   const [client,setClient]=useState<SupabaseClient|null>(null);
+  const [authState,setAuthState]=useState<"loading"|"ready"|"unavailable">("loading");
   const [user,setUser]=useState<User|null>(null);
   const [screen,setScreen]=useState<Screen>("login");
   const [accountTab,setAccountTab]=useState<"profile"|"recommendations"|"purchases"|"basket"|"saved">("profile");
@@ -62,11 +63,11 @@ export function AccountProvider({children}:{children:ReactNode}) {
     setHydrated(true);
     let active=true,loading=false,unsubscribe:(()=>void)|undefined;
     const initialize=async()=>{
-      if(!active||loading)return;loading=true;
+      if(!active||loading)return;loading=true;setAuthState("loading");
       try{
         const {createAccountClient}=await import("../data/account-client");
         if(!active)return;
-        const auth=createAccountClient();setClient(auth);if(!auth)return;
+        const auth=createAccountClient();setClient(auth);if(!auth){setAuthState("unavailable");return;}setAuthState("ready");
         const {data:{subscription}}=auth.auth.onAuthStateChange((event,session)=>{
           if(!active)return;
           setUser(session?.user||null);
@@ -75,7 +76,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
           else if(event==="SIGNED_OUT"){setScreen("login");setPurchases([]);setAnswers({});setStep(0);try{sessionStorage.removeItem(draftKey);}catch{}}
         });
         unsubscribe=()=>subscription.unsubscribe();
-      }catch{loading=false;}
+      }catch{loading=false;if(active)setAuthState("unavailable");}
     };
     // Preserve session restoration and recovery links. Storage denial is handled conservatively.
     let needsAuth=standalone||/access_token|refresh_token|type=recovery|error=/.test(window.location.hash)||/([?&])(code|token_hash|error|error_code)=/.test(window.location.search);
@@ -185,7 +186,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
           {screen==="preview"&&<button data-attention="V2" className={styles["account-primary"]} type="button" onClick={()=>change("signup")}>Продолжить регистрацию</button>}
         </>:screen==="confirm"?<><AccountHeading id="account-title" data-attention="V1">Подтвердите почту</AccountHeading><p>Откройте письмо со ссылкой для подтверждения. После этого войдите в кабинет.</p><button type="button" data-attention="V2" className={styles["account-primary"]} onClick={()=>change("login")}>Ко входу</button></>:<>
           <p className={styles["account-eyebrow"]}>{screen==="signup"?"Завершение регистрации":"Личный кабинет"}</p><AccountHeading id="account-title" data-attention="V1">{screen==="forgot"?"Восстановление пароля":screen==="reset"?"Новый пароль":screen==="signup"?"Создайте аккаунт":"Вход"}</AccountHeading>
-          {!client&&<p className={styles["account-muted"]}>Авторизация пока не подключена. Анкету можно пройти в режиме предварительного просмотра.</p>}
+          {!client&&<p className={styles["authAvailability"]} aria-live="polite">{authState==="unavailable"?"Авторизация недоступна. Анкету можно пройти в режиме предварительного просмотра.":"Подключение авторизации…"}</p>}
           {screen==="login"&&<p className={styles.questionHelp}>Ваши рекомендации, выбранные курсы и подтверждённые покупки — в одном кабинете.</p>}
           {screen==="forgot"&&<p className={styles.questionHelp}>Укажите адрес электронной почты, с которым создавали аккаунт.</p>}
           <form className={styles["account-form"]} onSubmit={submit} aria-busy={busy}>

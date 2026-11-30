@@ -317,3 +317,6 @@ test("saved courses are visible from account without signing in",async({page})=>
 
 
 test("account semantic heading and canonical production metadata",async({page})=>{await page.goto("/account/");await expect(page.getByRole("heading",{name:"Вход",level:1})).toBeVisible();await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content",/noindex/);await page.goto("/courses/");await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href","https://multum.online/courses/");await page.keyboard.press("Tab");await expect(page.getByRole("link",{name:"К содержанию"})).toBeFocused();await page.keyboard.press("Enter");await expect(page.locator("#page-content")).toBeFocused();});
+
+
+test("preview notice is absent in local mocked checkout",async({page})=>{await page.goto("/courses/programs/basis/");await page.getByRole("button",{name:"Добавить в корзину: BASIC"}).click();await page.getByRole("button",{name:"Корзина, курсов: 1"}).click();const cart=page.getByRole("dialog",{name:"Корзина"});await cart.getByRole("button",{name:"Оформить заявку на обучение"}).click();await expect(cart.getByRole("complementary",{name:"Ограничения тестовой версии"})).toHaveCount(0);});
