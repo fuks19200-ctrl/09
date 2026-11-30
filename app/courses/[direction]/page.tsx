@@ -1,101 +1,18 @@
-import type { Metadata } from "next";
-import { directionImages } from "../../data/direction-images";
-import { notFound } from "next/navigation";
-import SiteNav from "../../components/SiteNav";
-import { AddCourseButton, CoursePrice, RegularModeOnly } from "../../components/CourseCart";
-import CreativeCarousel from "../../components/CreativeCarousel";
-import { courses, directions, contact, creativeBundle } from "../../data/courses";
-
-type Props = { params: Promise<{ direction: string }> };
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return directions.map(({ slug }) => ({ direction: slug }));
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { direction: slug } = await params;
-  const direction = directions.find((item) => item.slug === slug);
-  return direction ? { title: direction.name + " | MULTUM AI", description: direction.description } : {};
-}
-
-export default async function DirectionPage({ params }: Props) {
-  const { direction: slug } = await params;
-  const direction = directions.find((item) => item.slug === slug);
-  if (!direction) notFound();
-  const isCreative = direction.slug === "creative";
-  const modules = courses.filter((course) => direction.modules.includes(course.name));
-  const otherDirections = directions.filter((item) => item.slug !== slug);
-  const galleryImages = directionImages(direction.slug);
-
-  return (
-    <main className={"site-background courses-page direction-page direction-page--gallery multum-editorial" + " direction-theme--" + direction.slug + (isCreative ? " direction-page--red" : "")}>
-      <SiteNav active="courses" />
-      <section className="direction-page-screen" aria-labelledby="direction-title">
-        <div className="courses-container"><a className="unified-back-inline" href="/courses/">← Все направления</a>
-          <div className="creative-direction-layout">
-            <div className="creative-direction-copy">
-          <header className="direction-page-hero">
-            <div>
-              <p className="courses-kicker direction-editorial-kicker">Направление {direction.code}</p>
-              <h1 id="direction-title"><span>{direction.name}</span></h1>
-              <p className="direction-editorial-description">{direction.description}</p>
-              {isCreative ? (
-                <RegularModeOnly><div className="creative-bundle-offer" data-glass="black" data-light-surface>
-                  <p className="creative-bundle-caption">Полный курс</p>
-                  <div className="creative-bundle-price">
-                    <strong>{creativeBundle.price}</strong>
-                    <del aria-label="Стоимость курсов по отдельности: 50 700 рублей">50 700 ₽</del>
-                  </div>
-                  <p className="creative-bundle-saving">Экономия 11 800 ₽</p>
-                  <AddCourseButton courseId={creativeBundle.theme} className="course-action direction-primary" label="Выбрать полный курс" />
-                </div></RegularModeOnly>
-              ) : null}
-            </div>
-          </header>
-          <section id="modules" className="direction-page-modules" aria-labelledby="modules-title">
-            <div className="direction-modules-heading">
-              <h2 id="modules-title">{isCreative ? "В курс " : "Курсы "}<span>{isCreative ? "входит" : "направления"}</span></h2>
-            </div>
-            <div className="direction-page-grid">
-              {modules.map((course) => (
-                <article className="direction-page-module" data-glass="white" data-light-surface key={course.name}>
-                  <span className="direction-module-index" aria-hidden="true">{String(modules.indexOf(course) + 1).padStart(2,"0")}</span>
-                  <div className="direction-module-copy">
-                    <h3>{course.name}</h3>
-                    <p>{course.description}</p>
-                  </div>
-                  <div className="direction-page-module-footer">
-                    <CoursePrice courseId={course.theme} />
-                    <a className="editorial-primary" href={"/courses/course/"+course.theme+"/"}>Подробнее</a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-          <section className="direction-support" data-glass="black" data-header-theme="dark" aria-labelledby="direction-support-title">
-            <div className="direction-support-copy">
-              <p className="direction-support-label">Консультация</p>
-              <h2 id="direction-support-title">Нужна помощь с выбором?</h2>
-              <p>Ответим на вопросы о курсах и стоимости.</p>
-            </div>
-            <a className="course-action direction-support-action" data-glass="orange" href={contact}>Консультация <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></a>
-          </section>
-          <nav className="direction-related" aria-label="Другие направления обучения">
-            <h2>Другие <span>направления</span></h2>
-            <div className="direction-related-grid">{otherDirections.map((item) => (
-              <a key={item.slug} href={"/courses/" + item.slug + "/"}>
-                <span className="direction-related-name"><small aria-hidden="true">{item.code}</small>{item.name}</span>
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
-              </a>
-            ))}</div>
-          </nav>
-            </div>
-            <aside className="creative-direction-gallery" aria-label={"Галерея " + direction.name}><CreativeCarousel key={direction.slug} direction={direction.name} images={galleryImages} /></aside>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
-}
+import type {Metadata} from "next";
+import {notFound} from "next/navigation";
+import EditorialShell from "../../components/EditorialShell";
+import EditorialDirections from "../../components/EditorialDirections";
+import {AddCourseButton,CoursePrice,RegularModeOnly} from "../../components/CourseCart";
+import {courses,directions,contact,creativeBundle} from "../../data/courses";
+import styles from "../../components/EditorialHome.module.css";
+type Props={params:Promise<{direction:string}>};export const dynamicParams=false;
+export function generateStaticParams(){return directions.map(({slug})=>({direction:slug}));}
+export async function generateMetadata({params}:Props):Promise<Metadata>{const {direction:slug}=await params;const d=directions.find(item=>item.slug===slug);return d?{title:d.name+" | MULTUM AI",description:d.description}:{};}
+const visuals:Record<string,string>={creative:"/images/multum-portfolio-upload/multum-work-fashion-01.webp",development:"/images/"+encodeURIComponent("Ноутбук с лендингом MULTUM.AI.png"),"3d":"/images/3d-dog.gif"};
+export default async function DirectionPage({params}:Props){const {direction:slug}=await params;const d=directions.find(item=>item.slug===slug);if(!d)notFound();const isCreative=d.slug==="creative";const modules=courses.filter(c=>d.modules.includes(c.name));return <EditorialShell active="courses">
+<section className={styles.pageIntro}><a className={styles.back} href="/courses/">← Все направления</a><span className={styles.eyebrow}>Направление {d.code}</span><h1 className={styles.pageTitle}>{d.name}</h1><p className={styles.intro}>{d.description}</p></section>
+{isCreative&&<RegularModeOnly><section className={styles.section+" "+styles.subtle}><span className={styles.eyebrow}>Полный курс</span><h2 className={styles.title}>{creativeBundle.name}</h2><div className={styles.purchase}><strong className={styles.price}>{creativeBundle.price}</strong><del>50 700 ₽</del><span>Экономия 11 800 ₽</span><AddCourseButton courseId={creativeBundle.theme} className={styles.primary} label="Выбрать полный курс"/></div></section></RegularModeOnly>}
+<section className={styles.section} id="modules"><h2 className={styles.title}>{isCreative?"В курс входит":"Курсы направления"}</h2><div className={styles.directionList}>{modules.map(c=><article className={styles.courseRow} key={c.theme}><div><h3>{c.name}</h3><p>{c.description}</p></div><div className={styles.courseAction}><strong><CoursePrice courseId={c.theme}/> ₽</strong><a className={styles.secondary} href={"/courses/course/"+c.theme+"/"}>Подробнее</a></div></article>)}</div></section>
+{visuals[slug]&&slug!=="3d"&&<section className={styles.section+" "+styles.split}><figure className={styles.photo}><img src={visuals[slug]} alt="" loading="lazy" decoding="async"/></figure><div className={styles.copy}><h2 className={styles.title}>{d.name}</h2><p>{d.description}</p></div></section>}
+<EditorialDirections exclude={slug} heading="Другие направления"/>
+<section className={styles.section+" "+styles.contact}><h2 className={styles.title}>Нужна помощь с выбором?</h2><div className={styles.copy}><p>Ответим на вопросы о курсах и стоимости.</p><a className={styles.primary} href={contact}>Консультация</a></div></section></EditorialShell>;}

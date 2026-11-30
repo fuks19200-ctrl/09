@@ -1,0 +1,6 @@
+import type {ReactNode} from "react";
+import SiteNav from "./SiteNav";
+import styles from "./EditorialHome.module.css";
+export default function EditorialShell({active,children}:{active:"home"|"about"|"courses"|"portfolio"|"services"|"faq"|"account";children:ReactNode}){
+ return <main className={styles.root}><SiteNav active={active} editorial/>{children}</main>;
+}

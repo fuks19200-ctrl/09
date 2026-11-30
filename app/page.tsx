@@ -9,7 +9,7 @@ const serviceVisual="/images/multum-portfolio-upload/multum-work-architecture-01
 
 export default function Home() {
  return <main className={styles.root}>
-  <div className={styles.navigation}><SiteNav active="home" /></div>
+  <SiteNav active="home" editorial/>
   <section className={styles.hero} aria-labelledby="home-title">
     <div className={styles.heroCopy}>
       <h1 id="home-title">MULTUM <span>AI</span></h1>
