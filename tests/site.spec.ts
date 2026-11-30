@@ -275,3 +275,8 @@ test("visual QA regressions: readable password toggle and aligned program facts"
  await page.setViewportSize({width:1440,height:900});await page.goto("/courses/");await page.evaluate(()=>document.fonts.ready);const cards=page.locator("[data-program]");for(const label of ["Что изучаем","Кому подходит","Стоимость"]){const ys=await cards.locator("dt").filter({hasText:label}).evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top));expect(ys).toHaveLength(3);expect(Math.max(...ys)-Math.min(...ys)).toBeLessThanOrEqual(2);}
  await page.screenshot({path:info.outputPath("final-courses-1440.png"),fullPage:true});
 });
+
+
+test("privacy settings remain available without floating over primary actions",async({page})=>{
+ await page.goto("/about/");const footer=page.getByRole("contentinfo",{name:"Контакты и разделы MULTUM"});const settings=footer.getByRole("button",{name:"Настройки аналитики"});await expect(settings).toBeVisible();await expect(settings.locator("..")).toHaveCSS("position","relative");await settings.click();const dialog=page.getByRole("dialog",{name:"Настройки аналитики"});await expect(dialog).toBeVisible();await dialog.getByRole("button",{name:"Не разрешать"}).click();await expect(dialog).not.toBeVisible();expect(await page.evaluate(()=>localStorage.getItem("multum_metrics_consent_v1"))).toBe("no");await page.goto("/courses/");await page.getByRole("button",{name:"Настройки аналитики"}).click();await expect(dialog.getByText("Текущий выбор: не разрешено.")).toBeVisible();
+});

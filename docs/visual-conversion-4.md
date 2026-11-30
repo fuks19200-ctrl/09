@@ -40,3 +40,5 @@ Home chapter sequence: attraction / identity / confidence / exploration / creati
 
 ## Stage 6: final visual regression corrections
 Run 46350958791: 23 tests passed, 57 HTML pages, 1819 local references. Run 46351255505: success (rhythm). Reviewed actual artifact 15346511045 account/cart/catalog screenshots. Password reveal text inherited white on white, fixed explicit Ink; savings currency wrapped, fixed nowrap on value; comparison subgrid previously lost to CSS module cascade, increased specificity and added measured row alignment checks. npm audit reported Next/PostCSS and Sharp advisories, 1 moderate and 2 high; no forced major Next upgrade in design branch. Separate dependency validation needed before claiming security closure. No live backend/auth tests or payment changes. Final visual and browser checks pending.
+
+Run 46351255505 completed 24/24, 57 pages, 1819 refs. Reviewed its about screenshot: floating consent trigger covers part of course CTA. Moved the existing consent component into the shared site footer; dialog, opt-in and revoke logic unchanged. Added persistence test. No new tracking.
