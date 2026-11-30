@@ -1,12 +1,13 @@
 import { directions } from "../data/courses";
 import styles from "./EditorialHome.module.css";
+import EditorialPhoto from "./EditorialPhoto";
 
 const portrait = "/images/" + encodeURIComponent("Модный дуэт в стиле M.png");
 
 export default function HomeOverview() {
  return <>
   <section className={styles.section + " " + styles.split} id="about" aria-labelledby="editorial-about-title">
-    <figure className={styles.photo+" "+styles.founderPhoto}><img src={portrait} alt="Основательницы MULTUM AI" loading="lazy" decoding="async"/></figure>
+    <figure className={styles.photo+" "+styles.founderPhoto}><EditorialPhoto variant="founders" sizes="(max-width: 900px) 90vw, 45vw" src={portrait} alt="Основательницы MULTUM AI" loading="lazy" decoding="async"/></figure>
     <div className={styles.copy}>
       <span className={styles.eyebrow}>О нас</span>
       <h2 className={styles.title} id="editorial-about-title">Будущее принадлежит тем, кто умеет думать</h2>

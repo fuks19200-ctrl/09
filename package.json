@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/check-export.mjs",
+    "build": "node scripts/optimize-images.mjs && next build && node scripts/check-export.mjs",
     "start": "next start",
-    "check:export": "node scripts/check-export.mjs"
+    "check:export": "node scripts/check-export.mjs",
+    "predev": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.3.0",
@@ -17,7 +18,8 @@
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "three": "^0.180.0",
-    "@supabase/supabase-js": "2.94.0"
+    "@supabase/supabase-js": "2.94.0",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

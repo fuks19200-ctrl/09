@@ -1,4 +1,7 @@
 import SiteNav from "./components/SiteNav";
+import EditorialPhoto from "./components/EditorialPhoto";
+import {seo} from "./data/seo";
+export const metadata=seo("MULTUM AI — школа нейросетей","Обучение нейросетям: создание контента, дизайн, видео, разработка и автоматизация.","/");
 import HomeOverview from "./components/HomeOverview";
 import PortfolioContent from "./components/PortfolioContent";
 import {contact} from "./data/courses";
@@ -19,7 +22,7 @@ export default function Home() {
         <a className={styles.secondary} href="https://multum-ai-platform.vercel.app/" target="_blank" rel="noopener noreferrer">Платформа</a>
       </div>
     </div>
-    <figure className={styles.heroArt}><img src={originalHero} alt="Основательницы MULTUM AI" fetchPriority="high" decoding="async"/></figure>
+    <figure className={styles.heroArt}><EditorialPhoto variant="hero" sizes="100vw" src={originalHero} alt="Основательницы MULTUM AI" fetchPriority="high" decoding="async"/></figure>
   </section>
   <HomeOverview/>
   <PortfolioContent editorial/>
