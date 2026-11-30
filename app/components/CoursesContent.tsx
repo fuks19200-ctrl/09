@@ -1,39 +1,19 @@
-import type { ReactNode } from "react";
-import { contact, programs } from "../data/courses";
-
-
-import DirectionExplorer from "./DirectionExplorer";
-
-
-export default function CoursesContent({ embedded = false, afterPortfolio }: { embedded?: boolean; afterPortfolio?: ReactNode }) {
+import type {ReactNode} from "react";
+import {contact,programs,customProgramMin,customProgramDiscount} from "../data/courses";
+import EditorialDirections from "./EditorialDirections";
+import styles from "./EditorialHome.module.css";
+export default function CoursesContent({embedded=false,afterPortfolio}:{embedded?:boolean;afterPortfolio?:ReactNode}={}){
  const Heading=embedded?"h2":"h1";
  return <>
- <section data-header-theme="light" className="editorial-shell school-programs" id="programs" aria-labelledby="courses-title">
-  <header className="editorial-section-head"><div><p className="editorial-kicker">ОСНОВНЫЕ КУРСЫ</p><Heading id="courses-title">Программы <em>обучения.</em></Heading></div><p>Две готовые программы или набор курсов на выбор.</p></header>
-  <div className="school-program-grid">
-   {programs.map((program,i)=><article className="school-program signature-folder" data-tier={program.theme} data-light-surface key={program.name}>
-    <div className="signature-folder-back" aria-hidden="true"><span>0{i+1} / MULTUM</span></div>
-    <div className="school-program-art"><img src={program.theme==="basis"?"/images/topics/basic.svg":"/images/topics/ultra.svg"} alt="" loading="lazy" decoding="async"/></div>
-    <div className="signature-folder-front"><div className="school-program-top"><span>{program.label}</span><span>0{i+1}</span></div>
-    <h3>{program.name}</h3><p>{program.description}</p>
-    <div className="school-program-bottom"><strong>{program.price} ₽</strong><a className="editorial-primary" href={"/courses/programs/"+program.theme+"/"}>Подробнее</a></div></div>
-   </article>)}
-   <article className="school-program school-custom signature-folder" data-tier="custom" data-light-surface>
-    <div className="signature-folder-back" aria-hidden="true"><span>03 / MULTUM</span></div>
-    <div className="signature-custom-art"><div className="school-custom-mark" aria-hidden="true">−40<span>%</span></div></div>
-    <div className="signature-folder-front"><div className="school-program-top"><span>Индивидуальная программа</span><span>03</span></div>
-    <h3>Своя программа</h3><p>Выберите минимум 3 курса со скидкой 40%.</p>
-    <div className="school-program-bottom"><a className="editorial-primary" href="/courses/programs/custom/">Собрать программу</a></div></div>
-   </article>
-  </div>
- </section>
- <section className="editorial-shell school-manifesto" id="manifesto" aria-labelledby="manifesto-title">
-  <div className="school-manifesto-panel" data-header-theme="dark" data-signature-depth="art"><div className="school-manifesto-art"><img src="/images/Serenita%CC%88t%20im%20orangefarbenen%20Sonnenlicht.png" alt="" loading="lazy" decoding="async"/></div><div className="school-manifesto-copy"><p className="editorial-kicker">ФИЛОСОФИЯ MULTUM AI</p><h2 id="manifesto-title">Мыслить.<br/>Создавать.<br/><em>Опережать.</em></h2><p id="philosophy-heading">Технологии меняют мир. Мы учим <span>менять его вместе с ними.</span></p><a href="/courses/advisor/" className="editorial-primary">Выбрать курс <span aria-hidden="true">↗</span></a></div></div>
- </section>
- <DirectionExplorer />
- <section className="editorial-shell unified-cta-section"><div><h2>С чего начать?</h2><p>Выберите цель и бюджет — покажем подходящие варианты из действующего каталога.</p></div><a className="editorial-primary" href="/courses/advisor/">Подобрать обучение</a></section>
+ <section className={styles.pageIntro} id="programs"><span className={styles.eyebrow}>Обучение</span><Heading className={styles.pageTitle}>Программы обучения.</Heading><p className={styles.intro}>Две готовые программы или набор курсов на выбор.</p></section>
+ <section className={styles.section}><div className={styles.programList}>
+ {programs.map((p,i)=><article className={styles.program} key={p.theme}><span className={styles.eyebrow}>0{i+1} / {p.label}</span><h2>{p.name}</h2><p>{p.description}</p><strong className={styles.price}>{p.price} ₽</strong><a className={styles.primary} href={"/courses/programs/"+p.theme+"/"}>Подробнее</a></article>)}
+ <article className={styles.program}><span className={styles.eyebrow}>03 / Индивидуальная программа</span><h2>Своя программа</h2><p>Выберите минимум {customProgramMin} курса со скидкой {customProgramDiscount}%.</p><a className={styles.primary} href="/courses/programs/custom/">Собрать программу</a></article>
+ </div></section>
+ <section className={styles.section+" "+styles.split+" "+styles.subtle}><div className={styles.copy}><span className={styles.eyebrow}>Философия MULTUM AI</span><h2 className={styles.title}>Мыслить.<br/>Создавать.<br/>Опережать.</h2><p>Технологии меняют мир. Мы учим менять его вместе с ними.</p><a className={styles.textLink} href="/courses/advisor/">Выбрать курс ↗</a></div><figure className={styles.photo}><img src={"/images/"+encodeURIComponent("Serenität im orangefarbenen Sonnenlicht.png")} alt="" loading="lazy" decoding="async"/></figure></section>
+ <EditorialDirections heading="Выберите своё направление."/>
+ <section className={styles.section+" "+styles.contact}><h2 className={styles.title}>С чего начать?</h2><div className={styles.copy}><p>Выберите цель и бюджет — покажем подходящие варианты из действующего каталога.</p><a className={styles.primary} href="/courses/advisor/">Подобрать обучение</a></div></section>
  {afterPortfolio}
- 
- <section className="editorial-shell school-consultation"><div><p className="editorial-kicker">MULTUM AI / EDUCATION</p><h2>Нужна помощь с выбором курса?</h2><p>Обсудим ваши цели и подходящий формат обучения.</p></div><a className="editorial-primary" href={contact}>Консультация <span aria-hidden="true">↗</span></a></section>
+ <section className={styles.section+" "+styles.contact}><h2 className={styles.title}>Нужна помощь с выбором курса?</h2><div className={styles.copy}><p>Обсудим ваши цели и подходящий формат обучения.</p><a className={styles.primary} href={contact}>Консультация</a></div></section>
  </>;
 }

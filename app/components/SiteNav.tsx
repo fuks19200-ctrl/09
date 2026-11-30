@@ -2,11 +2,23 @@
 import { useEffect,useState } from "react";
 import { AccountNavButton } from "./Account";
 import SiteSearch from "./SiteSearch";
+import styles from "./EditorialHome.module.css";
 type Active="home"|"about"|"courses"|"portfolio"|"services"|"faq"|"account";
-export default function SiteNav({active,directionBack=false}:{active:Active;directionBack?:boolean}){
+export default function SiteNav({active,directionBack=false,editorial=false}:{active:Active;directionBack?:boolean;editorial?:boolean}){
  const [open,setOpen]=useState(false);
  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setOpen(false);};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[]);
  const links=[["home","Home","/"],["about","About us","/about/"],["courses","Courses","/courses/"],["portfolio","Portfolio","/portfolio/"],["services","Services","/services/"]] as const;
+ if(editorial)return <header className={styles.navHeader} data-menu-open={open?"true":"false"}>
+   <a className={styles.navBrand} href="/" aria-label="MULTUM AI — главная">MULTUM <span>AI</span></a>
+   <button className={styles.navToggle} type="button" aria-label={open?"Закрыть меню":"Открыть меню"} aria-expanded={open} aria-controls="editorial-site-nav" onClick={()=>setOpen(v=>!v)}>{open?"Закрыть":"Меню"}</button>
+   <nav id="editorial-site-nav" className={styles.navLinks} aria-label="Основная навигация" onClick={()=>setOpen(false)}>
+    <SiteSearch className={styles.navSearch}/>
+    {links.slice(0,4).map(([id,label,href])=><a key={id} className={styles.navLink} href={href} aria-current={active===id?"page":undefined}>{label}</a>)}
+    <a className={styles.navLink} href="/faq/" aria-current={active==="faq"?"page":undefined}>FAQ</a>
+    <a className={styles.navLink} href="/services/" aria-current={active==="services"?"page":undefined}>Services</a>
+    <AccountNavButton className={styles.navLogin}/>
+   </nav>
+ </header>;
  return <header className={"site-header site-header--responsive"+(directionBack?" site-header--direction":active==="home"?" site-header--home":"")} data-menu-open={open?"true":"false"}>
    {(!directionBack||active==="home")&&<a className="home-nav-wordmark" href="/" aria-label="MULTUM AI — главная"><svg className="reference-mark" width="42" height="26" viewBox="0 0 44 28" fill="none" aria-hidden="true"><path d="M3 23L13 7Q16 2 20 8L23 13L27 7Q30 2 34 8L41 23" stroke="#FF4D00" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/></svg><span className="multum-nav-name">MULTUM <span>AI</span></span></a>}
    {directionBack&&<a className="direction-back" href="/courses/">← Все направления</a>}

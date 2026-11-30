@@ -184,4 +184,4 @@ export function AccountProvider({children}:{children:ReactNode}) {
   </AccountContext.Provider>;
 }
 export function AccountPageContent(){const account=useContext(AccountContext);return <section className="account-page-content editorial-shell" aria-label="Личный кабинет">{account.panel}</section>;}
-export function AccountNavButton(){const account=useContext(AccountContext);return <a className="site-nav__item site-nav__login" href="/account/">{account.user?"ACCOUNT":"LOGIN"}</a>;}
+export function AccountNavButton({className="site-nav__item site-nav__login"}:{className?:string}={}){const account=useContext(AccountContext);return <a className={className} href="/account/">{account.user?"ACCOUNT":"LOGIN"}</a>;}
