@@ -30,3 +30,5 @@ Opaque contrast calculation: Ink/Signal 6.226; Ink/E36324 5.023; White/C74C17 4.
 
 ## Visual review of previous candidate
 Downloaded CI artifact 15343481866 from run 46344031121; examined actual 1440, 768, 390 screenshots. Desktop logo wrapped onto a second line, tablet/mobile contained a large blank gap above photo. Added desktop nonwrapping wordmark and mobile 4:3 / 1:1 right-aligned image compositions, preserving both subjects as design intent; actual new crop must be visually verified. Full-page captures requested at 390, 768, 1440 in the next CI. No artificial image generated.
+
+First Master 3.0 CI run 46346556877: build passed, 18 of 19 tests passed; hover-color assertion failed because the older :is(.primary,button.primary) selector outranked the new rule. Corrected the specificity using the same selector; explicit footer landmark role added. Retest required. No failing test removed.

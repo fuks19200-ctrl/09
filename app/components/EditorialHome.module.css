@@ -329,8 +329,8 @@
 @supports(backdrop-filter:blur(1px)){.root .navHeader,.homeRoot .navHeader{background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));}}
 .navBrand{font-weight:var(--weight-bold);letter-spacing:-.04em;}
 .root .navSearch,.root .navToggle{min-height:48px;}
-.root .primary[data-attention=V2]:hover,.root button.primary[data-attention=V2]:hover{background:var(--color-action-hover);color:var(--color-on-action);box-shadow:none;}
-.root .primary[data-attention=V2]:active,.root button.primary[data-attention=V2]:active{background:var(--color-action-pressed);color:var(--color-on-action-pressed);}
+.root :is(.primary,button.primary)[data-attention=V2]:hover{background:var(--color-action-hover);color:var(--color-on-action);box-shadow:none;}
+.root :is(.primary,button.primary)[data-attention=V2]:active{background:var(--color-action-pressed);color:var(--color-on-action-pressed);}
 .root .secondary{background:var(--color-surface);}
 .root .secondary:hover{background:var(--multum-paper);color:var(--multum-ink);}
 .eyebrow::before{background:var(--multum-forest);}
