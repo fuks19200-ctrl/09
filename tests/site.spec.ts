@@ -267,3 +267,11 @@ test("Editorial rhythm and real responsive grid preserve navigation and portfoli
  await expect(page.getByRole("heading",{name:"Как записаться на обучение"})).toHaveCount(1);
  for(const path of ["/about/","/about/approach/","/services/","/courses/"]){await page.setViewportSize({width:1440,height:900});await page.goto(path);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();await page.screenshot({path:info.outputPath("rhythm-"+path.replaceAll("/","-")+".png"),fullPage:true});}
 });
+
+
+test("visual QA regressions: readable password toggle and aligned program facts",async({page},info)=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/account/");const toggle=page.getByRole("button",{name:"Показать пароль"});await expect(toggle).toHaveCSS("color","rgb(24, 27, 25)");await expect(toggle).toHaveCSS("background-color","rgb(255, 255, 255)");await page.screenshot({path:info.outputPath("final-account-390.png")});
+ await page.goto("/courses/programs/custom/");await page.getByRole("button",{name:"Добавить в корзину: Создание контента"}).click();await page.getByRole("button",{name:"Открыть корзину",exact:true}).click();const savings=page.getByText(/Возможная экономия/).locator("..").locator("span").last();await expect(savings).toHaveCSS("white-space","nowrap");await page.screenshot({path:info.outputPath("final-cart-390.png")});
+ await page.setViewportSize({width:1440,height:900});await page.goto("/courses/");await page.evaluate(()=>document.fonts.ready);const cards=page.locator("[data-program]");for(const label of ["Что изучаем","Кому подходит","Стоимость"]){const ys=await cards.locator("dt").filter({hasText:label}).evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top));expect(ys).toHaveLength(3);expect(Math.max(...ys)-Math.min(...ys)).toBeLessThanOrEqual(2);}
+ await page.screenshot({path:info.outputPath("final-courses-1440.png"),fullPage:true});
+});
