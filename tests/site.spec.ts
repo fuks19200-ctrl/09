@@ -458,3 +458,16 @@ test("account status reserves its space before hydration and never exposes previ
  await expect(slot).toHaveCSS("display","grid");
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+
+test("AI Lab direction indices remain single-line at narrow mobile widths",async({page})=>{
+ for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:844});await page.goto("/lab/");
+  const group=page.getByRole("group",{name:"Направления ИИ"});
+  const numbers=group.locator("button strong");await expect(numbers).toHaveCount(5);
+  for(const number of await numbers.all()){
+   expect(await number.evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);return r.getClientRects().length;})).toBe(1);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ }
+});
