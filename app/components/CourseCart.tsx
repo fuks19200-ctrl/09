@@ -149,13 +149,13 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function AddCourseButton({ courseId, className, label = "Выбрать курс" }: { courseId: string; className?: string; label?: string }) {
+export function AddCourseButton({ courseId, className, label = "Выбрать курс", primaryAction=false, selectedLabel }: { courseId: string; className?: string; label?: string; primaryAction?: boolean; selectedLabel?: string }) {
   const cart = useCart();
   const allowed = cart.mode !== "custom" || eligible.has(courseId);
   const included = cart.mode === "regular" && cart.ids.includes(creativeBundle.theme) && coveredByCreative(courseId);
   const selected = cart.ids.includes(courseId) || included;
   const name = catalogue.find((item) => item.id === courseId)?.name || "курс";
-  return <button type="button" className={(className || "") + " "+styles["course-cart-add"]} disabled={!cart.ready} aria-label={(selected ? "Открыть корзину: " : "Добавить в корзину: ") + name} data-selected={selected} onClick={() => { if (!allowed) { cart.setMode("regular"); return; } if (selected) cart.open(); else cart.add(courseId); }}>{!allowed ? "Обычная покупка" : included ? "В составе Творчество и дизайн" : selected ? "В корзине ✓" : label}</button>;
+  return <button type="button" className={(className || "") + " "+styles["course-cart-add"]} disabled={!cart.ready} aria-label={(selected ? "Открыть корзину: " : "Добавить в корзину: ") + name} data-selected={selected} data-attention={primaryAction?"V2":undefined} onClick={() => { if (!allowed) { cart.setMode("regular"); return; } if (selected) cart.open(); else cart.add(courseId); }}>{!allowed ? "Обычная покупка" : included ? "В составе Творчество и дизайн" : selected ? (selectedLabel||"В корзине ✓") : label}</button>;
 }
 export function StartCustomProgram({href="/courses/programs/custom/"}:{href?:string}={}) {
   const cart = useCart();

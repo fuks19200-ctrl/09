@@ -202,3 +202,18 @@ test("master protocol hero, footer, fonts and action contrast states",async({pag
  await expect(page.getByRole("contentinfo",{name:"Контакты и разделы MULTUM"})).toBeVisible();
  for(const width of [320,390,768]){await page.setViewportSize({width,height:844});await page.goto("/");const photo=hero.getByRole("img",{name:"Основательницы MULTUM AI"});await expect(photo).toHaveCSS("object-fit","cover");expect(await photo.evaluate((img:HTMLImageElement)=>img.naturalWidth>0)).toBeTruthy();expect(await hero.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{const r=a.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}))).toBeTruthy();}
 });
+
+
+test("Visual Conversion 4 program comparison and transparent detail",async({page},info)=>{
+ for(const width of [320,390,768,1440]){
+ await page.setViewportSize({width,height:900});await page.goto("/courses/");
+ const comparison=page.getByRole("region",{name:"Сравнение программ обучения"});
+ await expect(comparison.locator("article")).toHaveCount(3);
+ for(const card of await comparison.locator("article").all()){await expect(card.getByText("Что изучаем",{exact:true})).toBeVisible();await expect(card.getByText("Кому подходит",{exact:true})).toBeVisible();await expect(card.getByText("Стоимость",{exact:true})).toBeVisible();await expect(card.getByRole("link")).toBeVisible();}
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ if([390,768,1440].includes(width)){await comparison.scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath("courses-"+width+".png"),fullPage:true});}
+ }
+ await page.goto("/courses/");await page.getByRole("link",{name:"Подробнее: BASIC",exact:true}).click();await expect(page).toHaveURL(/\/courses\/programs\/basis\/$/);
+ await expect(page.getByText("7 900 ₽",{exact:true})).toBeVisible();await expect(page.getByRole("heading",{name:"Как записаться на обучение"})).toBeVisible();await expect(page.getByText("Добавление в корзину не означает оплату.",{exact:false})).toBeVisible();
+ await page.getByRole("button",{name:"Добавить в корзину: BASIC"}).click();await expect(page.getByRole("button",{name:"Открыть корзину: BASIC"})).toHaveText("Перейти в корзину ✓");await page.getByRole("button",{name:"Открыть корзину: BASIC"}).click();await expect(page.getByRole("dialog",{name:"Корзина"})).toBeVisible();
+});
