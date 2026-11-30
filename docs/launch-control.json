@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-30",
+  "candidate": {
+    "commit": "47216de7121d63fd0d60b3e830e2453eb660ed2e",
+    "branch": "release/website-os-5.0",
+    "preview": "https://1a7d3012-09.fuks19200.workers.dev",
+    "worker_version": "1a7d3012-79b2-441a-a5d6-063576af3c5d",
+    "lock_sha256": "d2153369a402b0d627f61bf52bac4707dd435184a4b918fab112cc2f5af9e1af",
+    "ci": "https://github.com/fuks19200-ctrl/09/actions/runs/46483563277",
+    "pull_request": "https://github.com/fuks19200-ctrl/09/pull/13"
+  },
+  "gates": [
+    {
+      "id": "BUILD",
+      "priority": "P0",
+      "status": "PASS",
+      "owner": "website",
+      "criterion": "Locked dependencies, npm ci on macOS and Linux, static build",
+      "evidence": "CI 46483563277",
+      "required": true
+    },
+    {
+      "id": "BROWSER",
+      "priority": "P0",
+      "status": "PASS",
+      "owner": "website",
+      "criterion": "53/53 browser scenarios including mocked account lifecycle",
+      "evidence": "CI 46483563277",
+      "required": true
+    },
+    {
+      "id": "EXPORT",
+      "priority": "P0",
+      "status": "PASS",
+      "owner": "website",
+      "criterion": "58 HTML files; 2725 local references; 55 sitemap URLs",
+      "evidence": "CI 46483563277",
+      "required": true
+    },
+    {
+      "id": "PREVIEW",
+      "priority": "P0",
+      "status": "PASS",
+      "owner": "website",
+      "criterion": "58/58 HTTP checks; preview noindex and network CSP",
+      "evidence": "Preview 1a7d3012, live read-only audit",
+      "required": true
+    },
+    {
+      "id": "SECRETS",
+      "priority": "P0",
+      "status": "PASS",
+      "owner": "website",
+      "criterion": "359 text files scanned; no matching privileged credential patterns; 0 known npm vulnerabilities",
+      "evidence": "CI 46483563277; pattern scan, not complete security audit",
+      "required": true
+    },
+    {
+      "id": "PERF_LAB",
+      "priority": "P1",
+      "status": "PASS",
+      "owner": "website",
+      "criterion": "12 snapshots, CLS max 0, LCP 72–284 ms, no overflow, broken images or JS errors",
+      "evidence": "CI 46483563277; laboratory only",
+      "required": true
+    },
+    {
+      "id": "DNS_HTTPS",
+      "priority": "P0",
+      "status": "FAIL",
+      "owner": "registrar/support",
+      "criterion": "DNS NS/A SERVFAIL, public HTTPS ENOTFOUND",
+      "evidence": "Live read-only audit 2026-11-30",
+      "required": true
+    },
+    {
+      "id": "AUTH_REAL",
+      "priority": "P0",
+      "status": "NOT TESTED",
+      "owner": "website + automation",
+      "criterion": "Real isolated signup/login/recovery/reset; actual email and session behavior",
+      "evidence": "Mocked browser test passed; isolated writable environment not established",
+      "required": true
+    },
+    {
+      "id": "RLS_REAL",
+      "priority": "P0",
+      "status": "NOT TESTED",
+      "owner": "automation",
+      "criterion": "Two isolated users and forbidden cross-user access",
+      "evidence": "Production metadata inspected; no real user rows accessed",
+      "required": true
+    },
+    {
+      "id": "ORDERS_REAL",
+      "priority": "P0",
+      "status": "NOT TESTED",
+      "owner": "automation",
+      "criterion": "Atomic concurrency, rate limiting, persistence, real receipt with isolated data",
+      "evidence": "7 local handler scenarios with mock RPC/Telegram; SQL implementation inspected",
+      "required": true
+    },
+    {
+      "id": "TELEGRAM_RETRY",
+      "priority": "P0",
+      "status": "NOT TESTED",
+      "owner": "automation",
+      "criterion": "Notification delivery, failure reconciliation and duplicate prevention",
+      "evidence": "Inspected duplicate branch does not resend; recovery not verified",
+      "required": true
+    },
+    {
+      "id": "DEPLOY_PATH",
+      "priority": "P0",
+      "status": "NOT TESTED",
+      "owner": "owner + website",
+      "criterion": "Approve single deployment channel; GitHub Pages deploy still triggers on main",
+      "evidence": "No production changes",
+      "required": true
+    },
+    {
+      "id": "ROLLBACK",
+      "priority": "P0",
+      "status": "NOT TESTED",
+      "owner": "owner + website",
+      "criterion": "Verify healthy rollback target and permission",
+      "evidence": "Current traffic 100% Worker 00ce6742-872f-470f-8fb1-ab0aa6094510; health unconfirmed",
+      "required": true
+    },
+    {
+      "id": "PRODUCTION_ARTIFACT",
+      "priority": "P0",
+      "status": "NOT TESTED",
+      "owner": "website",
+      "criterion": "Fresh clean build without preview-only noindex or form-action none; approved production headers",
+      "evidence": "Only preview published",
+      "required": true
+    },
+    {
+      "id": "VISUAL_OWNER",
+      "priority": "P1",
+      "status": "NOT TESTED",
+      "owner": "owner + website",
+      "criterion": "Approve photographs, crops, service hero, content and rights",
+      "evidence": "First-screen screenshots reviewed, not complete owner acceptance",
+      "required": true
+    },
+    {
+      "id": "ACCESSIBILITY",
+      "priority": "P1",
+      "status": "NOT TESTED",
+      "owner": "website",
+      "criterion": "Full WCAG 2.2 AA, Safari, screen reader, zoom and keyboard manual review",
+      "evidence": "Targeted automated checks passed; no certification",
+      "required": true
+    },
+    {
+      "id": "RELEASE_APPROVAL",
+      "priority": "P0",
+      "status": "NOT TESTED",
+      "owner": "owner",
+      "criterion": "Explicit approval for exact candidate and production traffic change",
+      "evidence": "No authorization for production",
+      "required": true
+    },
+    {
+      "id": "ONLINE_PAYMENT",
+      "priority": "P0",
+      "status": "N/A",
+      "owner": "owner",
+      "criterion": "Website stage 1 excludes online payment",
+      "evidence": "Behavioral Design OS 5.0, website architecture",
+      "required": false
+    },
+    {
+      "id": "FIELD_CWV",
+      "priority": "P2",
+      "status": "NOT TESTED",
+      "owner": "website",
+      "criterion": "Measure real user performance after approved launch",
+      "evidence": "Lab metrics only",
+      "required": false
+    },
+    {
+      "id": "NEW_ANALYTICS",
+      "priority": "P2",
+      "status": "NOT TESTED",
+      "owner": "automation + website",
+      "criterion": "Server ingestion for new commercial event contract",
+      "evidence": "Client pilot only; not required for initial launch",
+      "required": false
+    }
+  ]
+}
