@@ -236,3 +236,15 @@ test("Product clarity: password visibility, questionnaire progress and condition
  await page.getByRole("button",{name:"Регистрация",exact:true}).click();await expect(page.getByRole("progressbar",{name:"Прогресс анкеты"})).toHaveAttribute("value","1");await page.getByRole("textbox").fill("Тест");await page.getByRole("button",{name:"Далее",exact:true}).click();await expect(page.getByRole("progressbar",{name:"Прогресс анкеты"})).toHaveAttribute("value","2");
  await page.goto("/courses/programs/custom/");await page.getByRole("button",{name:"Добавить в корзину: Создание контента"}).click();await page.getByRole("button",{name:"Открыть корзину",exact:true}).click();const cart=page.getByRole("dialog",{name:"Корзина"});await expect(cart.getByRole("progressbar",{name:"Курсы для своей программы"})).toHaveAttribute("aria-valuenow","1");await expect(cart.getByText(/Возможная экономия/)).toBeVisible();await expect(cart.getByRole("button",{name:"Сформировать программу"})).toBeDisabled();await expect(cart.locator('[data-attention="V2"]')).toHaveCount(1);await expect(cart.getByRole("link",{name:"Продолжить выбор"})).toHaveAttribute("data-attention","V2");await page.screenshot({path:info.outputPath("cart-390.png")});
 });
+
+test("Material realism and distinct brand arcs are decorative and respect motion preference",async({page},info)=>{
+ await page.setViewportSize({width:1440,height:900});await page.emulateMedia({reducedMotion:"no-preference"});await page.goto("/courses/");
+ const header=page.locator('[data-material="glass"]');await expect(header).toBeVisible();
+ await header.hover({position:{x:200,y:12}});await expect(header).toHaveAttribute("data-light-tracking","true");
+ await page.mouse.move(300,250);await expect(header).not.toHaveAttribute("data-light-tracking","true");
+ const arcs=page.locator('[data-brand-signature="intelligence-arc"]');await expect(arcs).toHaveCount(3);
+ const xs=await arcs.evaluateAll(nodes=>nodes.map(n=>n.querySelector("circle")?.getAttribute("cx")));
+ expect(xs).toEqual(["16","84","50"]);for(const arc of await arcs.all()){await expect(arc).toHaveAttribute("aria-hidden","true");await expect(arc).toHaveCSS("pointer-events","none");}
+ await page.emulateMedia({reducedMotion:"reduce"});await header.hover({position:{x:200,y:12}});await expect(header).not.toHaveAttribute("data-light-tracking","true");
+ await page.screenshot({path:info.outputPath("material-courses-1440.png"),fullPage:true});
+});

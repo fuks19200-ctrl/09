@@ -3,7 +3,7 @@
 .identity{position:relative;width:100%;padding-bottom:var(--space-24);min-width:0;border-bottom:1px solid currentColor;}
 .label{font-size:var(--type-caption);font-weight:var(--weight-semibold);line-height:1.5;display:block;margin-bottom:var(--space-16);}
 .identity h2{position:relative;z-index:1;font-size:clamp(1.65rem,3vw,3rem);line-height:1.12;overflow-wrap:anywhere;}
-.arc{width:64px;height:30px;display:block;margin-top:var(--space-16);opacity:.7;}
+.identity [data-brand-signature]{margin-top:var(--space-16);}
 .facts{display:grid;grid-template-rows:minmax(7em,auto) minmax(6em,auto) auto;gap:var(--space-16);width:100%;margin:0;flex:1;}
 .facts div{min-width:0;display:grid;align-content:start;gap:var(--space-8);}
 .facts dt{font-size:var(--type-caption);font-weight:var(--weight-semibold);line-height:1.4;}

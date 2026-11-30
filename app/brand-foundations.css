@@ -13,6 +13,8 @@
  --material-porcelain:var(--multum-paper);--material-carbon:var(--multum-ink);--material-botanical:var(--multum-sage);
  --glass-bg:rgb(255 255 255 / .94);--glass-border:rgb(24 27 25 / .22);--glass-blur:16px;
  --shadow-soft:0 8px 30px rgb(0 0 0 / .08);
+ --optical-edge:inset 0 1px 0 rgb(255 255 255 / .86),0 1px 0 rgb(24 27 25 / .12);
+ --material-titanium:#D9DDD9;--material-highlight:rgb(255 255 255 / .45);--light-radius:128px;
  --cog-reading-measure:60ch;--cog-reading-size:1.125rem;--cog-reading-leading:1.7;
  --cog-group-gap:2rem;--cog-related-gap:.75rem;--cog-touch-target:48px;
  --cog-focus-bg:var(--color-bg);--cog-focus-ink:var(--color-text);--cog-focus-accent:var(--color-action);--cog-focus-ring:var(--color-focus);

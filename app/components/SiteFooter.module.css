@@ -6,3 +6,6 @@
 .links,.contact{display:grid;align-content:start;gap:var(--space-8);font-size:var(--type-small);}
 .links a,.contact a{display:flex;align-items:center;min-height:48px;}
 @media(max-width:767px){.grid{grid-template-columns:1fr;gap:var(--space-32);}.footer{padding-top:var(--space-48);}.links{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* Carbon surface with a restrained optical separation; no noise texture on text. */
+.footer{border-top:1px solid var(--multum-forest);}

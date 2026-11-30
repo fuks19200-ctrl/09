@@ -1,14 +1,24 @@
 "use client";
-import { useEffect,useState } from "react";
+import { useEffect,useState,useRef } from "react";
 import { AccountNavButton } from "./Account";
 import SiteSearch from "./SiteSearch";
 import styles from "./EditorialHome.module.css";
 type Active="home"|"about"|"courses"|"portfolio"|"services"|"faq"|"account";
 export default function SiteNav({active,directionBack=false,editorial=false}:{active:Active;directionBack?:boolean;editorial?:boolean}){
  const [open,setOpen]=useState(false);
+ const headerRef=useRef<HTMLElement>(null);
+ useEffect(()=>{
+  const node=headerRef.current;if(!node)return;
+  const enabled=window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  let frame=0;
+  const reset=()=>{cancelAnimationFrame(frame);node.removeAttribute("data-light-tracking");node.style.removeProperty("--light-x");};
+  const move=(e:PointerEvent)=>{if(!enabled.matches||e.pointerType!=="mouse")return;const x=e.clientX;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const r=node.getBoundingClientRect();node.style.setProperty("--light-x",Math.max(0,Math.min(r.width,x-r.left))+"px");node.setAttribute("data-light-tracking","true");});};
+  node.addEventListener("pointermove",move,{passive:true});node.addEventListener("pointerleave",reset);enabled.addEventListener("change",reset);
+  return()=>{reset();node.removeEventListener("pointermove",move);node.removeEventListener("pointerleave",reset);enabled.removeEventListener("change",reset);};
+ },[editorial]);
  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setOpen(false);};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[]);
  const links=[["home","Home","/"],["about","About us","/about/"],["courses","Courses","/courses/"],["portfolio","Portfolio","/portfolio/"],["services","Services","/services/"]] as const;
- if(editorial)return <header className={styles.navHeader} data-attention="V4" data-menu-open={open?"true":"false"}>
+ if(editorial)return <header ref={headerRef} className={styles.navHeader} data-material="glass" data-attention="V4" data-menu-open={open?"true":"false"}>
    <a className={styles.navBrand} href="/" aria-label="MULTUM AI — главная">MULTUM <span>AI</span></a>
    <button className={styles.navToggle} type="button" aria-label={open?"Закрыть меню":"Открыть меню"} aria-expanded={open} aria-controls="editorial-site-nav" onClick={()=>setOpen(v=>!v)}>{open?"Закрыть":"Меню"}</button>
    <nav id="editorial-site-nav" className={styles.navLinks} aria-label="Основная навигация" onClick={()=>setOpen(false)}>
