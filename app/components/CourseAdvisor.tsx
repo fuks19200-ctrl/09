@@ -4,6 +4,7 @@ import styles from "./EditorialHome.module.css";
 import {courses,directions,programs,contact,parseCoursePrice} from "../data/courses";
 import {learningExamples} from "../data/learning-examples";
 import {recordEvent} from "./FunnelConsent";
+import {commercialEvent} from "../data/commercial-events";
 
 const goals=[
  {label:"Освоить ИИ с нуля",ids:[]},
@@ -44,21 +45,21 @@ export default function CourseAdvisor(){
  const [answers,setAnswers]=useState<Answers>(empty),[result,setResult]=useState<Answers|null>(null);
  const valid=answers.goal>=0&&answers.level>=0&&answers.role>=0&&answers.time>=0;
  const matches=result?rank(result):[],primary=matches[0],alternatives=matches.slice(1,4);
- function choose(key:"goal"|"level"|"role"|"time"|"budget",value:number){setAnswers(a=>({...a,[key]:value}));setResult(null);recordEvent("assistant_open");}
- function submit(e:FormEvent){e.preventDefault();if(!valid)return;setResult({...answers,interests:[...answers.interests]});recordEvent("assistant_match");}
+ function choose(key:"goal"|"level"|"role"|"time"|"budget",value:number){setAnswers(a=>({...a,[key]:value}));setResult(null);recordEvent("assistant_open");commercialEvent("advisor_started",{onceKey:"advisor"});}
+ function submit(e:FormEvent){e.preventDefault();if(!valid)return;setResult({...answers,interests:[...answers.interests]});recordEvent("assistant_match");commercialEvent("advisor_completed",{properties:{outcome:rank(answers).length?"match":"no_match"}});}
  const group=(legend:string,key:"goal"|"level"|"role"|"time"|"budget",items:string[])=> <fieldset><legend>{legend}</legend><div className={styles.options}>{items.map((label,i)=><button key={label} type="button" aria-pressed={answers[key]===i} onClick={()=>choose(key,i)}>{label}</button>)}</div></fieldset>;
  return <section className={styles.section+" "+styles.advisor} id="advisor" aria-labelledby="advisor-title">
  <form className={styles.copy} onSubmit={submit}><span className={styles.eyebrow}>Подбор обучения</span><h1 className={styles.title} id="advisor-title">С чего начать?</h1><p>Ответьте на несколько вопросов. Подбор работает по действующему каталогу, без регистрации и передачи ответов.</p>
  {group("01 / Цель","goal",goals.map(g=>g.label))}
  {group("02 / Ваш опыт","level",levels)}
  {group("03 / Сфера деятельности","role",roles.map(r=>r.label))}
- <fieldset><legend>04 / Интересные направления (необязательно)</legend><div className={styles.options}>{directions.map(d=><button key={d.slug} type="button" aria-pressed={answers.interests.includes(d.slug)} onClick={()=>{setAnswers(a=>({...a,interests:a.interests.includes(d.slug)?a.interests.filter(x=>x!==d.slug):[...a.interests,d.slug]}));setResult(null);recordEvent("assistant_open");}}>{d.name}</button>)}</div></fieldset>
+ <fieldset><legend>04 / Интересные направления (необязательно)</legend><div className={styles.options}>{directions.map(d=><button key={d.slug} type="button" aria-pressed={answers.interests.includes(d.slug)} onClick={()=>{setAnswers(a=>({...a,interests:a.interests.includes(d.slug)?a.interests.filter(x=>x!==d.slug):[...a.interests,d.slug]}));setResult(null);recordEvent("assistant_open");commercialEvent("advisor_started",{onceKey:"advisor"});}}>{d.name}</button>)}</div></fieldset>
  {group("05 / Время на обучение","time",times)}
  {group("06 / Бюджет (необязательно)","budget",budgets.map(b=>b.label))}
  <div className={styles.advisorActions}><button type="submit" className={styles.primary} data-attention="V2" disabled={!valid}>Показать рекомендации</button><button type="button" className={styles.secondary} onClick={()=>{setAnswers({...empty,interests:[]});setResult(null);}}>Сбросить ответы</button></div></form>
  <div className={styles.advisorResult} aria-live="polite" aria-label="Результат подбора"><span className={styles.eyebrow}>Ваш маршрут</span>
- {!result?<p>Выберите цель, опыт, сферу и доступное время, чтобы получить объяснимую рекомендацию.</p>:<><h2 className={styles.title}>Рекомендация</h2>{primary?<><article className={styles.advisorCard}><h3>{primary.name}</h3><p>{primary.description}</p><strong className={styles.price}>{money(primary.price)}</strong><p><b>Почему этот вариант:</b> {primary.reason}</p>{learningExamples[primary.id]&&<p><b>Пример задачи:</b> {learningExamples[primary.id].task}</p>}<p><b>Что уточнить:</b> точный состав, входные требования, расписание, необходимые подписки и поддержку.</p><a href={primary.href} className={styles.primary} data-attention="V2" onClick={()=>recordEvent("recommendation_click")}>Подробнее: {primary.name}</a></article>
- {alternatives.length>0&&<><h3>Альтернативы</h3><div className={styles.matches}>{alternatives.map(m=><a key={m.id} href={m.href} onClick={()=>recordEvent("recommendation_click")}><div><b>{m.name}</b><small>{m.reason}</small></div><span>{money(m.price)} ↗</span></a>)}</div></>}</>:<p>В каталоге нет подходящего варианта по выбранным условиям. Измените интересы или бюджет, либо обсудите маршрут с командой.</p>}
+ {!result?<p>Выберите цель, опыт, сферу и доступное время, чтобы получить объяснимую рекомендацию.</p>:<><h2 className={styles.title}>Рекомендация</h2>{primary?<><article className={styles.advisorCard}><h3>{primary.name}</h3><p>{primary.description}</p><strong className={styles.price}>{money(primary.price)}</strong><p><b>Почему этот вариант:</b> {primary.reason}</p>{learningExamples[primary.id]&&<p><b>Пример задачи:</b> {learningExamples[primary.id].task}</p>}<p><b>Что уточнить:</b> точный состав, входные требования, расписание, необходимые подписки и поддержку.</p><a href={primary.href} className={styles.primary} data-attention="V2" onClick={()=>{recordEvent("recommendation_click");commercialEvent("select_item",{productId:primary.id});}}>Подробнее: {primary.name}</a></article>
+ {alternatives.length>0&&<><h3>Альтернативы</h3><div className={styles.matches}>{alternatives.map(m=><a key={m.id} href={m.href} onClick={()=>{recordEvent("recommendation_click");commercialEvent("select_item",{productId:m.id});}}><div><b>{m.name}</b><small>{m.reason}</small></div><span>{money(m.price)} ↗</span></a>)}</div></>}</>:<p>В каталоге нет подходящего варианта по выбранным условиям. Измените интересы или бюджет, либо обсудите маршрут с командой.</p>}
  <p><b>Ваше время:</b> {times[result.time]}. {result.time===0?"Начните с одного направления и уточните реальную учебную нагрузку.":"Согласуйте график и нагрузку до записи."}</p><p>Стоимость указана по каталогу без автоматических доплат; возможные дополнительные расходы уточняются до заявки.</p></>}
  <a className={styles.secondary} href={contact}>Обсудить подбор с командой ↗</a><small className={styles.note}>Рекомендация по правилам каталога, не диагностика и не гарантия результата. Ответы не сохраняются. При отдельном согласии аналитика учитывает только факт действия.</small></div></section>;
 }

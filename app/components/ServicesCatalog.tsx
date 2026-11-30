@@ -9,6 +9,7 @@ import { serviceGroups } from "../data/services";
 import ProjectLab from "./ProjectLab";
 import type { ProjectDraft } from "./ProjectLab";
 import {recordEvent,readOrderAttribution} from "./FunnelConsent";
+import {commercialEvent} from "../data/commercial-events";
 import { serviceExamples } from "../data/service-examples";
 const rub=(price:number)=>new Intl.NumberFormat("ru-RU").format(price)+" ₽";
 type Group=(typeof serviceGroups)[number];
@@ -36,7 +37,7 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
    const response=await fetch("https://ohroslgdnpxtupwyqfed.supabase.co/functions/v1/submit-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...submittedPayload.current,attribution:readOrderAttribution()}),signal:AbortSignal.timeout(30000)});
    const result=await response.json();
    if(!response.ok||!result.ok||!result.number)throw new Error(typeof result.error==="string"?result.error:"Не удалось отправить заявку.");
-   setReceiptNumber(String(result.number));setMessage("Ваша заявка №"+result.number+" принята. Мы свяжемся с вами для согласования стоимости и сроков.");setState("success");recordEvent("order_confirmed");
+   setReceiptNumber(String(result.number));setMessage("Ваша заявка №"+result.number+" принята. Мы свяжемся с вами для согласования стоимости и сроков.");setState("success");recordEvent("order_confirmed");commercialEvent("application_response_confirmed",{properties:{kind:"service"},onceKey:String(requestId.current)});
   }catch(error){setMessage(error instanceof Error&&error.name!=="TimeoutError"&&error.name!=="TypeError"?error.message:"Не удалось подтвердить отправку. Попробуйте ещё раз.");setState("error");}
   finally{busy.current=false;}
  }
@@ -88,8 +89,8 @@ export default function ServicesCatalog({initialCategory="landing"}:{initialCate
  const items=serviceGroups.flatMap(group=>group.items.map(item=>({...item,group:group.title,id:group.id+"-"+item.name,category:group.id}))).filter(item=>(category==="all"||item.category===category)&&(!normal||(item.name+" "+item.scope+" "+item.group).toLocaleLowerCase("ru").includes(normal))).sort((a,b)=>sort==="asc"?a.price-b.price:b.price-a.price);
  useEffect(()=>{const sync=()=>{setCategory(initialCategory==="landing"?readCategory():initialCategory);setQuery("");setLimit(8);};setCategory(initialCategory==="landing"?readCategory():initialCategory);setQuery(new URLSearchParams(window.location.search).get("q")||"");window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync);},[initialCategory]);
  useEffect(()=>{const frame=requestAnimationFrame(()=>{if(initialCategory==="landing"&&category!=="landing")window.scrollTo({top:0,behavior:"auto"});else if(initialCategory==="landing"&&["#service-directions","#project-lab"].includes(window.location.hash))document.getElementById(window.location.hash.slice(1))?.scrollIntoView({block:"start",behavior:"auto"});});return()=>cancelAnimationFrame(frame);},[category,initialCategory]);
- function open(item:Item,button:HTMLButtonElement,prefill?:ProjectDraft){recordEvent("order_open");setDraft(prefill);opener.current=button;setRequestGroup(undefined);setSelected(item);setRequestOpen(true);}
- function openRequest(button:HTMLButtonElement,groupId?:string){recordEvent("order_open");setDraft(undefined);opener.current=button;setSelected(null);setRequestGroup(groupId);setRequestOpen(true);}
+ function open(item:Item,button:HTMLButtonElement,prefill?:ProjectDraft){recordEvent("order_open");commercialEvent("application_started",{properties:{kind:"service"}});setDraft(prefill);opener.current=button;setRequestGroup(undefined);setSelected(item);setRequestOpen(true);}
+ function openRequest(button:HTMLButtonElement,groupId?:string){recordEvent("order_open");commercialEvent("application_started",{properties:{kind:"service"}});setDraft(undefined);opener.current=button;setSelected(null);setRequestGroup(groupId);setRequestOpen(true);}
  useEffect(()=>{if(requestOpen&&dialog.current&&!dialog.current.open)dialog.current.showModal();},[requestOpen]);
  return <div className={styles.serviceRoot}>
  {category==="landing"?<>

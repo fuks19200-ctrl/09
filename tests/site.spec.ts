@@ -418,3 +418,18 @@ test("First Success practice opens from a course, requires a draft and supports 
  await page.reload();await expect(practice.getByLabel("Ваша самостоятельная попытка")).toHaveValue("");
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+
+test("commercial event pilot respects consent, allowlists fields and does not send the new schema",async({page})=>{
+ const legacy:any[]=[];
+ await page.route("**/functions/v1/multum-funnel",async route=>{if(route.request().method()==="OPTIONS"){await route.fulfill({status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"POST, OPTIONS","access-control-allow-headers":"content-type"}});return;}legacy.push(route.request().postDataJSON());await route.fulfill({status:200,headers:{"access-control-allow-origin":"*"},body:"{}"});});
+ await page.addInitScript(()=>{const w=window as any;w.qaCommercial=[];window.addEventListener("multum:commercial-event",e=>w.qaCommercial.push((e as CustomEvent).detail));});
+ await page.goto("/courses/programs/basis/");await expect(page.getByRole("button",{name:"Добавить в корзину: BASIC"})).toBeEnabled();expect(await page.evaluate(()=> (window as any).qaCommercial)).toEqual([]);
+ await page.getByRole("button",{name:"Настройки аналитики"}).click();await page.getByRole("button",{name:"Разрешить",exact:true}).click();
+ await page.getByRole("button",{name:"Добавить в корзину: BASIC"}).click();
+ const events=await page.evaluate(()=> (window as any).qaCommercial);expect(events.map((e:any)=>e.event_name)).toEqual(["page_view","view_item","add_to_cart"]);
+ expect(events[2].product_id).toBe("basis");expect(events[2].properties).toEqual({mode:"regular"});expect(events[2].schema_version).toBe(1);expect(events[2].event_id).toMatch(/^[a-f0-9-]{36}$/);expect(new Set(events.map((e:any)=>e.event_id)).size).toBe(3);expect(new Set(events.map((e:any)=>e.session_id)).size).toBe(1);
+ expect(events.every((e:any)=>e.campaign_id===null&&e.source==="website")).toBeTruthy();
+ await expect.poll(()=>legacy.length).toBeGreaterThan(0);expect(legacy.every(e=>Object.keys(e).join(",")==="event")).toBeTruthy();
+ await page.getByRole("button",{name:"Настройки аналитики"}).click();await page.getByRole("button",{name:"Не разрешать",exact:true}).click();expect(await page.evaluate(()=>sessionStorage.getItem("multum_commercial_session_v1"))).toBeNull();
+});

@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./EditorialAccount.module.css";
+import {commercialEvent} from "../data/commercial-events";
 import TrainingApplication,{type TrainingApplicationSnapshot} from "./TrainingApplication";
 import { courses, programs, creativeBundle, customProgramMin, customProgramDiscount, parseCoursePrice, customCoursePrice, contact } from "../data/courses";
 
@@ -77,6 +78,7 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
   function add(id: string) {
     const item = catalogue.find((entry) => entry.id === id);
     if (!ready || !item) return;
+    if ((mode==="custom"?customIds:regularIds).includes(id)||(mode==="regular"&&regularIds.includes(creativeBundle.theme)&&coveredByCreative(id)))return;
     if (mode === "custom") {
       if (!eligible.has(id)) return;
       setCustomIds((previous) => previous.includes(id) ? previous : [...previous, id]);
@@ -85,6 +87,7 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
       setRegularIds((previous) => normalizeIds(previous.includes(id) ? previous : [...previous, id]));
     }
     setAnnouncement(item.name + " — добавлено в корзину");
+    commercialEvent("add_to_cart",{productId:id,properties:{mode}});
   }
   function remove(id: string) {
     if (mode === "custom") {
@@ -101,7 +104,7 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
   const total = items.reduce((sum, item) => sum + (custom ? customCoursePrice(item.price) : item.price), 0);
   const remaining = Math.max(0, customProgramMin - customIds.length);
   const canConfirm = custom && remaining === 0;
-  function startApplication(){if(!items.length||(custom&&!canConfirm))return;setApplication({mode,items:items.map(item=>({...item,price:custom?customCoursePrice(item.price):item.price})),total});}
+  function startApplication(){if(!items.length||(custom&&!canConfirm))return;commercialEvent("application_started",{properties:{kind:"training",mode}});setApplication({mode,items:items.map(item=>({...item,price:custom?customCoursePrice(item.price):item.price})),total});}
 
   return (
     <CartContext.Provider value={{ ids, regularIds, customIds, mode, ready, add, open, setMode: switchMode }}>

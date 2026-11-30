@@ -1,7 +1,8 @@
 "use client";
 import {useEffect,useState,useRef} from "react";
 import styles from "./FunnelConsent.module.css";
-const KEY="multum_metrics_consent_v1";
+import {METRICS_CONSENT_KEY,clearCommercialSession,recordCommercialPage} from "../data/commercial-events";
+const KEY=METRICS_CONSENT_KEY;
 type EventName="page_home"|"page_courses"|"page_services"|"page_portfolio"|"page_about"|"builder_view"|"estimate_ready"|"assistant_open"|"assistant_match"|"demo_complete"|"recommendation_click"|"order_open"|"order_confirmed";
 
 const ATTR_KEY="multum_order_attribution_consent_v1";
@@ -31,16 +32,17 @@ export function recordEvent(event:EventName){
  }catch{}
 }
 function pageEvent(){
+ recordCommercialPage();
  const path=location.pathname;
  const event=path.startsWith("/services")?"page_services":path.startsWith("/portfolio")?"page_portfolio":path.startsWith("/courses")?"page_courses":path.startsWith("/about")?"page_about":"page_home";
- recordEvent(event);
+ if(!path.startsWith("/lab")&&!path.startsWith("/account")&&!path.startsWith("/faq"))recordEvent(event);
 }
 export default function FunnelConsent(){
  const [choice,setChoice]=useState("unknown");
  const [attributionChoice,setAttributionChoice]=useState("unset");
  const dialog=useRef<HTMLDialogElement>(null);
- useEffect(()=>{try{setChoice(localStorage.getItem(KEY)||"unset");setAttributionChoice(localStorage.getItem(ATTR_KEY)||"unset");captureAttribution();pageEvent();}catch{setChoice("unset");}},[]);
- function choose(value:string){try{localStorage.setItem(KEY,value);}catch{}setChoice(value);dialog.current?.close();if(value==="yes")pageEvent();}
+ useEffect(()=>{try{setChoice(localStorage.getItem(KEY)||"unset");setAttributionChoice(localStorage.getItem(ATTR_KEY)||"unset");captureAttribution();if(localStorage.getItem(KEY)!=="yes")clearCommercialSession();pageEvent();}catch{setChoice("unset");}},[]);
+ function choose(value:string){try{localStorage.setItem(KEY,value);}catch{}setChoice(value);dialog.current?.close();if(value==="yes")pageEvent();else clearCommercialSession();}
  function chooseAttribution(value:string){try{localStorage.setItem(ATTR_KEY,value);if(value==="yes")captureAttribution();else sessionStorage.removeItem(ATTR_SESSION);}catch{}setAttributionChoice(value);}
  return <aside className={styles.privacy} aria-label="Конфиденциальность">
  <button className={styles.trigger} type="button" onClick={()=>dialog.current?.showModal()} aria-label="Настройки аналитики">Конфиденциальность</button>
