@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type FormEvent } from "react";
 import {usePathname} from "next/navigation";
+import styles from "./EditorialAccount.module.css";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { createAccountClient, canSignUpWithoutConfirmation } from "../data/account-client";
 import { questions, sanitizeAnswers, recommendations, answerText, optionLabel, type Answers } from "../data/account-questions";
@@ -15,21 +16,21 @@ const money=(v:number)=>new Intl.NumberFormat("ru-RU").format(v)+" ₽";
 const catalogue=[...programs,...courses,{...creativeBundle,description:"Создание контента, Дизайн и брендинг и Видео и анимация"}];
 function CartSummary({close}:{close:()=>void}) {
   const cart=useCart();
-  return <div className="account-basket">
+  return <div className={styles["account-basket"]}>
     {(["regular","custom"] as const).map(mode=>{
       const ids=mode==="regular"?cart.regularIds:cart.customIds;
       const items=catalogue.filter(x=>ids.includes(x.theme));
       if(!items.length)return null;
       const total=items.reduce((s,x)=>s+(mode==="custom"?customCoursePrice(parseCoursePrice(x.price)):parseCoursePrice(x.price)),0);
-      return <div key={mode} className="account-basket-group"><h4>{mode==="custom"?"Своя программа":"Обычная покупка"}</h4>
-        {items.map(x=><div className="account-line" key={x.theme}><div><strong>{x.name}</strong><p>{x.description}</p></div><span>{money(mode==="custom"?customCoursePrice(parseCoursePrice(x.price)):parseCoursePrice(x.price))}</span></div>)}
-        <div className="account-line"><strong>{mode==="custom"&&ids.length<customProgramMin?"Предварительно":"Итого"}</strong><strong>{money(total)}</strong></div>
-        {mode==="custom"&&ids.length<customProgramMin&&<p className="account-muted">Для оформления выберите ещё {customProgramMin-ids.length} курс(а).</p>}
+      return <div key={mode} className={styles["account-basket-group"]}><h4>{mode==="custom"?"Своя программа":"Обычная покупка"}</h4>
+        {items.map(x=><div className={styles["account-line"]} key={x.theme}><div><strong>{x.name}</strong><p>{x.description}</p></div><span>{money(mode==="custom"?customCoursePrice(parseCoursePrice(x.price)):parseCoursePrice(x.price))}</span></div>)}
+        <div className={styles["account-line"]}><strong>{mode==="custom"&&ids.length<customProgramMin?"Предварительно":"Итого"}</strong><strong>{money(total)}</strong></div>
+        {mode==="custom"&&ids.length<customProgramMin&&<p className={styles["account-muted"]}>Для оформления выберите ещё {customProgramMin-ids.length} курс(а).</p>}
       </div>;
     })}
-    {!cart.regularIds.length&&!cart.customIds.length&&<p className="account-muted">Корзина пока пуста.</p>}
-    <button className="account-secondary" data-glass="white" type="button" onClick={()=>{close();cart.open();}}>Открыть корзину</button>
-    <a className="account-link" href="/courses/">Все направления</a>
+    {!cart.regularIds.length&&!cart.customIds.length&&<p className={styles["account-muted"]}>Корзина пока пуста.</p>}
+    <button className={styles["account-secondary"]} type="button" onClick={()=>{close();cart.open();}}>Открыть корзину</button>
+    <a className={styles["account-link"]} href="/courses/">Все направления</a>
   </div>;
 }
 export function AccountProvider({children}:{children:ReactNode}) {
@@ -139,49 +140,49 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const displayProfile=screen==="preview"?sanitizeAnswers(answers):profile;
   const recs=recommendations(displayProfile);
   const name=[answerText(displayProfile,"firstName"),answerText(displayProfile,"lastName")].filter(Boolean).join(" ");
-  const panel=(      <div className="account-panel">
-        <div className="account-header"><span className="account-wordmark">MULTUM <em>AI</em></span>{!standalone&&<button type="button" onClick={close} className="account-close" data-glass="white" aria-label="Закрыть">×</button>}</div>
-        <div className="account-body" ref={accountBody}>
-        {isQuestion?<><div className="account-step"><span>Ваш профиль</span><span>{step+1} / {questions.length}</span></div><progress max={questions.length} value={step+1}/><h2 id="account-title">{current.title}</h2>
-          {current.hint&&<p className="account-muted">{current.hint}</p>}
-          {current.kind==="choice"||current.kind==="multiple"?<div className="account-choices">{current.options?.map(option=>{
+  const panel=(      <div className={styles["account-panel"]} data-profile={isProfile?"true":"false"}>
+        <div className={styles["account-header"]}><span className={styles["account-wordmark"]}>MULTUM <em>AI</em></span>{!standalone&&<button type="button" onClick={close} className={styles["account-close"]} aria-label="Закрыть">×</button>}</div>
+        <div className={styles["account-body"]} ref={accountBody}>
+        {isQuestion?<><div className={styles["account-step"]}><span>Ваш профиль</span><span>{step+1} / {questions.length}</span></div><progress max={questions.length} value={step+1}/><h2 id="account-title">{current.title}</h2>
+          {current.hint&&<p className={styles["account-muted"]}>{current.hint}</p>}
+          {current.kind==="choice"||current.kind==="multiple"?<div className={styles["account-choices"]}>{current.options?.map(option=>{
             const selected=Array.isArray(value)?value.includes(option):value===option;
             return <button key={option} type="button" aria-pressed={selected} onClick={()=>update(current.kind==="multiple"?(Array.isArray(value)?selected?value.filter(x=>x!==option):[...value,option]:[option]):option)}>{optionLabel(option)}<span aria-hidden="true">{selected?"✓":""}</span></button>;
-          })}</div>:<label className="account-field"><span>{current.kind==="number"?"Возраст":"Ваш ответ"}</span><input key={current.key} type={current.kind==="number"?"number":"text"} min={current.kind==="number"?1:undefined} max={current.kind==="number"?120:undefined} maxLength={current.key==="firstName"||current.key==="lastName"?80:500} value={typeof value==="string"?value:""} onChange={e=>update(e.target.value)} placeholder={current.hint||"Введите ответ"}/></label>}
-          <div className="account-controls"><button type="button" className="account-secondary" data-glass="white" disabled={busy} onClick={()=>step>0?(setStep(step-1),setNotice("")):change(editing?"account":"login")}>Назад</button><button type="button" className="account-primary" data-glass="orange" disabled={busy||!(Array.isArray(value)?value.length:typeof value==="string"&&value.trim())} onClick={()=>void advance()}>{step===questions.length-1?"Готово":"Далее"}</button></div>
-        </>:isProfile?<><p className="account-eyebrow">{screen==="preview"?"Предпросмотр анкеты":"Личный кабинет"}</p><h2 id="account-title">{name||"Ваш профиль"}</h2>{screen==="preview"?<p className="account-muted">Это предварительный профиль, аккаунт ещё не создан.</p>:<p className="account-muted">{user?.email}</p>}
-          {screen==="account"&&<nav className="account-profile-tabs" aria-label="Разделы личного кабинета">
-            {([{id:"profile",label:"Профиль"},{id:"recommendations",label:"Рекомендации"},{id:"purchases",label:"Мои покупки"},{id:"basket",label:"Корзина"}] as const).map(tab=><button key={tab.id} type="button" data-glass={accountTab===tab.id?"orange":"white"} aria-pressed={accountTab===tab.id} onClick={()=>setAccountTab(tab.id)}>{tab.label}</button>)}
+          })}</div>:<label className={styles["account-field"]}><span>{current.kind==="number"?"Возраст":"Ваш ответ"}</span><input key={current.key} type={current.kind==="number"?"number":"text"} min={current.kind==="number"?1:undefined} max={current.kind==="number"?120:undefined} maxLength={current.key==="firstName"||current.key==="lastName"?80:500} value={typeof value==="string"?value:""} onChange={e=>update(e.target.value)} placeholder={current.hint||"Введите ответ"}/></label>}
+          <div className={styles["account-controls"]}><button type="button" className={styles["account-secondary"]} disabled={busy} onClick={()=>step>0?(setStep(step-1),setNotice("")):change(editing?"account":"login")}>Назад</button><button type="button" className={styles["account-primary"]} disabled={busy||!(Array.isArray(value)?value.length:typeof value==="string"&&value.trim())} onClick={()=>void advance()}>{step===questions.length-1?"Готово":"Далее"}</button></div>
+        </>:isProfile?<><p className={styles["account-eyebrow"]}>{screen==="preview"?"Предпросмотр анкеты":"Личный кабинет"}</p><h2 id="account-title">{name||"Ваш профиль"}</h2>{screen==="preview"?<p className={styles["account-muted"]}>Это предварительный профиль, аккаунт ещё не создан.</p>:<p className={styles["account-muted"]}>{user?.email}</p>}
+          {screen==="account"&&<nav className={styles["account-profile-tabs"]} aria-label="Разделы личного кабинета">
+            {([{id:"profile",label:"Профиль"},{id:"recommendations",label:"Рекомендации"},{id:"purchases",label:"Мои покупки"},{id:"basket",label:"Корзина"}] as const).map(tab=><button key={tab.id} type="button" aria-pressed={accountTab===tab.id} onClick={()=>setAccountTab(tab.id)}>{tab.label}</button>)}
           </nav>}
-          {(screen==="preview"||accountTab==="profile")&&<div className="account-profile-content">
-          <div className="account-profile-grid">{[["Уровень","level"],["Сфера","work"],["Цель","goal"],["Желаемый доход","income"],["Интересы","interests"],["Что мешает","barrier"]].map(([label,key])=>answerText(displayProfile,key)?<div key={key}><small>{label}</small><p>{answerText(displayProfile,key)}</p></div>:null)}</div>
-          <button type="button" className="account-secondary" data-glass="white" onClick={()=>{if(screen==="preview"){setStep(0);change("questions");}else begin(true);}}>Изменить ответы</button>
-          {screen==="account"&&<button className="account-signout account-link" type="button" disabled={busy} onClick={()=>void signOut()}>Выйти из аккаунта</button>}
+          {(screen==="preview"||accountTab==="profile")&&<div className={styles["account-profile-content"]}>
+          <div className={styles["account-profile-grid"]}>{[["Уровень","level"],["Сфера","work"],["Цель","goal"],["Желаемый доход","income"],["Интересы","interests"],["Что мешает","barrier"]].map(([label,key])=>answerText(displayProfile,key)?<div key={key}><small>{label}</small><p>{answerText(displayProfile,key)}</p></div>:null)}</div>
+          <button type="button" className={styles["account-secondary"]} onClick={()=>{if(screen==="preview"){setStep(0);change("questions");}else begin(true);}}>Изменить ответы</button>
+          {screen==="account"&&<button className={styles["account-signout"]+" "+styles["account-link"]} type="button" disabled={busy} onClick={()=>void signOut()}>Выйти из аккаунта</button>}
           </div>}
-          {(screen==="preview"||accountTab==="recommendations")&&<section className="account-section"><h3>Рекомендуем вам</h3><p className="account-muted">Подбор по вашим интересам, уровню и задачам. Доход не гарантируется.</p>
-            {recs.map(r=><a className="account-recommendation" key={r.id} href={r.href}><div><strong>{r.name}</strong><p>{r.reason}</p></div><span>{r.price} →</span></a>)}
+          {(screen==="preview"||accountTab==="recommendations")&&<section className={styles["account-section"]}><h3>Рекомендуем вам</h3><p className={styles["account-muted"]}>Подбор по вашим интересам, уровню и задачам. Доход не гарантируется.</p>
+            {recs.map(r=><a className={styles["account-recommendation"]} key={r.id} href={r.href}><div><strong>{r.name}</strong><p>{r.reason}</p></div><span>{r.price} →</span></a>)}
           </section>}
-          {screen==="account"&&accountTab==="purchases"&&<section className="account-section"><h3>Купленные продукты</h3>{purchaseStatus==="loading"?<p>Загрузка…</p>:purchaseStatus==="error"?<p className="account-muted">Не удалось загрузить покупки.</p>:!purchases.length?<p className="account-muted">Подтверждённых покупок пока нет.</p>:purchases.map(p=><div className="account-line" key={p.id}><div><strong>{p.product_name}</strong><p>{p.description}</p></div><span>{money(p.amount)}</span></div>)}</section>}
-          {screen==="account"&&accountTab==="basket"&&<section className="account-section"><h3>В корзине</h3><p className="account-muted">Выбранные курсы в этом браузере.</p><CartSummary close={close}/></section>}
-          {screen==="preview"&&<button className="account-primary" data-glass="orange" type="button" onClick={()=>change("signup")}>Продолжить регистрацию</button>}
-        </>:screen==="confirm"?<><h2 id="account-title">Подтвердите почту</h2><p>Откройте письмо со ссылкой для подтверждения. После этого войдите в кабинет.</p><button type="button" className="account-primary" data-glass="orange" onClick={()=>change("login")}>Ко входу</button></>:<>
-          <p className="account-eyebrow">{screen==="signup"?"Завершение регистрации":"Личный кабинет"}</p><h2 id="account-title">{screen==="forgot"?"Восстановление пароля":screen==="reset"?"Новый пароль":screen==="signup"?"Создайте аккаунт":"Вход"}</h2>
-          {!client&&<p className="account-muted">Авторизация пока не подключена. Анкету можно пройти в режиме предварительного просмотра.</p>}
-          <form className="account-form" onSubmit={submit}>
-            {screen!=="reset"&&<label className="account-field"><span>Email</span><input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com"/></label>}
-            {screen!=="forgot"&&<label className="account-field"><span>{screen==="reset"?"Новый пароль":"Пароль"}</span><input type="password" required minLength={screen==="login"?1:8} autoComplete={screen==="login"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)}/></label>}
-            {screen==="signup"&&<p className="account-muted">Ответы сохранятся в вашем профиле после регистрации. Пароль не входит в анкету.</p>}
-            <button className="account-primary" data-glass="orange" type="submit" disabled={busy||!client}>{busy?"Загрузка…":screen==="forgot"?"Отправить ссылку":screen==="reset"?"Сохранить пароль":screen==="signup"?"Зарегистрироваться":"Войти"}</button>
+          {screen==="account"&&accountTab==="purchases"&&<section className={styles["account-section"]}><h3>Купленные продукты</h3>{purchaseStatus==="loading"?<p>Загрузка…</p>:purchaseStatus==="error"?<p className={styles["account-muted"]}>Не удалось загрузить покупки.</p>:!purchases.length?<p className={styles["account-muted"]}>Подтверждённых покупок пока нет.</p>:purchases.map(p=><div className={styles["account-line"]} key={p.id}><div><strong>{p.product_name}</strong><p>{p.description}</p></div><span>{money(p.amount)}</span></div>)}</section>}
+          {screen==="account"&&accountTab==="basket"&&<section className={styles["account-section"]}><h3>В корзине</h3><p className={styles["account-muted"]}>Выбранные курсы в этом браузере.</p><CartSummary close={close}/></section>}
+          {screen==="preview"&&<button className={styles["account-primary"]} type="button" onClick={()=>change("signup")}>Продолжить регистрацию</button>}
+        </>:screen==="confirm"?<><h2 id="account-title">Подтвердите почту</h2><p>Откройте письмо со ссылкой для подтверждения. После этого войдите в кабинет.</p><button type="button" className={styles["account-primary"]} onClick={()=>change("login")}>Ко входу</button></>:<>
+          <p className={styles["account-eyebrow"]}>{screen==="signup"?"Завершение регистрации":"Личный кабинет"}</p><h2 id="account-title">{screen==="forgot"?"Восстановление пароля":screen==="reset"?"Новый пароль":screen==="signup"?"Создайте аккаунт":"Вход"}</h2>
+          {!client&&<p className={styles["account-muted"]}>Авторизация пока не подключена. Анкету можно пройти в режиме предварительного просмотра.</p>}
+          <form className={styles["account-form"]} onSubmit={submit}>
+            {screen!=="reset"&&<label className={styles["account-field"]}><span>Email</span><input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com"/></label>}
+            {screen!=="forgot"&&<label className={styles["account-field"]}><span>{screen==="reset"?"Новый пароль":"Пароль"}</span><input type="password" required minLength={screen==="login"?1:8} autoComplete={screen==="login"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)}/></label>}
+            {screen==="signup"&&<p className={styles["account-muted"]}>Ответы сохранятся в вашем профиле после регистрации. Пароль не входит в анкету.</p>}
+            <button className={styles["account-primary"]} type="submit" disabled={busy||!client}>{busy?"Загрузка…":screen==="forgot"?"Отправить ссылку":screen==="reset"?"Сохранить пароль":screen==="signup"?"Зарегистрироваться":"Войти"}</button>
           </form>
-          {screen==="login"?<div className="account-auth-links"><button type="button" className="account-link" onClick={()=>begin()}>Регистрация</button><button type="button" className="account-link" onClick={()=>change("forgot")}>Забыли пароль?</button></div>:<button type="button" className="account-link" onClick={()=>change(screen==="signup"?"questions":"login")}>Назад</button>}
-          {screen==="signup"&&<button className="account-secondary" data-glass="white" type="button" onClick={()=>change("preview")}>Посмотреть мой профиль и рекомендации</button>}
+          {screen==="login"?<div className={styles["account-auth-links"]}><button type="button" className={styles["account-link"]} onClick={()=>begin()}>Регистрация</button><button type="button" className={styles["account-link"]} onClick={()=>change("forgot")}>Забыли пароль?</button></div>:<button type="button" className={styles["account-link"]} onClick={()=>change(screen==="signup"?"questions":"login")}>Назад</button>}
+          {screen==="signup"&&<button className={styles["account-secondary"]} type="button" onClick={()=>change("preview")}>Посмотреть мой профиль и рекомендации</button>}
         </>}
-        {notice&&<p className="account-notice" role="status">{notice}</p>}
+        {notice&&<p className={styles["account-notice"]} role="status">{notice}</p>}
         </div>
       </div>);
   return <AccountContext.Provider value={{open,user,panel:standalone?panel:undefined}}>{children}
-    {!standalone&&<dialog ref={dialog} className={"account-dialog"+(isProfile?" account-dialog--wide":"")} data-glass="white" aria-labelledby="account-title" onClose={()=>setPassword("")} onClick={e=>{if(e.target===e.currentTarget)close();}}>{panel}</dialog>}
+    {!standalone&&<dialog ref={dialog} className={styles["account-dialog"]+(isProfile?" "+styles["account-dialog--wide"]:"")} aria-labelledby="account-title" onClose={()=>setPassword("")} onClick={e=>{if(e.target===e.currentTarget)close();}}>{panel}</dialog>}
   </AccountContext.Provider>;
 }
-export function AccountPageContent(){const account=useContext(AccountContext);return <section className="account-page-content editorial-shell" aria-label="Личный кабинет">{account.panel}</section>;}
+export function AccountPageContent(){const account=useContext(AccountContext);return <section className={styles["account-page-content"]} aria-label="Личный кабинет">{account.panel}</section>;}
 export function AccountNavButton({className="site-nav__item site-nav__login"}:{className?:string}={}){const account=useContext(AccountContext);return <a className={className} href="/account/">{account.user?"ACCOUNT":"LOGIN"}</a>;}
