@@ -4,7 +4,7 @@
  --attention-signal:var(--multum-signal,#F47732);
  --attention-paper:var(--multum-paper,#F7F5F0);
  --attention-link:#A43D12;
- --attention-focus:#6544A5;
+ --attention-focus:var(--multum-focus);
  --attention-action-min:48px;
  --attention-isolation:24px;
  --attention-transition:220ms;

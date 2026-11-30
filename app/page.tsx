@@ -33,7 +33,7 @@ export default function Home() {
     <div className={styles.copy}><span className={styles.eyebrow}>Услуги</span><h2 className={styles.title} id="editorial-services-title">Создаём. Воплощаем.</h2><p>От креативного контента до комплексной автоматизации бизнеса.</p><a className={styles.textLink} href="/services/">Подробнее об услугах <span aria-hidden="true">↗</span></a></div>
     <figure className={styles.photo+" "+styles.servicesVisual}><ResponsiveImage sizes="(max-width: 767px) 90vw, 42vw" src={serviceVisual} alt="Рекламный AI-визуал: чёрные наушники в оранжевом свете" loading="lazy" decoding="async"/></figure>
   </section>
-  <section className={styles.section+" "+styles.contact} data-rhythm="decision" aria-labelledby="editorial-contact-title">
+  <section className={styles.section+" "+styles.contact+" "+styles.homeContact} data-rhythm="decision" aria-labelledby="editorial-contact-title">
     <h2 className={styles.title} id="editorial-contact-title">Нужна помощь с выбором курса?</h2>
     <div className={styles.copy}><p>Обсудим ваши цели и подходящий формат обучения.</p><a className={styles.primary} data-attention="V2" href={contact}>Консультация</a></div>
   </section>

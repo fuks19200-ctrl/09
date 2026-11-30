@@ -136,7 +136,7 @@ test("Neurovisual and Soft Precision design tokens are applied",async({page})=>{
  await expect(hero).toHaveCSS("border-radius","16px");
  await expect(hero).toHaveCSS("min-height","48px");
  await page.goto("/courses/");
- for(const [name,color] of [["BASIC","rgb(184, 200, 176)"],["ULTRA","rgb(23, 61, 50)"],["Своя программа","rgb(214, 203, 239)"]]){
+ for(const [name,color] of [["BASIC","rgb(184, 200, 176)"],["ULTRA","rgb(23, 61, 50)"],["Своя программа","rgb(244, 119, 50)"]]){
   const card=page.locator("article").filter({has:page.getByRole("heading",{name,exact:true})});
   await expect(card).toHaveCSS("background-color",color);await expect(card).toHaveCSS("border-radius","16px");
  }
@@ -295,3 +295,6 @@ test("responsive stills use smaller derivatives while gallery originals remain a
 test("home services teaser uses compact commercial photography",async({page},info)=>{
  for(const width of [390,1440]){await page.setViewportSize({width,height:900});await page.goto("/");const teaser=page.getByRole("region",{name:"Создаём. Воплощаем."});const photo=teaser.getByRole("img",{name:"Рекламный AI-визуал: чёрные наушники в оранжевом свете"});await teaser.scrollIntoViewIfNeeded();await expect.poll(()=>photo.evaluate((i:HTMLImageElement)=>i.complete&&i.naturalWidth>0)).toBeTruthy();const box=await photo.boundingBox();expect(box!.height).toBeLessThanOrEqual(width===390?280:380);const section=await teaser.boundingBox();expect(section!.height).toBeLessThan(650);await expect(teaser.getByRole("link",{name:"Подробнее об услугах"})).toHaveAttribute("href","/services/");await teaser.screenshot({path:info.outputPath("compact-services-"+width+".png")});}
 });
+
+
+test("orange brand revision removes lavender surfaces and preserves contrast",async({page},info)=>{await page.setViewportSize({width:1440,height:900});await page.goto("/");const hero=page.locator('[data-attention-scope="hero"]');await expect(hero.locator("h1 span")).toHaveCSS("color","rgb(164, 61, 18)");const portfolio=page.locator('[data-attention-scope="portfolio"]');await expect(portfolio).toHaveCSS("background-color","rgb(247, 245, 240)");await expect(portfolio.getByRole("link",{name:"Все работы"})).toHaveCSS("background-color","rgb(244, 119, 50)");const contact=page.locator('section[aria-labelledby="editorial-contact-title"]');await expect(contact).toHaveCSS("background-color","rgb(244, 119, 50)");await expect(contact.getByRole("link",{name:"Консультация"})).toHaveCSS("color","rgb(255, 255, 255)");await contact.scrollIntoViewIfNeeded();await contact.screenshot({path:info.outputPath("orange-contact.png")});await page.goto("/courses/");await expect(page.locator('[data-program="custom"]')).toHaveCSS("background-color","rgb(244, 119, 50)");});
