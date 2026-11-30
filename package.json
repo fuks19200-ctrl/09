@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "build": "next build && node scripts/check-export.mjs",
+    "start": "next start",
+    "check:export": "node scripts/check-export.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.3.0",

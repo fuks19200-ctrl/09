@@ -1,6 +1,6 @@
 
 .multum-lab{color:#111;min-width:0;scroll-margin-top:100px;}
-.lab-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:40px;}
+.lab-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:40px;}
 .lab-head h2{font-size:clamp(30px,4.15vw,72px);font-weight:700;line-height:1.06;letter-spacing:-.055em;margin:12px 0 0;}
 .lab-head h2 em{font-style:normal;}
 .lab-head>p{max-width:40ch;font-size:16px;line-height:1.6;}
