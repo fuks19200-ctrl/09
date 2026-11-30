@@ -12,7 +12,7 @@ const entries=[
  ...courses.map(c=>({title:c.name,detail:c.description+" · "+c.price,href:"/courses/course/"+c.theme+"/",type:"Курс"})),
  ...serviceGroups.flatMap(g=>[{title:g.title,detail:g.description,href:"/services/"+g.id+"/",type:"Направление"},...g.items.map(i=>({title:i.name,detail:i.scope+" · от "+i.price.toLocaleString("ru-RU")+" ₽",href:"/services/"+g.id+"/?q="+encodeURIComponent(i.name),type:"Услуга"}))])
 ];
-export default function SiteSearch({className={className}}:{className?:string}={}){
+export default function SiteSearch({className="site-nav__item site-nav__search"}:{className?:string}={}){
  const dialog=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null),input=useRef<HTMLInputElement>(null);
  const [q,setQ]=useState("");
  const [mounted,setMounted]=useState(false);
