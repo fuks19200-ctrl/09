@@ -1,5 +1,5 @@
-import type {Metadata} from "next";import {notFound} from "next/navigation";import SiteNav from "../../components/SiteNav";import ServicesCatalog from "../../components/ServicesCatalog";import {serviceGroups} from "../../data/services";
+import type {Metadata} from "next";import {notFound} from "next/navigation";import EditorialShell from "../../components/EditorialShell";import ServicesCatalog from "../../components/ServicesCatalog";import {serviceGroups} from "../../data/services";
 type Props={params:Promise<{category:string}>};export const dynamicParams=false;
 export function generateStaticParams(){return [...serviceGroups.map(g=>({category:g.id})),{category:"all"},{category:"project"}];}
 export async function generateMetadata({params}:Props):Promise<Metadata>{const {category}=await params;return {title:(serviceGroups.find(g=>g.id===category)?.title||(category==="project"?"Конструктор проекта":"Все услуги"))+" | MULTUM AI"};}
-export default async function ServiceDetail({params}:Props){const {category}=await params;if(!["all","project"].includes(category)&&!serviceGroups.some(g=>g.id===category))notFound();return <main className="site-background services-page unified-detail"><SiteNav active="services"/><ServicesCatalog initialCategory={category}/></main>}
+export default async function ServiceDetail({params}:Props){const {category}=await params;if(!["all","project"].includes(category)&&!serviceGroups.some(g=>g.id===category))notFound();return <EditorialShell active="services"><ServicesCatalog initialCategory={category}/></EditorialShell>}
