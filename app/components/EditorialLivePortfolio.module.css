@@ -31,3 +31,8 @@
 
 .kicker{display:inline-flex;align-items:center;gap:10px;color:var(--multum-ink);}.kicker::before{content:"";display:block;width:26px;height:3px;background:var(--multum-signal);}
 .copy h1,.copy h2{position:relative;}.copy h1::after,.copy h2::after{content:"";display:block;width:72px;height:4px;background:var(--multum-signal);margin:var(--space-24) auto 0;}
+
+/* Responsive lanes are selected by CSS before hydration. Preserve stable geometry. */
+@media(max-width:800px){.wall{grid-template-columns:repeat(var(--lane-count-mobile),minmax(0,1fr));}.lane:nth-child(n+4){display:none;}}
+@media(prefers-reduced-motion:reduce){.group:nth-child(2){display:none;}}
+.hero .toggle{min-inline-size:min(100%,240px);}

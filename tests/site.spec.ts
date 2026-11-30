@@ -185,7 +185,7 @@ test("restored portfolio has parallel opposing vertical lanes and pause control"
  await expect(tracks.nth(0)).toHaveCSS("animation-play-state","paused");
  await wall.getByRole("button",{name:"Возобновить движение"}).click();
  await expect(tracks.nth(0)).toHaveCSS("animation-play-state","running");
- await page.setViewportSize({width:390,height:844});await expect(wall.locator('[data-portfolio-lane]')).toHaveCount(3);
+ await page.setViewportSize({width:390,height:844});await expect(wall.locator('[data-portfolio-lane]:visible')).toHaveCount(3);
  await expect(wall.getByRole("link",{name:"Все работы"})).toBeVisible();
  await page.emulateMedia({reducedMotion:"reduce"});await expect(tracks.nth(0)).toHaveCSS("animation-name","none");
 });
@@ -304,3 +304,6 @@ test("AI Lab map, local shortlist, prompt and knowledge base",async({page})=>{aw
 
 
 test("essential hero copy never depends on entrance animation",async({page})=>{await page.emulateMedia({reducedMotion:"no-preference"});await page.goto("/");const hero=page.locator('[data-attention-scope="hero"]');await expect(hero.locator("h1")).toBeVisible();await expect(hero.locator("h1").locator("..")).toHaveCSS("opacity","1");await expect(hero.locator("h1").locator("..")).toHaveCSS("animation-name","none");await expect(hero.getByRole("link",{name:"Выбрать обучение"})).toBeVisible();});
+
+
+test("portfolio mobile geometry is correct before hydration",async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},reducedMotion:"reduce"});try{const page=await context.newPage();await page.route("**/*",r=>new URL(r.request().url()).hostname==="127.0.0.1"?r.continue():r.abort());await page.goto("http://127.0.0.1:4173/portfolio/");await expect(page.locator('[data-portfolio-lane]:visible')).toHaveCount(3);await expect(page.getByRole("link",{name:"Все работы"})).toBeVisible();}finally{await context.close();}});

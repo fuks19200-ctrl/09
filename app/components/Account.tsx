@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode,
 import {usePathname} from "next/navigation";
 import styles from "./EditorialAccount.module.css";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
-import { createAccountClient, canSignUpWithoutConfirmation } from "../data/account-client";
+// Auth is loaded on demand; public pages without a session do not load the Supabase client.
 import { questions, sanitizeAnswers, recommendations, answerText, optionLabel, type Answers } from "../data/account-questions";
 import { useCart } from "./CourseCart";
 import { courses, programs, creativeBundle, customCoursePrice, parseCoursePrice, customProgramMin } from "../data/courses";
@@ -59,18 +59,31 @@ export function AccountProvider({children}:{children:ReactNode}) {
   useEffect(()=>{
     try {const draft=JSON.parse(sessionStorage.getItem(draftKey)||"{}");setAnswers(sanitizeAnswers(draft.answers));setStep(Math.max(0,Math.min(questions.length-1,Number(draft.step)||0)));}catch{}
     setHydrated(true);
-    let auth:SupabaseClient|null=null;
-    try{auth=createAccountClient();}catch{}
-    setClient(auth);
-    if(!auth)return;
-    const {data:{subscription}}=auth.auth.onAuthStateChange((event,session)=>{
-      setUser(session?.user||null);
-      if(event==="PASSWORD_RECOVERY"){setScreen("reset");show();}
-      else if(event==="INITIAL_SESSION"&&session?.user&&standalone){setScreen("account");}
-      else if(event==="SIGNED_OUT"){setScreen("login");setPurchases([]);setAnswers({});setStep(0);try{sessionStorage.removeItem(draftKey);}catch{}}
-    });
-    return ()=>subscription.unsubscribe();
-  },[]);
+    let active=true,loading=false,unsubscribe:(()=>void)|undefined;
+    const initialize=async()=>{
+      if(!active||loading)return;loading=true;
+      try{
+        const {createAccountClient}=await import("../data/account-client");
+        if(!active)return;
+        const auth=createAccountClient();setClient(auth);if(!auth)return;
+        const {data:{subscription}}=auth.auth.onAuthStateChange((event,session)=>{
+          if(!active)return;
+          setUser(session?.user||null);
+          if(event==="PASSWORD_RECOVERY"){setScreen("reset");show();}
+          else if(event==="INITIAL_SESSION"&&session?.user&&standalone){setScreen("account");}
+          else if(event==="SIGNED_OUT"){setScreen("login");setPurchases([]);setAnswers({});setStep(0);try{sessionStorage.removeItem(draftKey);}catch{}}
+        });
+        unsubscribe=()=>subscription.unsubscribe();
+      }catch{loading=false;}
+    };
+    // Preserve session restoration and recovery links. Storage denial is handled conservatively.
+    let needsAuth=standalone||/access_token|refresh_token|type=recovery|error=/.test(window.location.hash)||/([?&])(code|token_hash|error|error_code)=/.test(window.location.search);
+    try{needsAuth=needsAuth||!!localStorage.getItem("multum-shop-auth-v1");}catch{needsAuth=true;}
+    if(needsAuth)void initialize();
+    const storage=(e:StorageEvent)=>{if(e.key==="multum-shop-auth-v1"&&e.newValue)void initialize();};
+    window.addEventListener("storage",storage);
+    return()=>{active=false;unsubscribe?.();window.removeEventListener("storage",storage);};
+  },[standalone]);
   useEffect(()=>{
     if(!hydrated||user)return;
     try{sessionStorage.setItem(draftKey,JSON.stringify({answers,step}));}catch{}
@@ -122,6 +135,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
         const clean=sanitizeAnswers(answers);
         const incomplete=questions.findIndex(q=>{const v=clean[q.key];return !(Array.isArray(v)?v.length:typeof v==="string"&&v.trim());});
         if(incomplete>=0){setStep(incomplete);change("questions");setNotice("Заполните все вопросы анкеты.");return;}
+        const {canSignUpWithoutConfirmation}=await import("../data/account-client");
         if (!(await canSignUpWithoutConfirmation())) {
           setNotice("Регистрация без подтверждения почты пока не включена. Попробуйте позднее.");
           return;
