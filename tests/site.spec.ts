@@ -16,6 +16,7 @@ for(const [width,height] of [[320,740],[390,844],[768,1024],[1024,768],[1440,900
     const photo=page.getByRole("img",{name:"Основательницы MULTUM AI"}).first();
     await expect.poll(()=>photo.evaluate((e:HTMLImageElement)=>e.complete&&e.naturalWidth>0)).toBeTruthy();
     await page.screenshot({path:info.outputPath("home-"+width+".png")});
+    if([390,768,1440].includes(width))await page.screenshot({path:info.outputPath("home-full-"+width+".png"),fullPage:true});
    }
   }
   await page.goto("/");
@@ -199,5 +200,5 @@ test("master protocol hero, footer, fonts and action contrast states",async({pag
  await cta.hover();await expect(cta).toHaveCSS("background-color","rgb(227, 99, 36)");
  const box=await cta.boundingBox();if(!box)throw Error("CTA missing");await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await expect(cta).toHaveCSS("background-color","rgb(199, 76, 23)");await expect(cta).toHaveCSS("color","rgb(255, 255, 255)");await page.mouse.move(0,0);await page.mouse.up();
  await expect(page.getByRole("contentinfo",{name:"Контакты и разделы MULTUM"})).toBeVisible();
- for(const width of [320,390,768]){await page.setViewportSize({width,height:844});await page.goto("/");const photo=hero.getByRole("img",{name:"Основательницы MULTUM AI"});await expect(photo).toHaveCSS("object-fit","contain");expect(await hero.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{const r=a.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}))).toBeTruthy();}
+ for(const width of [320,390,768]){await page.setViewportSize({width,height:844});await page.goto("/");const photo=hero.getByRole("img",{name:"Основательницы MULTUM AI"});await expect(photo).toHaveCSS("object-fit","cover");expect(await photo.evaluate((img:HTMLImageElement)=>img.naturalWidth>0)).toBeTruthy();expect(await hero.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{const r=a.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}))).toBeTruthy();}
 });
