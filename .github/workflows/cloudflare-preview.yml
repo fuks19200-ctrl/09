@@ -25,6 +25,8 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
       - name: Scan tracked source and public build for secrets
         run: node scripts/check-public-secrets.mjs
+      - name: Validate clean production artifact before applying preview restrictions
+        run: node scripts/check-artifact-mode.mjs production
       - name: Deploy preview only
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -35,4 +37,5 @@ jobs:
             exit 1
           fi
           node scripts/prepare-preview.mjs
+          node scripts/check-artifact-mode.mjs preview
           npx --yes wrangler@4.169.1 versions upload --config wrangler.jsonc
