@@ -520,3 +520,18 @@ test("order rate limit remains recoverable and stored attribution is filtered ag
  await cart.getByRole("button",{name:"Отправить заявку на обучение"}).click();await expect(cart.getByRole("alert")).toContainText("Слишком много заявок");await expect(cart.getByRole("button",{name:"Скачать подтверждение заявки"})).toHaveCount(0);
  await cart.getByRole("button",{name:"Повторить отправку"}).click();await expect(cart.getByRole("status")).toContainText("321");expect(requests).toHaveLength(2);expect(requests[0]).toEqual(requests[1]);expect(requests[0].attribution).toEqual({utm_source:"telegram",utm_campaign:"ok-123",landing:"/courses/",consent:true});
 });
+
+
+test("lazy editorial photography loads on actual scroll at mobile and desktop widths",async({page},info)=>{
+ for(const width of [390,1440]){
+  await page.setViewportSize({width,height:900});
+  for(const [path,alt] of [["/","Рекламный AI-визуал: чёрные наушники в оранжевом свете"],["/services/","Пример визуальной работы MULTUM AI"]]){
+   await page.goto(path);
+   const img=page.getByRole("img",{name:alt,exact:true});
+   await expect(img).toHaveAttribute("loading","lazy");
+   await img.scrollIntoViewIfNeeded();
+   await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBeTruthy();
+   await img.screenshot({path:info.outputPath("lazy-"+width+(path==="/"?"-home":"-services")+".png")});
+  }
+ }
+});
