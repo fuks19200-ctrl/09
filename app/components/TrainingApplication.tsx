@@ -3,6 +3,7 @@ import {useRef,useState,type FormEvent} from "react";
 import styles from "./EditorialAccount.module.css";
 import RequestReceiptDownload from "./RequestReceiptDownload";
 import PreviewFormNotice from "./PreviewFormNotice";
+import {backendAllowed,useBackendAllowed} from "../data/backend-policy";
 import {readOrderAttribution} from "./FunnelConsent";
 import {commercialEvent} from "../data/commercial-events";
 import {contact} from "../data/courses";
@@ -13,9 +14,10 @@ export default function TrainingApplication({snapshot,onBack}:{snapshot:Training
  const [message,setMessage]=useState("");
  const payload=useRef<Record<string,unknown>|null>(null);
  const busy=useRef(false);
+ const allowed=useBackendAllowed();
  const submitted=state==="sending"||state==="error"||state==="success";
  async function submit(e:FormEvent<HTMLFormElement>){
-  e.preventDefault();if(busy.current||state==="success")return;
+  e.preventDefault();if(!backendAllowed()||busy.current||state==="success")return;
   if(!payload.current){
    const d=new FormData(e.currentTarget);
    const lines=snapshot.items.map(x=>x.name+" ["+x.id+"] — "+money(x.price));
@@ -35,8 +37,8 @@ export default function TrainingApplication({snapshot,onBack}:{snapshot:Training
  return <section className={styles.trainingApplication} aria-label="Заявка на обучение"><ol className={styles.checkoutSteps} aria-label="Этапы оформления"><li><b>01</b> Выбор ✓</li><li aria-current="step"><b>02</b> Заявка</li><li><b>03</b> Согласование</li></ol><h3 data-attention="V1">Записаться на обучение</h3><p className="multum-context-help">Без онлайн-оплаты. Менеджер подтвердит программу, стоимость и дату начала.</p>
  <h4 className={styles.formGroupTitle}>Состав программы</h4><ul aria-label="Состав вашей программы">{snapshot.items.map(x=><li key={x.id}><span>{x.name}</span><strong>{money(x.price)}</strong></li>)}</ul>
  <div className={styles["course-cart-total"]}><span>Предварительно</span><strong>{money(snapshot.total)}</strong></div>
- <PreviewFormNotice/><form className={styles["account-form"]} onSubmit={submit} aria-busy={state==="sending"}>
- <fieldset disabled={submitted} className={styles.trainingFields}><legend className={styles.formGroupTitle}>Контактные данные</legend>
+ <PreviewFormNotice/><form method="post" className={styles["account-form"]} onSubmit={submit} aria-busy={state==="sending"}>
+ <fieldset disabled={!allowed||submitted} className={styles.trainingFields}><legend className={styles.formGroupTitle}>Контактные данные</legend>
  <label className={styles["account-field"]}><span>Ваше имя (обязательно)</span><input name="customer_name" required minLength={2} maxLength={100} autoComplete="name"/></label>
  <label className={styles["account-field"]}><span>Телефон или Telegram (обязательно)</span><input name="contact" required minLength={5} maxLength={150} placeholder="+7… или @username"/></label>
  <label className={styles["account-field"]}><span>Комментарий (необязательно)</span><textarea name="comment" maxLength={350} rows={3} placeholder="Удобное время или вопрос по обучению"/></label>
@@ -44,7 +46,7 @@ export default function TrainingApplication({snapshot,onBack}:{snapshot:Training
  <label className={styles.trainingConsent}><input type="checkbox" name="consent" required/><span>Согласен на обработку имени, контакта и состава программы для рассмотрения заявки и связи со мной, включая сохранение в Supabase и передачу менеджеру через Telegram.</span></label>
  </fieldset>
  {state==="error"&&<p role="alert">{message} Повторная попытка использует тот же идентификатор заявки.</p>}
- <button data-attention="V2" className={styles["account-primary"]} type="submit" disabled={state==="sending"}>{state==="sending"?"Отправляем…":state==="error"?"Повторить отправку":"Отправить заявку на обучение"}</button>
+ <button data-attention="V2" className={styles["account-primary"]} type="submit" disabled={!allowed||state==="sending"}>{state==="sending"?"Отправляем…":state==="error"?"Повторить отправку":"Отправить заявку на обучение"}</button>
  {state==="idle"&&<button className={styles["account-secondary"]} type="button" onClick={onBack}>Назад к корзине</button>}
  </form>
  </section>;

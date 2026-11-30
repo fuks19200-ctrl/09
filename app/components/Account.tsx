@@ -7,6 +7,8 @@ import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { questions, sanitizeAnswers, recommendations, answerText, optionLabel, type Answers } from "../data/account-questions";
 import { useCart } from "./CourseCart";
 import AccountShortlist from "./AccountShortlist";
+import PreviewFormNotice from "./PreviewFormNotice";
+import {backendAllowed,useBackendAllowed} from "../data/backend-policy";
 import { courses, programs, creativeBundle, customCoursePrice, parseCoursePrice, customProgramMin } from "../data/courses";
 
 type Screen="login"|"forgot"|"reset"|"questions"|"signup"|"confirm"|"account"|"preview";
@@ -39,6 +41,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const pathname=usePathname();
   const standalone=pathname?.replace(/\/$/,"")==="/account";
   const [client,setClient]=useState<SupabaseClient|null>(null);
+  const allowed=useBackendAllowed();
   const [authState,setAuthState]=useState<"loading"|"ready"|"unavailable">("loading");
   const [user,setUser]=useState<User|null>(null);
   const [screen,setScreen]=useState<Screen>("login");
@@ -59,11 +62,11 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const close=()=>{dialog.current?.close();setPassword("");};
   function change(next:Screen){setNotice("");setPassword("");setPasswordVisible(false);setScreen(next);}
   useEffect(()=>{
-    try {const draft=JSON.parse(sessionStorage.getItem(draftKey)||"{}");setAnswers(sanitizeAnswers(draft.answers));setStep(Math.max(0,Math.min(questions.length-1,Number(draft.step)||0)));}catch{}
+    try {const draft=JSON.parse(backendAllowed()?sessionStorage.getItem(draftKey)||"{}":"{}");setAnswers(sanitizeAnswers(draft.answers));setStep(Math.max(0,Math.min(questions.length-1,Number(draft.step)||0)));}catch{}
     setHydrated(true);
     let active=true,loading=false,unsubscribe:(()=>void)|undefined;
     const initialize=async()=>{
-      if(!active||loading)return;loading=true;setAuthState("loading");
+      if(!active||loading)return;if(!backendAllowed()){setAuthState("unavailable");return;}loading=true;setAuthState("loading");
       try{
         const {createAccountClient}=await import("../data/account-client");
         if(!active)return;
@@ -87,7 +90,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
     return()=>{active=false;unsubscribe?.();window.removeEventListener("storage",storage);};
   },[standalone]);
   useEffect(()=>{
-    if(!hydrated||user)return;
+    if(!hydrated||user||!backendAllowed())return;
     try{sessionStorage.setItem(draftKey,JSON.stringify({answers,step}));}catch{}
   },[answers,step,hydrated,user]);
   useEffect(()=>{
@@ -120,7 +123,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
   }
   async function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();setNotice("");
-    if(!client){setNotice("Авторизация пока не подключена. Можно заполнить анкету и посмотреть рекомендации.");return;}
+    if(!backendAllowed()||!client){setNotice("Авторизация пока не подключена. Можно заполнить анкету и посмотреть рекомендации.");return;}
     setBusy(true);
     try{
       const redirect=window.location.origin+"/";
@@ -161,6 +164,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const panel=(      <div className={styles["account-panel"]} data-profile={isProfile?"true":"false"}>
         <div className={styles["account-header"]}><span className={styles["account-wordmark"]}>MULTUM <em>AI</em></span>{!standalone&&<button type="button" onClick={close} className={styles["account-close"]} aria-label="Закрыть">×</button>}</div>
         <div className={styles["account-body"]} ref={accountBody}>
+        <PreviewFormNotice/>
         {isQuestion?<><div className={styles["account-step"]}><span>{editing?"Редактирование профиля":"Анкета для подбора обучения"}</span><span>{step+1} / {questions.length}</span></div><progress aria-label="Прогресс анкеты" max={questions.length} value={step+1}/><AccountHeading id="account-title" data-attention="V1">{current.title}</AccountHeading>
           {current.hint&&<p className={styles["account-muted"]}>{current.hint}</p>}{current.kind==="multiple"&&<p className={styles.questionHelp}>Можно выбрать несколько вариантов.</p>}
           {current.kind==="choice"||current.kind==="multiple"?<div className={styles["account-choices"]} role="group" aria-labelledby="account-title">{current.options?.map(option=>{
@@ -189,12 +193,12 @@ export function AccountProvider({children}:{children:ReactNode}) {
           {!client&&<p className={styles["authAvailability"]} aria-live="polite">{authState==="unavailable"?"Авторизация недоступна. Анкету можно пройти в режиме предварительного просмотра.":"Подключение авторизации…"}</p>}
           {screen==="login"&&<p className={styles.questionHelp}>Ваши рекомендации, выбранные курсы и подтверждённые покупки — в одном кабинете.</p>}
           {screen==="forgot"&&<p className={styles.questionHelp}>Укажите адрес электронной почты, с которым создавали аккаунт.</p>}
-          <form className={styles["account-form"]} onSubmit={submit} aria-busy={busy}>
-            {screen!=="reset"&&<label className={styles["account-field"]}><span>Email</span><input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com"/></label>}
-            {screen!=="forgot"&&<div className={styles["account-field"]}><label htmlFor="account-password"><span>{screen==="reset"?"Новый пароль":"Пароль"}</span></label><div className={styles.passwordField}><input id="account-password" type={passwordVisible?"text":"password"} required minLength={screen==="login"?1:8} autoComplete={screen==="login"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)}/><button type="button" className={styles.passwordToggle} aria-label={passwordVisible?"Скрыть пароль":"Показать пароль"} onClick={()=>setPasswordVisible(v=>!v)}>{passwordVisible?"Скрыть":"Показать"}</button></div></div>}
+          <form method="post" className={styles["account-form"]} onSubmit={submit} aria-busy={busy}>
+            {screen!=="reset"&&<label className={styles["account-field"]}><span>Email</span><input disabled={!allowed} type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com"/></label>}
+            {screen!=="forgot"&&<div className={styles["account-field"]}><label htmlFor="account-password"><span>{screen==="reset"?"Новый пароль":"Пароль"}</span></label><div className={styles.passwordField}><input disabled={!allowed} id="account-password" type={passwordVisible?"text":"password"} required minLength={screen==="login"?1:8} autoComplete={screen==="login"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)}/><button type="button" className={styles.passwordToggle} aria-label={passwordVisible?"Скрыть пароль":"Показать пароль"} onClick={()=>setPasswordVisible(v=>!v)}>{passwordVisible?"Скрыть":"Показать"}</button></div></div>}
             {(screen==="signup"||screen==="reset")&&<p className={styles.questionHelp}>Пароль должен содержать минимум 8 символов.</p>}
             {screen==="signup"&&<p className={styles["account-muted"]}>Ответы сохранятся в вашем профиле после регистрации. Пароль не входит в анкету.</p>}
-            <button data-attention="V2" className={styles["account-primary"]} type="submit" disabled={busy||!client}>{busy?"Загрузка…":screen==="forgot"?"Отправить ссылку":screen==="reset"?"Сохранить пароль":screen==="signup"?"Зарегистрироваться":"Войти"}</button>
+            <button data-attention="V2" className={styles["account-primary"]} type="submit" disabled={!allowed||busy||!client}>{busy?"Загрузка…":screen==="forgot"?"Отправить ссылку":screen==="reset"?"Сохранить пароль":screen==="signup"?"Зарегистрироваться":"Войти"}</button>
           </form>
           {screen==="login"&&<details className={styles.savedGuest}><summary>Сохранённые курсы из AI Lab</summary><AccountShortlist/></details>}
           {screen==="login"?<div className={styles["account-auth-links"]}><button type="button" className={styles["account-link"]} onClick={()=>begin()}>Регистрация</button><button type="button" className={styles["account-link"]} onClick={()=>change("forgot")}>Забыли пароль?</button></div>:<button type="button" className={styles["account-link"]} onClick={()=>change(screen==="signup"?"questions":"login")}>Назад</button>}

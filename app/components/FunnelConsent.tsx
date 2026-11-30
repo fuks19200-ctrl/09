@@ -2,6 +2,7 @@
 import {useEffect,useState,useRef} from "react";
 import styles from "./FunnelConsent.module.css";
 import {METRICS_CONSENT_KEY,clearCommercialSession,recordCommercialPage} from "../data/commercial-events";
+import {backendAllowed} from "../data/backend-policy";
 const KEY=METRICS_CONSENT_KEY;
 type EventName="page_home"|"page_courses"|"page_services"|"page_portfolio"|"page_about"|"builder_view"|"estimate_ready"|"assistant_open"|"assistant_match"|"demo_complete"|"recommendation_click"|"order_open"|"order_confirmed";
 
@@ -26,7 +27,7 @@ export function readOrderAttribution(){
 const sent=new Set<EventName>();
 export function recordEvent(event:EventName){
  try{
-  if(localStorage.getItem(KEY)!=="yes"||sent.has(event))return;
+  if(!backendAllowed()||localStorage.getItem(KEY)!=="yes"||sent.has(event))return;
   sent.add(event);
   void fetch("https://ohroslgdnpxtupwyqfed.supabase.co/functions/v1/multum-funnel",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event}),keepalive:true,credentials:"omit",referrerPolicy:"no-referrer"}).catch(()=>{});
  }catch{}

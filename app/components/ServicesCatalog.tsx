@@ -4,6 +4,7 @@ import styles from "./EditorialHome.module.css";
 import ResponsiveImage from "./ResponsiveImage";
 import RequestReceiptDownload from "./RequestReceiptDownload";
 import PreviewFormNotice from "./PreviewFormNotice";
+import {backendAllowed,useBackendAllowed} from "../data/backend-policy";
 import type { CSSProperties, FormEvent } from "react";
 import { serviceGroups } from "../data/services";
 import ProjectLab from "./ProjectLab";
@@ -29,8 +30,9 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
  const requestId=useRef<string|null>(null);
  const submittedPayload=useRef<Record<string,unknown>|null>(null);
  const busy=useRef(false);
+ const allowed=useBackendAllowed();
  async function submit(e:FormEvent<HTMLFormElement>){
-  e.preventDefault();if(busy.current)return;
+  e.preventDefault();if(!backendAllowed()||busy.current||state==="success")return;
   if(!submittedPayload.current){const values=new FormData(e.currentTarget);const payload=Object.fromEntries(values.entries());if(!requestId.current)requestId.current=crypto.randomUUID();submittedPayload.current={...payload,request_id:requestId.current,service:item?.name||String(values.get("service")||""),consent:values.get("consent")==="on"};}
   busy.current=true;setState("sending");setMessage("");
   try{
@@ -44,9 +46,9 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
  const fieldStyle:CSSProperties={boxSizing:"border-box",width:"100%",padding:"10px 12px",border:"1px solid var(--multum-line)",borderRadius:"var(--shape-control)",minHeight:"var(--control-height)",background:"var(--multum-white)",color:"var(--multum-ink)",fontFamily:"inherit",fontSize:"var(--type-body)",fontWeight:"var(--weight-medium)",lineHeight:"var(--leading-body)"};
  const labelStyle:CSSProperties={display:"grid",gap:"var(--space-8)",fontSize:"var(--type-small)",fontWeight:"var(--weight-semibold)"};
  if(state==="success")return <div role="status" style={{padding:16,borderRadius:"var(--shape-panel)",background:"var(--multum-sage)",color:"var(--multum-ink)"}}><strong>Заявка принята</strong><p>{message}</p><RequestReceiptDownload number={receiptNumber} kind="service"/></div>;
- return <form onSubmit={submit} aria-busy={state==="sending"} style={{display:"grid",gap:"var(--space-24)",marginTop:16}}>
+ return <form method="post" onSubmit={submit} aria-busy={state==="sending"} style={{display:"grid",gap:"var(--space-24)",marginTop:16}}>
   <p>Заполните заявку. Мы свяжемся с вами лично. Отправка не означает оплату или подтверждение сроков.</p><PreviewFormNotice/>
-  <fieldset disabled={state==="sending"||state==="error"} style={{display:"grid",gap:"var(--space-16)",border:0,padding:0,margin:0,minWidth:0}}>
+  <fieldset disabled={!allowed||state==="sending"||state==="error"} style={{display:"grid",gap:"var(--space-16)",border:0,padding:0,margin:0,minWidth:0}}>
    <label style={labelStyle}>Ваше имя<input name="customer_name" required minLength={2} maxLength={100} autoComplete="name" style={fieldStyle}/></label>
    <label style={labelStyle}>Телефон или Telegram<input name="contact" required minLength={5} maxLength={150} placeholder="+7… или @username" style={fieldStyle}/></label>
    {!item&&<label style={labelStyle}>Услуга<select name="service" required defaultValue="" style={fieldStyle}><option value="" disabled>Выберите услугу</option>{serviceGroups.filter(g=>!groupId||g.id===groupId).map(g=><optgroup key={g.id} label={g.title}>{g.items.map(i=><option key={i.name} value={i.name}>{i.name} — от {rub(i.price)}</option>)}</optgroup>)}</select></label>}
@@ -57,7 +59,7 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
    <label style={{display:"flex",gap:8,alignItems:"flex-start",fontSize:"var(--type-small)",lineHeight:"var(--leading-body)"}}><input type="checkbox" name="consent" required style={{flexShrink:0,marginTop:3}}/><span>Согласен на обработку имени, контакта и сведений о проекте MULTUM AI для рассмотрения заявки и связи со мной, включая сохранение в Supabase и передачу администратору через Telegram. Не указывайте конфиденциальные сведения в описании.</span></label>
   </fieldset>
   {state==="error"&&<p>Повторная отправка использует исходные данные и тот же идентификатор заявки.</p>}
-  <button type="submit" disabled={state==="sending"} data-attention="V2" className={styles.primary} style={{width:"100%",justifyContent:"center"}}>{state==="sending"?"Отправляем…":"Отправить заявку"}</button>
+  <button type="submit" disabled={!allowed||state==="sending"} data-attention="V2" className={styles.primary} style={{width:"100%",justifyContent:"center"}}>{state==="sending"?"Отправляем…":"Отправить заявку"}</button>
   {state==="error"&&<p role="alert" style={{color:"var(--color-error)"}}>{message}</p>}
  </form>;
 }
