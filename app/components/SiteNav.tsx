@@ -8,7 +8,7 @@ export default function SiteNav({active,directionBack=false,editorial=false}:{ac
  const [open,setOpen]=useState(false);
  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setOpen(false);};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[]);
  const links=[["home","Home","/"],["about","About us","/about/"],["courses","Courses","/courses/"],["portfolio","Portfolio","/portfolio/"],["services","Services","/services/"]] as const;
- if(editorial)return <header className={styles.navHeader} data-menu-open={open?"true":"false"}>
+ if(editorial)return <header className={styles.navHeader} data-attention="V4" data-menu-open={open?"true":"false"}>
    <a className={styles.navBrand} href="/" aria-label="MULTUM AI — главная">MULTUM <span>AI</span></a>
    <button className={styles.navToggle} type="button" aria-label={open?"Закрыть меню":"Открыть меню"} aria-expanded={open} aria-controls="editorial-site-nav" onClick={()=>setOpen(v=>!v)}>{open?"Закрыть":"Меню"}</button>
    <nav id="editorial-site-nav" className={styles.navLinks} aria-label="Основная навигация" onClick={()=>setOpen(false)}>

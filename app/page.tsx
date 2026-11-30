@@ -13,16 +13,16 @@ const serviceVisual="/images/multum-portfolio-upload/multum-work-architecture-01
 export default function Home() {
  return <main className={styles.root+" "+styles.homeRoot}>
   <SiteNav active="home" editorial/>
-  <section className={styles.hero} aria-labelledby="home-title">
+  <section className={styles.hero} data-attention-scope="hero" aria-labelledby="home-title">
     <div className={styles.heroCopy}>
-      <h1 id="home-title">MULTUM <span>AI</span></h1>
-      <p className={styles.heroLabel}>ШКОЛА НЕЙРОСЕТЕЙ</p>
+      <h1 id="home-title" data-attention="V1">MULTUM <span>AI</span></h1>
+      <p className={styles.heroLabel} data-attention="V3">ШКОЛА НЕЙРОСЕТЕЙ</p>
       <div className={styles.actions}>
-        <a className={styles.primary} href="/courses/">Выбрать обучение</a>
+        <a className={styles.primary} data-attention="V2" href="/courses/">Выбрать обучение</a>
         <a className={styles.secondary} href="https://multum-ai-platform.vercel.app/" target="_blank" rel="noopener noreferrer">Платформа</a>
       </div>
     </div>
-    <figure className={styles.heroArt}><EditorialPhoto variant="hero" sizes="100vw" src={originalHero} alt="Основательницы MULTUM AI" fetchPriority="high" decoding="async"/></figure>
+    <figure className={styles.heroArt} data-attention="V5"><EditorialPhoto variant="hero" sizes="100vw" src={originalHero} alt="Основательницы MULTUM AI" fetchPriority="high" decoding="async"/></figure>
   </section>
   <HomeOverview/>
   <PortfolioContent editorial/>

@@ -28,7 +28,7 @@ export default function TrainingApplication({snapshot,onBack}:{snapshot:Training
   finally{busy.current=false;}
  }
  if(state==="success")return <section className={styles.trainingApplication} aria-label="Заявка на обучение"><h3>Заявка принята</h3><p role="status">Номер заявки: {message}. Менеджер свяжется с вами и уточнит условия обучения.</p><p>Оплата не проводилась, доступ к курсам пока не предоставлен.</p><button type="button" className={styles["account-secondary"]} onClick={onBack}>Вернуться в корзину</button><a className={styles["account-link"]} href={contact} target="_blank" rel="noopener noreferrer">Связаться с менеджером</a></section>;
- return <section className={styles.trainingApplication} aria-label="Заявка на обучение"><h3>Записаться на обучение</h3><p>Без онлайн-оплаты. Менеджер подтвердит программу, стоимость и дату начала.</p>
+ return <section className={styles.trainingApplication} aria-label="Заявка на обучение"><h3 data-attention="V1">Записаться на обучение</h3><p>Без онлайн-оплаты. Менеджер подтвердит программу, стоимость и дату начала.</p>
  <ul>{snapshot.items.map(x=><li key={x.id}><span>{x.name}</span><strong>{money(x.price)}</strong></li>)}</ul>
  <div className={styles["course-cart-total"]}><span>Предварительно</span><strong>{money(snapshot.total)}</strong></div>
  <form className={styles["account-form"]} onSubmit={submit}>
@@ -40,7 +40,7 @@ export default function TrainingApplication({snapshot,onBack}:{snapshot:Training
  <label className={styles.trainingConsent}><input type="checkbox" name="consent" required/><span>Согласен на обработку имени, контакта и состава программы для рассмотрения заявки и связи со мной, включая сохранение в Supabase и передачу менеджеру через Telegram.</span></label>
  </fieldset>
  {state==="error"&&<p role="alert">{message} Повторная попытка использует тот же идентификатор заявки.</p>}
- <button className={styles["account-primary"]} type="submit" disabled={state==="sending"}>{state==="sending"?"Отправляем…":state==="error"?"Повторить отправку":"Отправить заявку на обучение"}</button>
+ <button data-attention="V2" className={styles["account-primary"]} type="submit" disabled={state==="sending"}>{state==="sending"?"Отправляем…":state==="error"?"Повторить отправку":"Отправить заявку на обучение"}</button>
  {state==="idle"&&<button className={styles["account-secondary"]} type="button" onClick={onBack}>Назад к корзине</button>}
  </form>
  </section>;

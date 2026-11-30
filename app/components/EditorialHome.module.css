@@ -267,7 +267,7 @@
 .root .hero .primary,.root .hero .secondary{border-radius:var(--shape-feature);}
 .root .hero .primary{background:var(--multum-signal);color:var(--multum-ink);border-color:var(--multum-ink);}
 .root .hero .primary:hover{box-shadow:inset 0 0 0 2px var(--multum-ink);}
-.heroCopy h1 span,.navBrand span{color:var(--multum-signal-text);}
+.heroCopy h1 span,.navBrand span{color:var(--multum-ink);}
 .heroArt::after{background:linear-gradient(90deg,rgba(247,245,240,.91) 0%,rgba(247,245,240,.60) 28%,transparent 57%);}
 .navHeader{background:rgba(247,245,240,.96);}
 .homeRoot .navHeader{background:rgba(247,245,240,.84);}
@@ -305,3 +305,16 @@
 .orderDialog{--type-h2:1.5rem;--leading-body:1.5;--tracking-heading:-.015em;}
 .orderDialog p{font-size:var(--type-body);line-height:var(--leading-body);max-inline-size:60ch;}
 .root :is(.primary,.secondary,.navLogin){white-space:normal;overflow-wrap:anywhere;text-align:center;}
+
+/* Attention Lab 004: only marked task actions use Signal. Repeated alternatives remain neutral. */
+.root :is(.primary,button.primary)[data-attention="V2"]{background:var(--attention-signal);color:var(--attention-ink);border:1px solid var(--attention-ink);border-radius:var(--shape-feature);min-height:var(--attention-action-min);transition:background var(--attention-transition),box-shadow var(--attention-transition);}
+.root :is(.primary,button.primary)[data-attention="V2"]:hover{background:var(--attention-signal);color:var(--attention-ink);box-shadow:inset 0 0 0 2px var(--attention-ink);}
+.root .courseRow button.primary,.root .exampleItem button.primary{background:var(--multum-white);color:var(--multum-ink);border-color:var(--multum-line);}
+.root .courseRow button.primary:hover,.root .exampleItem button.primary:hover{border-color:var(--multum-forest);background:var(--multum-sage);color:var(--multum-ink);}
+.root .courseRow button.primary[data-selected=true]{background:var(--multum-sage);color:var(--multum-ink);border-color:var(--multum-forest);}
+.root .navLink[aria-current=page]{box-shadow:0 2px var(--multum-forest);}
+.root .hero .actions{margin-top:var(--attention-isolation);}
+.root [data-attention="V1"]{font-weight:700;}
+.heroArt{pointer-events:none;}
+.portfolioControls button{transition:background var(--attention-transition);}
+@media(prefers-reduced-motion:reduce){.root [data-attention-motion]{animation:none!important;transition:none!important;}}

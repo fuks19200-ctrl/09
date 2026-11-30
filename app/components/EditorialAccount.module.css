@@ -104,3 +104,7 @@
 .account-page-content,.account-dialog,.course-cart-dialog{--type-h1:2rem;--type-h2:1.5rem;--type-h3:1.25rem;--type-lead:1.125rem;--leading-body:1.5;--measure-body:60ch;--tracking-heading:-.015em;line-height:var(--leading-body);font-family:var(--font-family);}
 .course-cart-panel :is(strong,.custom-price,.course-cart-badge),.account-step{font-variant-numeric:tabular-nums lining-nums;}
 .trainingApplication li strong,.account-line>span{white-space:normal;overflow-wrap:anywhere;}
+
+.account-panel [data-attention="V2"].account-primary,.course-cart-panel [data-attention="V2"]:is(.course-cart-continue,.account-primary){background:var(--attention-signal);color:var(--attention-ink);border-color:var(--attention-ink);border-radius:var(--shape-feature);min-height:var(--attention-action-min);}
+.account-panel [data-attention="V2"].account-primary:hover,.course-cart-panel [data-attention="V2"]:is(.course-cart-continue,.account-primary):hover{background:var(--attention-signal);color:var(--attention-ink);box-shadow:inset 0 0 0 2px var(--attention-ink);}
+.account-panel [data-attention="V1"],.course-cart-panel [data-attention="V1"]{font-weight:700;}

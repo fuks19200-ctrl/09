@@ -157,3 +157,17 @@ test("typography scale and text spacing",async({page})=>{
  await expect(page.locator("main")).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path).toBeTruthy();
  }
 });
+
+
+test("attention hierarchy keeps a single primary hero action and visible alternative",async({page})=>{
+ await page.goto("/");const hero=page.locator('[data-attention-scope="hero"]');
+ await expect(hero.locator('[data-attention="V1"]')).toHaveCount(1);
+ await expect(hero.locator('[data-attention="V2"]')).toHaveCount(1);
+ await expect(hero.getByRole("link",{name:"Выбрать обучение"})).toHaveCSS("background-color","rgb(244, 119, 50)");
+ await expect(hero.getByRole("link",{name:"Платформа"})).toBeVisible();
+ await expect(hero.locator('[data-attention="V5"]')).toHaveCSS("pointer-events","none");
+ await hero.getByRole("link",{name:"Выбрать обучение"}).focus();
+ await expect(hero.getByRole("link",{name:"Выбрать обучение"})).toHaveCSS("outline-width","3px");
+ await expect(page.locator('[data-attention-motion="portfolio"]')).toHaveCSS("animation-name","none");
+ await page.goto("/services/project/");await expect(page.locator('[data-attention-scope="project"] [data-attention="V2"]')).toHaveCount(1);
+});

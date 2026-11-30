@@ -111,9 +111,9 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
         {items.length > 0 && <span className={styles["course-cart-badge"]} aria-hidden="true">{items.length}</span>}
       </button>
       <span className={styles["course-cart-sr"]} role="status" aria-live="polite">{announcement}</span>
-      <dialog className={styles["course-cart-dialog"]} ref={dialog} aria-labelledby="course-cart-title" onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
+      <dialog data-attention-scope="cart" className={styles["course-cart-dialog"]} ref={dialog} aria-labelledby="course-cart-title" onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
         <div className={styles["course-cart-panel"]}>
-          <div className={styles["course-cart-heading"]}><h2 id="course-cart-title">Корзина</h2><button type="button" className={styles["course-cart-close"]} aria-label="Закрыть корзину" onClick={() => dialog.current?.close()}><CloseIcon /></button></div>
+          <div className={styles["course-cart-heading"]}><h2 id="course-cart-title" data-attention="V1">Корзина</h2><button type="button" className={styles["course-cart-close"]} aria-label="Закрыть корзину" onClick={() => dialog.current?.close()}><CloseIcon /></button></div>
           {application?<TrainingApplication snapshot={application} onBack={()=>setApplication(null)}/>:<>
           <div className={styles["course-cart-tabs"]} aria-label="Тип корзины">
             <button type="button" aria-pressed={!custom} onClick={() => switchMode("regular")}>Обычная{regularIds.length > 0 ? " · " + regularIds.length : ""}</button>
@@ -138,10 +138,10 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
           )}
           {custom && items.length > 0 && <div className={styles["custom-cart-savings"]}><span>Экономия при выборе от 3 курсов</span><span>{money(originalTotal-total)}</span></div>}
           <div className={styles["course-cart-total"]} aria-live="polite"><span>{custom && remaining > 0 ? "Предварительно" : "Итого"}</span><strong>{money(total)}</strong></div>
-          {custom && <button type="button" className={styles["course-cart-continue"]} disabled={!canConfirm} onClick={() => { if (canConfirm) setConfirmed(true); }}>Сформировать программу</button>}
+          {custom && <button type="button" data-attention={!confirmed&&canConfirm?"V2":undefined} className={confirmed?styles["account-secondary"]:styles["course-cart-continue"]} disabled={!canConfirm} onClick={() => { if (canConfirm) setConfirmed(true); }}>Сформировать программу</button>}
           {custom && confirmed && canConfirm && <div className={styles["custom-cart-confirmed"]} role="status">Программа собрана. Оформите заявку или свяжитесь с нами.<a href={contact} target="_blank" rel="noopener noreferrer">Связаться в Telegram</a></div>}
-          {(!custom||confirmed)&&items.length>0&&(!custom||canConfirm)&&<button type="button" className={styles["course-cart-continue"]} onClick={startApplication}>Оформить заявку на обучение</button>}
-          {custom ? <a className={styles["custom-cart-more"]} href="/courses/programs/custom/" onClick={() => dialog.current?.close()}>Продолжить выбор</a> : <a className={styles["course-cart-continue"]} href="/courses/" onClick={() => dialog.current?.close()}>Продолжить выбор</a>}
+          {(!custom||confirmed)&&items.length>0&&(!custom||canConfirm)&&<button type="button" data-attention="V2" className={styles["course-cart-continue"]} onClick={startApplication}>Оформить заявку на обучение</button>}
+          {custom ? <a className={styles["custom-cart-more"]} href="/courses/programs/custom/" onClick={() => dialog.current?.close()}>Продолжить выбор</a> : <a className={items.length?styles["custom-cart-more"]:styles["course-cart-continue"]} data-attention={items.length?undefined:"V2"} href="/courses/" onClick={() => dialog.current?.close()}>Продолжить выбор</a>}
           </>}
         </div>
       </dialog>
