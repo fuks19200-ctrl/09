@@ -7,7 +7,6 @@ import './home-hero.css';
 import './ribbon-background.css';
 import './portfolio-editorial.css';
 import './portfolio-gallery.css';
-import './account.css';
 import './mobile-and-collections.css';
 import './services.css';
 import './portfolio-portrait.css';
