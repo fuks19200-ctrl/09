@@ -36,3 +36,8 @@
 @media(max-width:800px){.wall{grid-template-columns:repeat(var(--lane-count-mobile),minmax(0,1fr));}.lane:nth-child(n+4){display:none;}}
 @media(prefers-reduced-motion:reduce){.group:nth-child(2){display:none;}}
 .hero .toggle{min-inline-size:min(100%,240px);}
+
+/* Keep motion controls outside the floating cart's bottom-right interaction zone. */
+.status{justify-content:flex-start;bottom:max(24px,env(safe-area-inset-bottom));right:calc(88px + env(safe-area-inset-right));}
+.hero .toggle{min-inline-size:0;max-inline-size:100%;padding:10px 16px;}
+@media(max-width:800px){.status{left:20px;right:84px;bottom:max(24px,env(safe-area-inset-bottom));}.hero .toggle{font-size:var(--type-caption);}}

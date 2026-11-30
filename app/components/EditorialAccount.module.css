@@ -132,3 +132,5 @@
 @media(max-width:480px){.account-page-content .account-panel{padding:var(--space-16);}.passwordToggle{padding:8px;}.checkoutSteps{font-size:12px;}.requestReceipt{padding:var(--space-16);}}
 
 .custom-cart-savings>span:last-child{white-space:nowrap;flex:none;font-variant-numeric:tabular-nums lining-nums;}.custom-cart-savings>span:first-child{min-width:0;overflow-wrap:anywhere;}.passwordToggle:hover{background:var(--multum-paper);color:var(--multum-ink);}
+
+.savedGuest{border-top:1px solid var(--multum-line);padding-top:12px;}.savedGuest summary{cursor:pointer;font-size:var(--type-small);font-weight:600;min-height:44px;display:flex;align-items:center;}.savedGuest summary::before{content:"+";margin-right:8px;color:var(--multum-signal-text);}.savedGuest[open] summary::before{content:"−";}.savedGuest .account-section{padding-top:12px;}.savedGuest .account-section h3{font-size:var(--type-h3);}

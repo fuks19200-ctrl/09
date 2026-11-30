@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import {courses,directions} from "../data/courses";
 import styles from "./Discovery.module.css";
-const storage="multum-shortlist-v1";
+import {readShortlist,writeShortlist,shortlistKey} from "../data/shortlist";
 const glossary=[
  ["Промпт","Инструкция модели: задача, контекст, требования и формат результата. Чем точнее условия, тем проще проверить ответ."],
  ["Контекст","Информация, доступная модели при обработке запроса. Не включайте секретные данные и проверяйте ограничения конкретного инструмента."],
@@ -13,12 +13,11 @@ const glossary=[
 ] as const;
 export default function DiscoveryLab(){
  const [selected,setSelected]=useState(directions[0].slug);
- const [saved,setSaved]=useState<string[]>([]),[ready,setReady]=useState(false);
+ const [saved,setSaved]=useState<string[]>([]);
  const [task,setTask]=useState(""),[audience,setAudience]=useState(""),[format,setFormat]=useState("Список с пояснениями"),[prompt,setPrompt]=useState(""),[notice,setNotice]=useState("");
- useEffect(()=>{try{const v:unknown=JSON.parse(localStorage.getItem(storage)||"[]");if(Array.isArray(v))setSaved(v.filter(x=>typeof x==="string"&&courses.some(c=>c.theme===x)));}catch{}setReady(true);},[]);
- useEffect(()=>{if(ready)try{localStorage.setItem(storage,JSON.stringify(saved));}catch{}},[ready,saved]);
+ useEffect(()=>{setSaved(readShortlist());const sync=(e:StorageEvent)=>{if(e.key===shortlistKey||e.key===null)setSaved(readShortlist());};window.addEventListener("storage",sync);return()=>window.removeEventListener("storage",sync);},[]);
  const d=directions.find(x=>x.slug===selected)||directions[0];
- const toggle=(id:string)=>setSaved(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
+ const toggle=(id:string)=>{const v=readShortlist();const next=v.includes(id)?v.filter(x=>x!==id):[...v,id];if(writeShortlist(next))setSaved(next);else setNotice("Браузер не разрешает сохранение списка.");};
  const list=courses.filter(c=>d.modules.includes(c.name));
  function make(e:React.FormEvent){e.preventDefault();setNotice("");setPrompt(["Задача: "+task.trim(),"Аудитория: "+(audience.trim()||"уточни, если она важна для задачи"),"Формат результата: "+format,"Ограничения: не выдумывай факты; обозначь предположения, вопросы и неизвестные данные.","Проверка: предложи критерии качества и проверь, соответствует ли результат задаче."].join("\n\n"));}
  async function copy(){try{await navigator.clipboard.writeText(prompt);setNotice("Промпт скопирован.");}catch{setNotice("Выделите и скопируйте текст вручную.");}}

@@ -27,14 +27,14 @@ export default function EditorialPortfolio({works,standalone=false}:{works:Work[
   <div className={styles.wall} data-attention="V5" aria-hidden="true" style={{"--lane-count":count,"--lane-count-mobile":Math.min(3,count)} as CSSProperties}>
    {lanes.map((lane,n)=><div className={styles.lane} data-portfolio-lane={n} key={n} style={{"--lane-duration":durations[n]+"s","--lane-delay":(-durations[n]*phases[n])+"s"} as CSSProperties}>
     <div className={styles.track} data-attention-motion="portfolio">
-     {[0,1].map(copy=><div className={styles.group} key={copy}>{lane.map((w,i)=><figure className={styles.tile} key={w.src+"-"+i}><ResponsiveImage sizes="(max-width: 800px) 48vw, 25vw" src={w.src} alt="" draggable={false} decoding="async" loading="lazy"/></figure>)}</div>)}
+     {[0,1].map(copy=><div className={styles.group} key={copy}>{lane.map((w,i)=><figure className={styles.tile} data-showcase-source={w.src} key={w.src+"-"+i}><ResponsiveImage sizes="(max-width: 800px) 48vw, 25vw" src={w.src} alt="" draggable={false} decoding="async" loading="lazy"/></figure>)}</div>)}
     </div>
    </div>)}
   </div>
   <div className={styles.veil} aria-hidden="true"/>
   <div className={styles.copy}>
    <p className={styles.kicker}>MULTUM AI — PORTFOLIO</p>
-   <Heading id="editorial-portfolio-title" data-attention="V1">Идеи становятся<br/>реальностью.</Heading>
+   <Heading id="editorial-portfolio-title" data-attention="V1">Идеи становятся<br/> реальностью.</Heading>
    <p className={styles.subtitle} data-attention="V3">От первого промпта до готового продукта.</p>
    <div className={styles.actions}><a className={styles.primary} data-attention="V2" href="/portfolio/works/">Все работы <span aria-hidden="true">↗</span></a><a className={styles.secondary} href="/courses/">Направления обучения</a></div>
   </div>

@@ -6,6 +6,7 @@ import type { SupabaseClient, User } from "@supabase/supabase-js";
 // Auth is loaded on demand; public pages without a session do not load the Supabase client.
 import { questions, sanitizeAnswers, recommendations, answerText, optionLabel, type Answers } from "../data/account-questions";
 import { useCart } from "./CourseCart";
+import AccountShortlist from "./AccountShortlist";
 import { courses, programs, creativeBundle, customCoursePrice, parseCoursePrice, customProgramMin } from "../data/courses";
 
 type Screen="login"|"forgot"|"reset"|"questions"|"signup"|"confirm"|"account"|"preview";
@@ -40,7 +41,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const [client,setClient]=useState<SupabaseClient|null>(null);
   const [user,setUser]=useState<User|null>(null);
   const [screen,setScreen]=useState<Screen>("login");
-  const [accountTab,setAccountTab]=useState<"profile"|"recommendations"|"purchases"|"basket">("profile");
+  const [accountTab,setAccountTab]=useState<"profile"|"recommendations"|"purchases"|"basket"|"saved">("profile");
   const accountBody=useRef<HTMLDivElement>(null);
   const [answers,setAnswers]=useState<Answers>({});
   const [step,setStep]=useState(0);
@@ -167,7 +168,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
           <div className={styles["account-controls"]}><button type="button" className={styles["account-secondary"]} disabled={busy} onClick={()=>step>0?(setStep(step-1),setNotice("")):change(editing?"account":"login")}>Назад</button><button type="button" data-attention="V2" className={styles["account-primary"]} disabled={busy||!(Array.isArray(value)?value.length:typeof value==="string"&&value.trim())} onClick={()=>void advance()}>{step===questions.length-1?"Готово":"Далее"}</button></div>
         </>:isProfile?<><p className={styles["account-eyebrow"]}>{screen==="preview"?"Предпросмотр анкеты":"Личный кабинет"}</p><h2 id="account-title" data-attention="V1">{name||"Ваш профиль"}</h2>{screen==="preview"?<p className={styles["account-muted"]}>Это предварительный профиль, аккаунт ещё не создан.</p>:<p className={styles["account-muted"]}>{user?.email}</p>}
           {screen==="account"&&<nav data-attention="V4" className={styles["account-profile-tabs"]} aria-label="Разделы личного кабинета">
-            {([{id:"profile",label:"Профиль"},{id:"recommendations",label:"Рекомендации"},{id:"purchases",label:"Мои покупки"},{id:"basket",label:"Корзина"}] as const).map(tab=><button key={tab.id} type="button" aria-pressed={accountTab===tab.id} onClick={()=>setAccountTab(tab.id)}>{tab.label}</button>)}
+            {([{id:"profile",label:"Профиль"},{id:"recommendations",label:"Рекомендации"},{id:"purchases",label:"Мои покупки"},{id:"saved",label:"Избранное"},{id:"basket",label:"Корзина"}] as const).map(tab=><button key={tab.id} type="button" aria-pressed={accountTab===tab.id} onClick={()=>setAccountTab(tab.id)}>{tab.label}</button>)}
           </nav>}
           {(screen==="preview"||accountTab==="profile")&&<div className={styles["account-profile-content"]}>
           <div className={styles["account-profile-grid"]}>{[["Уровень","level"],["Сфера","work"],["Цель","goal"],["Желаемый доход","income"],["Интересы","interests"],["Что мешает","barrier"]].map(([label,key])=>answerText(displayProfile,key)?<div key={key}><small>{label}</small><p>{answerText(displayProfile,key)}</p></div>:null)}</div>
@@ -178,6 +179,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
             {recs.map(r=><a className={styles["account-recommendation"]} key={r.id} href={r.href}><div><strong>{r.name}</strong><p>{r.reason}</p></div><span>{r.price} →</span></a>)}
           </section>}
           {screen==="account"&&accountTab==="purchases"&&<section className={styles["account-section"]}><h3>Купленные продукты</h3>{purchaseStatus==="loading"?<p>Загрузка…</p>:purchaseStatus==="error"?<p className={styles["account-muted"]}>Не удалось загрузить покупки.</p>:!purchases.length?<div className={styles.emptyState}><p>Подтверждённых покупок пока нет.</p><a className={styles["account-link"]} href="/courses/">Посмотреть программы обучения</a></div>:purchases.map(p=><div className={styles["account-line"]} key={p.id}><div><strong>{p.product_name}</strong><p>{p.description}</p></div><span>{money(p.amount)}</span></div>)}</section>}
+          {screen==="account"&&accountTab==="saved"&&<AccountShortlist/>}
           {screen==="account"&&accountTab==="basket"&&<section className={styles["account-section"]}><h3>В корзине</h3><p className={styles["account-muted"]}>Выбранные курсы в этом браузере.</p><CartSummary close={close}/></section>}
           {screen==="preview"&&<button data-attention="V2" className={styles["account-primary"]} type="button" onClick={()=>change("signup")}>Продолжить регистрацию</button>}
         </>:screen==="confirm"?<><h2 id="account-title" data-attention="V1">Подтвердите почту</h2><p>Откройте письмо со ссылкой для подтверждения. После этого войдите в кабинет.</p><button type="button" data-attention="V2" className={styles["account-primary"]} onClick={()=>change("login")}>Ко входу</button></>:<>
@@ -192,6 +194,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
             {screen==="signup"&&<p className={styles["account-muted"]}>Ответы сохранятся в вашем профиле после регистрации. Пароль не входит в анкету.</p>}
             <button data-attention="V2" className={styles["account-primary"]} type="submit" disabled={busy||!client}>{busy?"Загрузка…":screen==="forgot"?"Отправить ссылку":screen==="reset"?"Сохранить пароль":screen==="signup"?"Зарегистрироваться":"Войти"}</button>
           </form>
+          {screen==="login"&&<details className={styles.savedGuest}><summary>Сохранённые курсы из AI Lab</summary><AccountShortlist/></details>}
           {screen==="login"?<div className={styles["account-auth-links"]}><button type="button" className={styles["account-link"]} onClick={()=>begin()}>Регистрация</button><button type="button" className={styles["account-link"]} onClick={()=>change("forgot")}>Забыли пароль?</button></div>:<button type="button" className={styles["account-link"]} onClick={()=>change(screen==="signup"?"questions":"login")}>Назад</button>}
           {screen==="signup"&&<button className={styles["account-secondary"]} type="button" onClick={()=>change("preview")}>Посмотреть мой профиль и рекомендации</button>}
         </>}
