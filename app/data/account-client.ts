@@ -1,8 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
 import config from "./account-config.json";
+import {backendAllowed} from "./backend-policy";
 
 // Only a public/publishable browser key may be configured here.
 export function createAccountClient() {
+  if(!backendAllowed())return null;
   const url=config.url.trim();
   const key=config.publishableKey.trim();
   if (!url || !key || !key.startsWith("sb_publishable_")) return null;
@@ -13,6 +15,7 @@ export function createAccountClient() {
 // Do not send a signup confirmation email if the requested password-only mode
 // is not enabled in the shop project's Auth settings.
 export async function canSignUpWithoutConfirmation(): Promise<boolean> {
+  if(!backendAllowed())return false;
   const response = await fetch(config.url.replace(/\/$/,"")+"/auth/v1/settings", {
     headers: { apikey: config.publishableKey },
     cache: "no-store"

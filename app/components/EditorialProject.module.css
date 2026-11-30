@@ -18,8 +18,8 @@
 .lab-goals button,.lab-demo-steps button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;min-height:52px;padding:14px 16px;border:1px solid #ccc;border-radius:var(--shape-control);background:#fff;color:var(--multum-ink);box-shadow:none;font-size:14px;}
 .lab-goals button[aria-pressed=true],.lab-demo-steps button[aria-pressed=true]{background:var(--multum-ink);color:#fff;border-color:var(--multum-ink);}
 .lab-goals small{font-size:12px;font-weight:400;line-height:1.5;}
-.lab-fields label{display:grid;gap:var(--space-8);font-size:13px;font-weight:650;}
-.lab-fields :is(input,select,textarea){width:100%;min-width:0;min-height:48px;padding:13px 14px;border:1px solid #bbb;border-radius:var(--shape-control);background:#fff;color:var(--multum-ink);font:500 16px/1.4 var(--font-montserrat),sans-serif;}
+ .lab-fields label{display:grid;gap:var(--space-8);font-size:var(--type-small);font-weight:var(--weight-semibold);}
+.lab-fields :is(input,select,textarea){width:100%;min-width:0;min-height:48px;padding:13px 14px;border:1px solid #bbb;border-radius:var(--shape-control);background:#fff;color:var(--multum-ink);font-family:var(--font-family);font-size:var(--type-body);font-weight:var(--weight-medium);line-height:1.4;}
 .lab-fields textarea{resize:vertical;}
 .lab-total{display:grid;gap:10px;border-block:1px solid #ccc;padding:25px 0;}
 .lab-total strong{font-size:var(--type-h2);line-height:var(--leading-heading);letter-spacing:var(--tracking-heading);font-weight:var(--weight-bold);font-variant-numeric:tabular-nums lining-nums;}
@@ -46,3 +46,6 @@
 
 /* Shared task action states. Ink on hover, White on pressed (contrast >= 4.5:1). */
 .multum-lab .studio-primary[data-attention=V2]:hover{background:var(--color-action-hover);color:var(--color-on-action);box-shadow:none;}.multum-lab .studio-primary[data-attention=V2]:active{background:var(--color-action-pressed);color:var(--color-on-action-pressed);}.lab-fields,.lab-result{gap:var(--cog-group-gap);}.lab-goals,.lab-related{gap:var(--cog-related-gap);}
+
+/* Interactive field boundaries use the existing contrast-checked semantic line. */
+.lab-fields :is(input,select,textarea){border-color:var(--color-control-border);}

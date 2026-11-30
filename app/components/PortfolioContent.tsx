@@ -55,7 +55,9 @@ export default function PortfolioContent({ standalone = false, galleryOnly = fal
   // Keep the selected covers first, supplement with distinct stills to fill
   // a complete animated viewport without recycling the same images nearby.
   const coverSet=new Set(covers.map(card=>card.src));
-  const showcase=[...covers.filter(card=>!card.moving),...cards.filter(card=>!card.moving&&!coverSet.has(card.src))].slice(0,30);
+  // Campaign-facing selection: keep documentary rural architecture in its own collection.
+  const isShowcase=(card:(typeof cards)[number])=>!card.moving&&!(card.theme==="architecture"&&!/multum-work-architecture-0[45]\.webp$/.test(card.src));
+  const showcase=[...covers.filter(isShowcase),...cards.filter(card=>isShowcase(card)&&!coverSet.has(card.src))].slice(0,30);
   if (editorial && !galleryOnly) return <EditorialPortfolio standalone={standalone} works={showcase.map(({src,title,theme})=>({src,title,theme}))}/>;
   if (galleryOnly) return <PortfolioGallery cards={cards} initialCollection={initialCollection}/>;
   return <section id="portfolio" className={"portfolio-section portfolio-section--live"+(standalone?" portfolio-section--standalone":"")} aria-label="Портфолио MULTUM AI">

@@ -15,3 +15,6 @@
 .results i{font-style:normal;}
 
 .dialog{--type-h2:1.5rem;--leading-body:1.5;--tracking-heading:-.015em;line-height:var(--leading-body);}
+
+/* OS 5.0: dialog close and search field remain usable at narrow widths. */
+.top{gap:var(--space-12);}.top label{min-width:0;overflow-wrap:anywhere;}.top button,.trigger{width:var(--control-height);height:var(--control-height);min-width:var(--control-height);min-height:var(--control-height);flex-shrink:0;border-color:var(--multum-line);}.dialog input{border-color:var(--multum-line);}.results a{min-block-size:var(--control-height);}

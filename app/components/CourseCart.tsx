@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./EditorialAccount.module.css";
+import {commercialEvent} from "../data/commercial-events";
 import TrainingApplication,{type TrainingApplicationSnapshot} from "./TrainingApplication";
 import { courses, programs, creativeBundle, customProgramMin, customProgramDiscount, parseCoursePrice, customCoursePrice, contact } from "../data/courses";
 
@@ -77,6 +78,7 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
   function add(id: string) {
     const item = catalogue.find((entry) => entry.id === id);
     if (!ready || !item) return;
+    if ((mode==="custom"?customIds:regularIds).includes(id)||(mode==="regular"&&regularIds.includes(creativeBundle.theme)&&coveredByCreative(id)))return;
     if (mode === "custom") {
       if (!eligible.has(id)) return;
       setCustomIds((previous) => previous.includes(id) ? previous : [...previous, id]);
@@ -85,6 +87,7 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
       setRegularIds((previous) => normalizeIds(previous.includes(id) ? previous : [...previous, id]));
     }
     setAnnouncement(item.name + " — добавлено в корзину");
+    commercialEvent("add_to_cart",{productId:id,properties:{mode}});
   }
   function remove(id: string) {
     if (mode === "custom") {
@@ -101,7 +104,7 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
   const total = items.reduce((sum, item) => sum + (custom ? customCoursePrice(item.price) : item.price), 0);
   const remaining = Math.max(0, customProgramMin - customIds.length);
   const canConfirm = custom && remaining === 0;
-  function startApplication(){if(!items.length||(custom&&!canConfirm))return;setApplication({mode,items:items.map(item=>({...item,price:custom?customCoursePrice(item.price):item.price})),total});}
+  function startApplication(){if(!items.length||(custom&&!canConfirm))return;commercialEvent("application_started",{properties:{kind:"training",mode}});setApplication({mode,items:items.map(item=>({...item,price:custom?customCoursePrice(item.price):item.price})),total});}
 
   return (
     <CartContext.Provider value={{ ids, regularIds, customIds, mode, ready, add, open, setMode: switchMode }}>
@@ -115,14 +118,15 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
         <div className={styles["course-cart-panel"]}>
           <div className={styles["course-cart-heading"]}><h2 id="course-cart-title" data-attention="V1">Корзина</h2><button type="button" className={styles["course-cart-close"]} aria-label="Закрыть корзину" onClick={() => dialog.current?.close()}><CloseIcon /></button></div>
           {application?<TrainingApplication snapshot={application} onBack={()=>setApplication(null)}/>:<>
-          <div className={styles["course-cart-tabs"]} aria-label="Тип корзины">
+          <ol className={styles.checkoutSteps} aria-label="Этапы оформления"><li aria-current="step"><b>01</b> Выбор</li><li><b>02</b> Заявка</li><li><b>03</b> Согласование</li></ol>
+          <div className={styles["course-cart-tabs"]} role="group" aria-label="Тип корзины">
             <button type="button" aria-pressed={!custom} onClick={() => switchMode("regular")}>Обычная{regularIds.length > 0 ? " · " + regularIds.length : ""}</button>
             <button type="button" aria-pressed={custom} onClick={() => switchMode("custom")}>Своя программа{customIds.length > 0 ? " · " + customIds.length : ""}</button>
           </div>
           {custom && <div className={styles["custom-cart-status"]} role="status">
             <strong>Скидка {customProgramDiscount}% · от {customProgramMin} курсов</strong>
             <p>{remaining > 0 ? "Выберите ещё " + remaining + " курс(а), чтобы собрать программу." : "Минимальное количество курсов выбрано."}</p>
-            <div className={styles["custom-cart-progress"]}><span style={{width: Math.min(100, customIds.length / customProgramMin * 100) + "%"}} /></div>
+            <div className={styles["custom-cart-progress"]} role="progressbar" aria-label="Курсы для своей программы" aria-valuemin={0} aria-valuemax={customProgramMin} aria-valuenow={Math.min(customIds.length,customProgramMin)}><span style={{width: Math.min(100, customIds.length / customProgramMin * 100) + "%"}} /></div>
           </div>}
           {items.length === 0 ? <p className={styles["course-cart-empty"]}>Выберите курсы — они появятся здесь.</p> : (
             <ul className={styles["course-cart-list"]}>
@@ -136,12 +140,13 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
               ))}
             </ul>
           )}
-          {custom && items.length > 0 && <div className={styles["custom-cart-savings"]}><span>Экономия при выборе от 3 курсов</span><span>{money(originalTotal-total)}</span></div>}
+          {custom && items.length > 0 && <div className={styles["custom-cart-savings"]}><span>{remaining>0?"Возможная экономия при выборе от "+customProgramMin+" курсов":"Экономия при выборе от "+customProgramMin+" курсов"}</span><span>{money(originalTotal-total)}</span></div>}
           <div className={styles["course-cart-total"]} aria-live="polite"><span>{custom && remaining > 0 ? "Предварительно" : "Итого"}</span><strong>{money(total)}</strong></div>
+          {items.length>0&&<p className={styles.cartTerms}>Сумма предварительная. Оформление заявки не требует онлайн-оплаты.</p>}
           {custom && <button type="button" data-attention={!confirmed&&canConfirm?"V2":undefined} className={confirmed?styles["account-secondary"]:styles["course-cart-continue"]} disabled={!canConfirm} onClick={() => { if (canConfirm) setConfirmed(true); }}>Сформировать программу</button>}
           {custom && confirmed && canConfirm && <div className={styles["custom-cart-confirmed"]} role="status">Программа собрана. Оформите заявку или свяжитесь с нами.<a href={contact} target="_blank" rel="noopener noreferrer">Связаться в Telegram</a></div>}
           {(!custom||confirmed)&&items.length>0&&(!custom||canConfirm)&&<button type="button" data-attention="V2" className={styles["course-cart-continue"]} onClick={startApplication}>Оформить заявку на обучение</button>}
-          {custom ? <a className={styles["custom-cart-more"]} href="/courses/programs/custom/" onClick={() => dialog.current?.close()}>Продолжить выбор</a> : <a className={items.length?styles["custom-cart-more"]:styles["course-cart-continue"]} data-attention={items.length?undefined:"V2"} href="/courses/" onClick={() => dialog.current?.close()}>Продолжить выбор</a>}
+          {custom ? <a className={remaining>0?styles["course-cart-continue"]:styles["custom-cart-more"]} data-attention={remaining>0?"V2":undefined} href="/courses/programs/custom/" onClick={() => dialog.current?.close()}>Продолжить выбор</a> : <a className={items.length?styles["custom-cart-more"]:styles["course-cart-continue"]} data-attention={items.length?undefined:"V2"} href="/courses/" onClick={() => dialog.current?.close()}>Продолжить выбор</a>}
           </>}
         </div>
       </dialog>
@@ -149,13 +154,13 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function AddCourseButton({ courseId, className, label = "Выбрать курс" }: { courseId: string; className?: string; label?: string }) {
+export function AddCourseButton({ courseId, className, label = "Выбрать курс", primaryAction=false, selectedLabel }: { courseId: string; className?: string; label?: string; primaryAction?: boolean; selectedLabel?: string }) {
   const cart = useCart();
   const allowed = cart.mode !== "custom" || eligible.has(courseId);
   const included = cart.mode === "regular" && cart.ids.includes(creativeBundle.theme) && coveredByCreative(courseId);
   const selected = cart.ids.includes(courseId) || included;
   const name = catalogue.find((item) => item.id === courseId)?.name || "курс";
-  return <button type="button" className={(className || "") + " "+styles["course-cart-add"]} disabled={!cart.ready} aria-label={(selected ? "Открыть корзину: " : "Добавить в корзину: ") + name} data-selected={selected} onClick={() => { if (!allowed) { cart.setMode("regular"); return; } if (selected) cart.open(); else cart.add(courseId); }}>{!allowed ? "Обычная покупка" : included ? "В составе Творчество и дизайн" : selected ? "В корзине ✓" : label}</button>;
+  return <button type="button" className={(className || "") + " "+styles["course-cart-add"]} disabled={!cart.ready} aria-label={(selected ? "Открыть корзину: " : "Добавить в корзину: ") + name} data-selected={selected} data-attention={primaryAction?"V2":undefined} onClick={() => { if (!allowed) { cart.setMode("regular"); return; } if (selected) cart.open(); else cart.add(courseId); }}>{!allowed ? "Обычная покупка" : included ? "В составе Творчество и дизайн" : selected ? (selectedLabel||"В корзине ✓") : label}</button>;
 }
 export function StartCustomProgram({href="/courses/programs/custom/"}:{href?:string}={}) {
   const cart = useCart();

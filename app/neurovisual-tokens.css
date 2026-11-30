@@ -1,5 +1,5 @@
 /* MULTUM Neurovisual Lab 01 — shared semantic tokens. */
-:root{--multum-paper:#F7F5F0;--multum-white:#FFFFFF;--multum-ink:#181B19;--multum-forest:#173D32;--multum-signal:#F47732;--multum-lavender:#D6CBEF;--multum-rose:#E8B9C6;--multum-sage:#B8C8B0;--multum-line:#858B83;--multum-muted:#585F59;--multum-focus:#6544A5;--multum-signal-text:#A43D12;--multum-ease:cubic-bezier(.2,.8,.2,1);}
+:root{--multum-paper:#F7F5F0;--multum-white:#FFFFFF;--multum-ink:#181B19;--multum-forest:#173D32;--multum-signal:#F47732;--multum-lavender:#D6CBEF;--multum-rose:#E8B9C6;--multum-sage:#B8C8B0;--multum-line:#858B83;--multum-muted:#585F59;--multum-focus:#A43D12;--multum-signal-text:#A43D12;--multum-ease:cubic-bezier(.2,.8,.2,1);}
 
 /* Shape Lab 02 — Soft Precision. Semantic usage is a design decision, not an experimental result. */
 :root{--shape-r0:0px;--shape-r4:4px;--shape-r8:8px;--shape-r12:12px;--shape-r16:16px;--shape-r24:24px;--shape-r32:32px;--shape-pill:999px;--shape-control:var(--shape-r12);--shape-feature:var(--shape-r16);--shape-panel:var(--shape-r16);--shape-dialog:var(--shape-r24);--space-8:8px;--space-12:12px;--space-16:16px;--space-24:24px;--space-32:32px;--space-48:48px;--control-height:48px;}

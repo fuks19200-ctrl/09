@@ -10,7 +10,7 @@
 .account-wordmark em{font-style:normal;color:var(--multum-signal-text);}
 .account-body{display:grid;align-content:start;gap:var(--space-24);min-width:0;}
 .account-dialog .account-body{padding:var(--commerce-space);overflow:auto;max-height:calc(100dvh - 100px);}
-.account-body h2{font-size:var(--type-h1);line-height:var(--leading-heading);letter-spacing:var(--tracking-heading);font-weight:var(--weight-bold);margin:0;overflow-wrap:anywhere;}
+.account-body :is(h1,h2){font-size:var(--type-h1);line-height:var(--leading-heading);letter-spacing:var(--tracking-heading);font-weight:var(--weight-bold);margin:0;overflow-wrap:anywhere;}
 .account-body h3{font-size:var(--type-h2);line-height:var(--leading-heading);letter-spacing:var(--tracking-heading);margin:0;font-weight:var(--weight-semibold);}
 .account-body p{font-size:var(--type-body);line-height:var(--leading-body);margin:0;overflow-wrap:anywhere;letter-spacing:var(--tracking-body);font-weight:var(--weight-regular);max-width:var(--measure-body);}
 .account-body .account-eyebrow{font-size:var(--type-caption);font-weight:var(--weight-semibold);letter-spacing:.08em;text-transform:uppercase;}
@@ -54,7 +54,7 @@
 .account-dialog,.course-cart-dialog{position:fixed;inset:0;margin:auto;width:min(620px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid #ddd;border-radius:var(--shape-dialog);background:#fff;box-shadow:0 18px 80px #0003;overflow:auto;}
 .account-dialog--wide{width:min(1000px,calc(100vw - 24px));}
 .account-dialog::backdrop,.course-cart-dialog::backdrop{background:#0006;backdrop-filter:blur(5px);}
-.account-close,.course-cart-close,.course-cart-remove{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-color:#ddd;font-size:22px;}
+.account-close,.course-cart-close,.course-cart-remove{flex:none;width:var(--control-height);height:var(--control-height);min-height:var(--control-height);padding:0;border-color:#ddd;font-size:22px;}
 .course-cart-trigger{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:45;display:grid;place-items:center;width:54px;height:54px;min-height:54px;padding:0;border-radius:50%;background:#fff;color:var(--multum-ink);border:1px solid #ddd;box-shadow:0 5px 24px #0001;cursor:pointer;}
 .course-cart-badge{position:absolute;right:-3px;top:-3px;min-width:20px;height:20px;padding:2px 4px;border-radius:50%;display:grid;place-items:center;background:var(--multum-signal);color:var(--multum-ink);font-size:11px;font-weight:700;}
 .course-cart-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
@@ -98,7 +98,7 @@
 .trainingApplication [role="alert"]{color:#9b251b;}
 .trainingApplication .account-primary{background:var(--multum-ink);color:#fff;}
 
-.account-page-content{background:var(--multum-paper);}.account-page-content .account-panel{background:var(--multum-white);padding:clamp(16px,3vw,36px);border-radius:var(--shape-panel);}.account-panel .account-primary,.course-cart-panel .course-cart-continue,.trainingApplication .account-primary{background:var(--multum-forest);border-color:var(--multum-forest);color:var(--multum-white);}.account-choices button[aria-pressed=true],.course-cart-tabs button[aria-pressed=true]{background:var(--multum-sage);color:var(--multum-ink);border-color:var(--multum-forest);}.account-body progress::-webkit-progress-value,.account-body progress::-moz-progress-bar,.custom-cart-progress span{background:var(--multum-forest);}.account-profile-tabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--multum-forest);}.custom-cart-status,.custom-cart-confirmed{background:var(--multum-sage);color:var(--multum-ink);}.account-panel :is(a,button):focus-visible,.course-cart-panel :is(a,button):focus-visible,.course-cart-trigger:focus-visible{outline-color:var(--multum-focus);}
+.account-page-content{background:var(--multum-paper);}.account-page-content .account-panel{background:var(--multum-white);padding:clamp(16px,3vw,36px);border-radius:var(--shape-panel);}.account-panel .account-primary,.course-cart-panel .course-cart-continue,.trainingApplication .account-primary{background:var(--multum-forest);border-color:var(--multum-forest);color:var(--multum-white);}.account-choices button[aria-pressed=true],.course-cart-tabs button[aria-pressed=true]{background:var(--multum-sage);color:var(--multum-ink);border-color:var(--multum-forest);}.account-body progress::-webkit-progress-value{background:var(--multum-forest);}.account-body progress::-moz-progress-bar{background:var(--multum-forest);}.custom-cart-progress span{background:var(--multum-forest);}.account-profile-tabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--multum-forest);}.custom-cart-status,.custom-cart-confirmed{background:var(--multum-sage);color:var(--multum-ink);}.account-panel :is(a,button):focus-visible,.course-cart-panel :is(a,button):focus-visible,.course-cart-trigger:focus-visible{outline-color:var(--multum-focus);}
 
 /* Portals are outside the page shell; give them the same Product density. */
 .account-page-content,.account-dialog,.course-cart-dialog{--type-h1:2rem;--type-h2:1.5rem;--type-h3:1.25rem;--type-lead:1.125rem;--leading-body:1.5;--measure-body:60ch;--tracking-heading:-.015em;line-height:var(--leading-body);font-family:var(--font-family);}
@@ -114,3 +114,35 @@
 .account-panel [data-attention=V2].account-primary:active,.course-cart-panel [data-attention=V2]:is(.course-cart-continue,.account-primary):active{background:var(--color-action-pressed);color:var(--color-on-action-pressed);}
 .account-body{gap:var(--cog-group-gap);}.account-form{gap:var(--cog-related-gap);}.trainingFields{gap:var(--space-16);}.trainingApplication [role=alert]{color:var(--color-error);}.trainingFields textarea{min-height:var(--control-height);}
 @media(max-width:480px){.account-page-content{padding:var(--space-32) var(--page-inset);}.account-page-content .account-panel{padding:var(--space-16);}.course-cart-total{flex-wrap:wrap;}.account-controls{gap:var(--space-8);}.account-controls>*{min-width:0;}}
+
+/* Conversion 4 / Product surfaces — task context, progress and receipts. */
+.account-page-content{min-height:calc(100svh - 76px);padding-inline:var(--page-inset);}
+.account-page-content .account-panel{border:1px solid var(--multum-line);border-radius:var(--shape-dialog);padding:clamp(var(--space-24),4vw,var(--space-48));}
+.account-field input,.trainingFields textarea{border-color:var(--multum-line);font-weight:var(--weight-regular);}
+.questionHelp,.cartTerms{font-size:var(--type-small)!important;line-height:1.6;color:var(--multum-muted);margin:0;}
+.passwordField{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-8);min-width:0;}.passwordToggle{min-height:48px;padding:8px 12px;border-color:var(--multum-line);font-size:var(--type-caption);background:var(--multum-white);color:var(--multum-ink);border-radius:var(--shape-control);}
+.account-profile-tabs button[aria-pressed=true]{color:var(--multum-forest);font-weight:var(--weight-bold);}
+.account-choices button[aria-pressed=true]{border-color:var(--multum-forest);background:var(--multum-sage);color:var(--multum-ink);}
+.emptyState{padding:var(--space-24);background:var(--multum-paper);border-radius:var(--shape-panel);display:grid;gap:var(--space-12);}
+.checkoutSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;gap:var(--space-8);font-size:var(--type-caption);line-height:1.4;}
+.checkoutSteps li{padding:var(--space-8) 0;border-top:2px solid var(--multum-line);overflow-wrap:anywhere;color:var(--multum-muted);}.checkoutSteps b{display:block;font-variant-numeric:tabular-nums;margin-bottom:4px;}.checkoutSteps li[aria-current=step]{border-color:var(--multum-forest);font-weight:var(--weight-semibold);color:var(--multum-forest);}
+.requestReceipt{display:grid;gap:var(--space-16);background:var(--multum-sage);border:1px solid var(--multum-forest);border-radius:var(--shape-panel);padding:var(--space-24);}.receiptLabel{font-size:var(--type-caption);font-weight:var(--weight-semibold);color:var(--multum-forest);}
+.formGroupTitle{font-size:var(--type-body);font-weight:var(--weight-semibold);margin:0;}.trainingFields legend{padding:0 0 var(--space-16);}.trainingConsent{font-size:var(--type-small);}.trainingConsent input{width:20px;height:20px;accent-color:var(--multum-forest);}
+.account-panel :is(a,button):focus-visible,.course-cart-panel :is(a,button):focus-visible,.course-cart-trigger:focus-visible{outline:3px solid var(--multum-focus);outline-offset:3px;}
+@media(max-width:480px){.account-page-content .account-panel{padding:var(--space-16);}.passwordToggle{padding:8px;}.checkoutSteps{font-size:12px;}.requestReceipt{padding:var(--space-16);}}
+
+.custom-cart-savings>span:last-child{white-space:nowrap;flex:none;font-variant-numeric:tabular-nums lining-nums;}.custom-cart-savings>span:first-child{min-width:0;overflow-wrap:anywhere;}.passwordToggle:hover{background:var(--multum-paper);color:var(--multum-ink);}
+
+.savedGuest{border-top:1px solid var(--multum-line);padding-top:12px;}.savedGuest summary{cursor:pointer;font-size:var(--type-small);font-weight:600;min-height:44px;display:flex;align-items:center;}.savedGuest summary::before{content:"+";margin-right:8px;color:var(--multum-signal-text);}.savedGuest[open] summary::before{content:"−";}.savedGuest .account-section{padding-top:12px;}.savedGuest .account-section h3{font-size:var(--type-h3);}
+
+.receiptDownload{display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;padding:12px 18px;border:1px solid var(--multum-forest);border-radius:var(--shape-control);background:var(--multum-white);color:var(--multum-ink);font-size:var(--type-small);font-weight:600;white-space:normal;cursor:pointer;}.receiptDownload:hover{background:var(--multum-paper);color:var(--multum-ink);}.receiptDownload:focus-visible{outline:3px solid var(--multum-focus);outline-offset:3px;}
+
+.previewNotice{border:1px solid var(--multum-line);border-left:4px solid var(--multum-signal);background:var(--multum-paper);padding:16px;border-radius:var(--shape-control);color:var(--multum-ink);font-size:var(--type-small);line-height:1.6;}.previewNotice p{margin:8px 0 0;}.previewNotice a{color:var(--multum-signal-text);text-decoration:underline;text-underline-offset:3px;}.authAvailability{font-size:var(--type-small);line-height:1.5;margin:0;color:var(--multum-muted);}
+
+/* OS 5.0: shared touch target for account links and saved-course disclosure. */
+.account-panel .account-link,.course-cart-panel .account-link,.savedGuest summary{min-block-size:var(--control-height);}
+
+/* Same intrinsic footprint before/after hydration: measure the longest status, without showing or announcing it. */
+.authStatusSlot{display:grid;min-width:0;padding:var(--space-12);border:1px solid var(--multum-line);border-radius:var(--shape-control);background:var(--multum-paper);}.account-body .authStatusSlot p{grid-area:1/1;font-size:var(--type-small);line-height:1.5;margin:0;}.authStatusMeasure{visibility:hidden;pointer-events:none;}.authStatusSlot[data-restricted=true]{border-inline-start-color:var(--multum-signal);}.authStatusSlot a{color:var(--multum-signal-text);text-decoration:underline;text-underline-offset:3px;}
+
+.account-field input,.trainingFields textarea,.passwordToggle{border-color:var(--color-control-border);}

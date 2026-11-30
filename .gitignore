@@ -8,3 +8,9 @@ out/
 .env.*.local
 /public/images/optimized/
 /app/data/optimized-images.json
+
+/app/data/responsive-images.json
+
+/playwright-report/
+/test-results/
+/dependency-audit.json

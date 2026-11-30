@@ -1,6 +1,6 @@
 
-.privacy{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:40;width:auto;background:none;}
-.privacy .trigger{min-height:36px;padding:8px 12px;border:1px solid #dedede;background:#fff;color:var(--multum-muted);border-radius:var(--shape-pill);box-shadow:none;font:500 11px/1.3 var(--font-montserrat),sans-serif;}
+.privacy{position:relative;width:auto;background:none;}
+.privacy .trigger{min-height:48px;padding:8px 0;border:0;background:transparent;color:var(--multum-paper);border-radius:0;box-shadow:none;font:500 14px/1.5 var(--font-montserrat),sans-serif;text-align:left;white-space:normal;}.privacy .trigger:hover{text-decoration:underline;text-underline-offset:4px;}.privacy .trigger:focus-visible{outline:3px solid var(--multum-signal);outline-offset:3px;}
 .privacy .dialog{position:fixed;inset:0;margin:auto;max-width:calc(100vw - 32px);width:500px;max-height:85dvh;padding:30px;border:1px solid #ddd;border-radius:var(--shape-dialog);background:white;color:var(--multum-ink);box-sizing:border-box;}
 .dialog::backdrop{background:#0006;}
 .dialog h2{font-size:var(--type-h2);line-height:var(--leading-heading);margin:0 30px 20px 0;font-weight:var(--weight-bold);letter-spacing:var(--tracking-heading);}
@@ -11,3 +11,6 @@
 .dialog .close{position:absolute;right:10px;top:10px;width:40px;min-height:40px;padding:0;background:white;color:var(--multum-ink);box-shadow:none;font-size:22px;}
 
 .dialog{--type-h2:1.5rem;--leading-body:1.5;--tracking-heading:-.015em;--measure-body:60ch;}
+
+/* OS 5.0: reserve room for a full-size close control and retain scrolling. */
+.privacy .dialog{overflow:auto;overscroll-behavior:contain;padding:clamp(20px,5vw,30px);}.dialog h2{margin-inline-end:48px;overflow-wrap:anywhere;}.dialog .close{width:var(--control-height);min-height:var(--control-height);border-color:var(--multum-line);}.actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere;}

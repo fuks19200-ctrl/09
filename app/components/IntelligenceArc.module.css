@@ -1,0 +1,6 @@
+.arc{display:block;width:clamp(76px,7vw,112px);height:auto;max-width:100%;color:var(--multum-forest);flex:none;pointer-events:none;}
+.arc[data-variant=ultra]{color:var(--multum-paper);}
+.node{fill:currentColor;}
+
+.arc[data-variant=custom]{color:var(--multum-ink);}
+.arc[data-variant=basis] .node,.arc[data-variant=ultra] .node{fill:var(--multum-signal);stroke:var(--multum-ink);stroke-width:1;}
