@@ -347,7 +347,7 @@ test("training attribution is opt-in and excludes invalid campaign data",async({
 
 test("mobile menu Escape restores focus and OS 5 touch targets",async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto("/");
- const toggle=page.getByRole("button",{name:"Открыть меню"});await toggle.click();
+ const toggle=page.locator('button[aria-controls="editorial-site-nav"]');await toggle.click();
  const nav=page.getByRole("navigation",{name:"Основная навигация"});
  const course=nav.getByRole("link",{name:"Courses",exact:true});
  await course.focus();await expect(course).toBeFocused();
