@@ -59,6 +59,9 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const [editing,setEditing]=useState(false);
   const [purchases,setPurchases]=useState<Purchase[]>([]);
   const [purchaseStatus,setPurchaseStatus]=useState<"loading"|"ready"|"error">("loading");
+  const [purchaseOwner,setPurchaseOwner]=useState<string|null>(null);
+  const activeUserId=useRef<string|null>(null);
+  const recoveryPending=useRef(false);
   const show=()=>{if(dialog.current&&!dialog.current.open)dialog.current.showModal();};
   const close=()=>{dialog.current?.close();setPassword("");};
   function change(next:Screen){setNotice("");setPassword("");setPasswordVisible(false);setScreen(next);}
@@ -74,10 +77,13 @@ export function AccountProvider({children}:{children:ReactNode}) {
         const auth=createAccountClient();setClient(auth);if(!auth){setAuthState("unavailable");return;}setAuthState("ready");
         const {data:{subscription}}=auth.auth.onAuthStateChange((event,session)=>{
           if(!active)return;
+          const nextId=session?.user.id||null;
+          const changed=activeUserId.current!==nextId;activeUserId.current=nextId;
+          if(changed){setPurchases([]);setPurchaseOwner(null);setPurchaseStatus("loading");setAccountTab("profile");}
           setUser(session?.user||null);
-          if(event==="PASSWORD_RECOVERY"){setScreen("reset");show();}
-          else if(event==="INITIAL_SESSION"&&session?.user&&standalone){setScreen("account");}
-          else if(event==="SIGNED_OUT"){setScreen("login");setPurchases([]);setAnswers({});setStep(0);try{sessionStorage.removeItem(draftKey);}catch{}}
+          if(event==="PASSWORD_RECOVERY"){recoveryPending.current=true;setPassword("");setPasswordVisible(false);setNotice("");setScreen("reset");show();}
+          else if(!recoveryPending.current&&session?.user&&standalone&&(event==="INITIAL_SESSION"||(event==="SIGNED_IN"&&changed))){setScreen("account");}
+          else if(event==="SIGNED_OUT"){recoveryPending.current=false;setScreen("login");setPurchases([]);setPurchaseOwner(null);setAnswers({});setStep(0);setEmail("");setPassword("");setPasswordVisible(false);setNotice("");setAccountTab("profile");try{sessionStorage.removeItem(draftKey);}catch{}}
         });
         unsubscribe=()=>subscription.unsubscribe();
       }catch{loading=false;if(active)setAuthState("unavailable");}
@@ -95,9 +101,9 @@ export function AccountProvider({children}:{children:ReactNode}) {
     try{sessionStorage.setItem(draftKey,JSON.stringify({answers,step}));}catch{}
   },[answers,step,hydrated,user]);
   useEffect(()=>{
-    if(!user||!client){setPurchases([]);return;}
+    if(!user||!client){setPurchases([]);setPurchaseOwner(null);return;}
     let active=true;
-    setPurchaseStatus("loading");
+    const owner=user.id;setPurchases([]);setPurchaseOwner(owner);setPurchaseStatus("loading");
     client.from("shop_purchases").select("id,product_id,product_name,description,amount,purchased_at").eq("user_id",user.id).order("purchased_at",{ascending:false}).then(({data,error})=>{
       if(active){setPurchases(error?[]:(data||[]) as Purchase[]);setPurchaseStatus(error?"error":"ready");}
     });
@@ -136,7 +142,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
         setNotice("Если аккаунт существует, письмо со ссылкой для восстановления отправлено.");
       }else if(screen==="reset"){
         const {data,error}=await client.auth.updateUser({password});if(error)throw error;
-        setUser(data.user);change("account");
+        recoveryPending.current=false;setUser(data.user);change("account");
       }else if(screen==="signup"){
         const clean=sanitizeAnswers(answers);
         const incomplete=questions.findIndex(q=>{const v=clean[q.key];return !(Array.isArray(v)?v.length:typeof v==="string"&&v.trim());});
@@ -154,7 +160,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
     }catch{setNotice(screen==="login"?"Не удалось войти. Проверьте почту и пароль.": "Не удалось выполнить действие. Проверьте данные или повторите позже.");}
     finally{authBusy.current=false;setBusy(false);}
   }
-  async function signOut(){if(!client)return;setBusy(true);try{const {error}=await client.auth.signOut();if(error)throw error;setUser(null);setAnswers({});setStep(0);setPurchases([]);try{sessionStorage.removeItem(draftKey);}catch{}change("login");}catch{setNotice("Не удалось выйти. Повторите попытку.");}finally{setBusy(false);}}
+  async function signOut(){if(!client||authBusy.current)return;authBusy.current=true;setBusy(true);try{const {error}=await client.auth.signOut();if(error)throw error;recoveryPending.current=false;setUser(null);setAnswers({});setStep(0);setPurchases([]);setPurchaseOwner(null);setAccountTab("profile");setEmail("");try{sessionStorage.removeItem(draftKey);}catch{}change("login");}catch{setNotice("Не удалось выйти. Повторите попытку.");}finally{authBusy.current=false;setBusy(false);}}
   useEffect(()=>{if(accountBody.current)accountBody.current.scrollTop=0;},[screen,accountTab]);
   const isQuestion=screen==="questions";
   const isProfile=screen==="account"||screen==="preview";
@@ -185,7 +191,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
           {(screen==="preview"||accountTab==="recommendations")&&<section className={styles["account-section"]}><h3>Рекомендуем вам</h3><p className={styles["account-muted"]}>Подбор по вашим интересам, уровню и задачам. Доход не гарантируется.</p>
             {recs.map(r=><a className={styles["account-recommendation"]} key={r.id} href={r.href}><div><strong>{r.name}</strong><p>{r.reason}</p></div><span>{r.price} →</span></a>)}
           </section>}
-          {screen==="account"&&accountTab==="purchases"&&<section className={styles["account-section"]}><h3>Купленные продукты</h3>{purchaseStatus==="loading"?<p>Загрузка…</p>:purchaseStatus==="error"?<p className={styles["account-muted"]}>Не удалось загрузить покупки.</p>:!purchases.length?<div className={styles.emptyState}><p>Подтверждённых покупок пока нет.</p><a className={styles["account-link"]} href="/courses/">Посмотреть программы обучения</a></div>:purchases.map(p=><div className={styles["account-line"]} key={p.id}><div><strong>{p.product_name}</strong><p>{p.description}</p></div><span>{money(p.amount)}</span></div>)}</section>}
+          {screen==="account"&&accountTab==="purchases"&&<section className={styles["account-section"]}><h3>Купленные продукты</h3>{!user||purchaseOwner!==user.id||purchaseStatus==="loading"?<p>Загрузка…</p>:purchaseStatus==="error"?<p className={styles["account-muted"]}>Не удалось загрузить покупки.</p>:!purchases.length?<div className={styles.emptyState}><p>Подтверждённых покупок пока нет.</p><a className={styles["account-link"]} href="/courses/">Посмотреть программы обучения</a></div>:purchases.map(p=><div className={styles["account-line"]} key={p.id}><div><strong>{p.product_name}</strong><p>{p.description}</p></div><span>{money(p.amount)}</span></div>)}</section>}
           {screen==="account"&&accountTab==="saved"&&<AccountShortlist/>}
           {screen==="account"&&accountTab==="basket"&&<section className={styles["account-section"]}><h3>В корзине</h3><p className={styles["account-muted"]}>Выбранные курсы в этом браузере.</p><CartSummary close={close}/></section>}
           {screen==="preview"&&<button data-attention="V2" className={styles["account-primary"]} type="button" onClick={()=>change("signup")}>Продолжить регистрацию</button>}
@@ -194,8 +200,8 @@ export function AccountProvider({children}:{children:ReactNode}) {
           {screen==="login"&&<p className={styles.questionHelp}>Ваши рекомендации, выбранные курсы и подтверждённые покупки — в одном кабинете.</p>}
           {screen==="forgot"&&<p className={styles.questionHelp}>Укажите адрес электронной почты, с которым создавали аккаунт.</p>}
           <form method="post" className={styles["account-form"]} onSubmit={submit} aria-busy={busy}>
-            {screen!=="reset"&&<label className={styles["account-field"]}><span>Email</span><input disabled={!allowed} type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com"/></label>}
-            {screen!=="forgot"&&<div className={styles["account-field"]}><label htmlFor="account-password"><span>{screen==="reset"?"Новый пароль":"Пароль"}</span></label><div className={styles.passwordField}><input disabled={!allowed} id="account-password" type={passwordVisible?"text":"password"} required minLength={screen==="login"?1:8} autoComplete={screen==="login"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)}/><button type="button" className={styles.passwordToggle} aria-label={passwordVisible?"Скрыть пароль":"Показать пароль"} onClick={()=>setPasswordVisible(v=>!v)}>{passwordVisible?"Скрыть":"Показать"}</button></div></div>}
+            {screen!=="reset"&&<label className={styles["account-field"]}><span>Email</span><input disabled={!allowed||busy} type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com"/></label>}
+            {screen!=="forgot"&&<div className={styles["account-field"]}><label htmlFor="account-password"><span>{screen==="reset"?"Новый пароль":"Пароль"}</span></label><div className={styles.passwordField}><input disabled={!allowed||busy} id="account-password" type={passwordVisible?"text":"password"} required minLength={screen==="login"?1:8} autoComplete={screen==="login"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)}/><button type="button" className={styles.passwordToggle} aria-label={passwordVisible?"Скрыть пароль":"Показать пароль"} onClick={()=>setPasswordVisible(v=>!v)}>{passwordVisible?"Скрыть":"Показать"}</button></div></div>}
             {(screen==="signup"||screen==="reset")&&<p className={styles.questionHelp}>Пароль должен содержать минимум 8 символов.</p>}
             {screen==="signup"&&<p className={styles["account-muted"]}>Ответы сохранятся в вашем профиле после регистрации. Пароль не входит в анкету.</p>}
             <button data-attention="V2" className={styles["account-primary"]} type="submit" disabled={!allowed||busy||!client}>{busy?"Загрузка…":screen==="forgot"?"Отправить ссылку":screen==="reset"?"Сохранить пароль":screen==="signup"?"Зарегистрироваться":"Войти"}</button>
