@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -19,6 +19,8 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - name: Dependency audit (report only)
+        run: npm audit --json > dependency-audit.json || true
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
@@ -29,4 +31,5 @@ jobs:
           path: |
             playwright-report/
             test-results/
+            dependency-audit.json
           retention-days: 7
