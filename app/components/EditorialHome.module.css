@@ -366,3 +366,17 @@
  .root .serviceRow:hover .arrow,.root .direction:hover .arrow{transform:translateX(3px);}
 }
 @media(prefers-reduced-motion:reduce){.root .navHeader[data-material=glass]::after{background:var(--material-titanium);}.root :is(.primary,.secondary,.navLogin,.arrow){transition:none;}}
+
+/* Emotional Rhythm — semantic chapter surfaces and actual editorial grid, not simulated affect. */
+.root [data-rhythm=identity],.root [data-rhythm=proof]{background:var(--multum-white);}
+.root [data-rhythm=exploration],.root [data-rhythm=decision]{background:var(--multum-paper);}
+.root [data-rhythm=confidence]{background:var(--multum-forest);color:var(--multum-white);}
+.root .section[data-rhythm=decision]{padding-block:var(--section-gap);border-top:1px solid var(--multum-line);}
+.root .section[data-rhythm=decision] .copy .primary{margin-top:var(--space-16);}
+.root .section[data-rhythm=identity] .title,.root .section[data-rhythm=proof] .title{max-inline-size:18ch;}
+.root .section[data-grid=editorial]{display:grid;grid-template-columns:repeat(var(--grid-columns),minmax(0,1fr));gap:var(--grid-gutter);align-items:center;}
+.root .section[data-grid=editorial]>*{min-width:0;grid-column:span 6;}
+@media(min-width:1024px){.root .split[data-grid=editorial]>.photo{grid-column:span 5;}.root .split[data-grid=editorial]>.copy{grid-column:span 6;}.root .split[data-grid=editorial]>.photo:first-child+.copy{grid-column:7/span 6;}.root .split[data-grid=editorial]>.copy:first-child+.photo{grid-column:8/span 5;}}
+@media(min-width:768px) and (max-width:1023px){.root .section[data-grid=editorial]>*{grid-column:span 4;}}
+@media(max-width:767px){.root .section[data-grid=editorial]>*{grid-column:1/-1;}.root .section[data-grid=editorial]{row-gap:var(--space-32);}.root .section[data-rhythm=identity] .title,.root .section[data-rhythm=proof] .title{max-inline-size:none;}}
+.root .section[data-rhythm=confidence] :is(a,button):focus-visible{outline:3px solid var(--multum-white);}

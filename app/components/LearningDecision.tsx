@@ -9,7 +9,7 @@ export function CoursePurchaseTerms({courseId}:{courseId:string}){
  return <p className={styles.terms}>{isCustom?"Цена со скидкой "+customProgramDiscount+"% при выборе минимум "+customProgramMin+" курсов. До выполнения условия сумма предварительная. ":""}Добавление в корзину не означает оплату. Стоимость, состав и дату начала подтвердит менеджер.</p>;
 }
 export default function LearningDecision(){
- return <section className={styles.section} aria-labelledby="learning-next-title">
+ return <section className={styles.section} data-rhythm="decision" aria-labelledby="learning-next-title">
   <h2 id="learning-next-title">Как записаться на обучение</h2>
   <ol className={styles.steps}>
    <li><strong>01</strong><div><h3>Выберите</h3><p>Добавьте программу или нужный курс в корзину.</p></div></li>

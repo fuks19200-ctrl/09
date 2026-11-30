@@ -248,3 +248,22 @@ test("Material realism and distinct brand arcs are decorative and respect motion
  await page.emulateMedia({reducedMotion:"reduce"});await header.hover({position:{x:200,y:12}});await expect(header).not.toHaveAttribute("data-light-tracking","true");
  await page.screenshot({path:info.outputPath("material-courses-1440.png"),fullPage:true});
 });
+
+test("Editorial rhythm and real responsive grid preserve navigation and portfolio",async({page},info)=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto("/");
+ const sections=page.locator('main > section[data-rhythm]');
+ expect(await sections.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-rhythm")))).toEqual(["attraction","identity","confidence","exploration","creativity","proof","decision"]);
+ const identity=page.locator('[data-rhythm="identity"]').first();
+ await expect(identity).toHaveCSS("background-color","rgb(255, 255, 255)");
+ await expect(page.locator('[data-rhythm="confidence"]')).toHaveCSS("background-color","rgb(23, 61, 50)");
+ for(const [width,cols] of [[1440,12],[768,8],[390,4]]){
+  await page.setViewportSize({width,height:900});await page.goto("/");
+  expect(await identity.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(cols);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ }
+ await page.goto("/courses/");
+ const titles=await page.locator("main h2").allTextContents();
+ expect(titles.findIndex(t=>t.includes("Выберите своё направление"))).toBeLessThan(titles.findIndex(t=>t.includes("Мыслить.")));
+ await expect(page.getByRole("heading",{name:"Как записаться на обучение"})).toHaveCount(1);
+ for(const path of ["/about/","/about/approach/","/services/","/courses/"]){await page.setViewportSize({width:1440,height:900});await page.goto(path);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();await page.screenshot({path:info.outputPath("rhythm-"+path.replaceAll("/","-")+".png"),fullPage:true});}
+});
