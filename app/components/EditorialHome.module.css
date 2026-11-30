@@ -234,8 +234,7 @@
 
 /* Progressive enhancement: no content depends on animations or JavaScript. */
 @media (prefers-reduced-motion:no-preference){
- .heroCopy{animation:heroEntrance .55s cubic-bezier(.2,.7,.2,1) both;}
- @keyframes heroEntrance{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+ .heroCopy{opacity:1;transform:none;}
  @supports(animation-timeline:view()){
   .section .photo img{animation:editorialReveal linear both;animation-timeline:view();animation-range:entry 0% entry 55%;}
   @keyframes editorialReveal{from{opacity:.72;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
@@ -413,3 +412,7 @@
 .root .section.labTeaser{background:var(--multum-paper);border-top:3px solid var(--multum-signal);padding-block:clamp(40px,5vw,72px);}
 .root .skipLink{position:absolute;top:8px;left:var(--page-inset);z-index:1000;transform:translateY(-180%);background:var(--multum-ink);color:var(--multum-white);padding:12px 18px;border-radius:12px;}.root .skipLink:focus{transform:none;}
 @media(max-width:767px){.root{--ed-space:48px;}.root .founderPhoto img{max-height:440px;}.root .section[data-grid=editorial]>.photo:not(.founderPhoto):not(.servicesVisual) img{max-height:320px;}}
+
+/* Real WebKit capture exposed an invisible hero copy; essential content never depends on entrance animations. */
+.root .heroCopy{animation:none;opacity:1;transform:none;}
+.root .section .photo img{animation:none;opacity:1;transform:none;}
