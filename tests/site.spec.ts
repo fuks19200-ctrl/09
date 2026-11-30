@@ -1,0 +1,106 @@
+import {test,expect} from "@playwright/test";
+const routes=["/","/about/","/courses/","/courses/programs/basis/","/courses/programs/custom/","/services/","/services/visual/","/services/project/","/portfolio/works/","/account/","/faq/"];
+test.beforeEach(async({page})=>{
+ // No request can reach real Supabase, Telegram, or other external services.
+ await page.route("**/*",async route=>{const u=new URL(route.request().url());if(u.hostname==="127.0.0.1"||u.protocol==="data:")return route.continue();return route.abort();});
+});
+for(const [width,height] of [[390,844],[768,1024],[1440,900],[1920,1080],[3840,2160]]){
+ test("responsive navigation and page bounds "+width+"x"+height,async({page},info)=>{
+  await page.setViewportSize({width,height});
+  for(const path of routes){
+   const response=await page.goto(path);
+   expect(response?.status(),path).toBe(200);
+   await expect(page.locator("main")).toBeVisible();
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path).toBeTruthy();
+   if(path==="/"){
+    const photo=page.getByRole("img",{name:"Основательницы MULTUM AI"}).first();
+    await expect.poll(()=>photo.evaluate((e:HTMLImageElement)=>e.complete&&e.naturalWidth>0)).toBeTruthy();
+    await page.screenshot({path:info.outputPath("home-"+width+".png")});
+   }
+  }
+  await page.goto("/");
+  if(width<=1000){await page.getByRole("button",{name:"Открыть меню"}).click();await expect(page.getByRole("navigation",{name:"Основная навигация"})).toBeVisible();}
+  await page.getByRole("link",{name:"Courses",exact:true}).click();
+  await expect(page).toHaveURL(/\/courses\/$/);
+ });
+}
+test("site search opens, filters and navigates",async({page})=>{
+ await page.goto("/");
+ await page.getByRole("button",{name:"Поиск по сайту"}).click();
+ const dialog=page.getByRole("dialog",{name:"Поиск по сайту"});
+ await expect(dialog).toBeVisible();
+ await dialog.getByRole("searchbox").fill("BASIC");
+ await dialog.locator('a[href="/courses/programs/basis/"]').click();
+ await expect(page).toHaveURL(/\/courses\/programs\/basis\/$/);
+});
+test("regular cart persists, removes course",async({page})=>{
+ await page.goto("/courses/programs/basis/");
+ await page.getByRole("button",{name:"Добавить в корзину: BASIC"}).click();
+ await page.getByRole("button",{name:"Корзина, курсов: 1"}).click();
+ const cart=page.getByRole("dialog",{name:"Корзина"});
+ await expect(cart.getByText("BASIC",{exact:true})).toBeVisible();
+ await page.reload();
+ await page.getByRole("button",{name:"Корзина, курсов: 1"}).click();
+ await cart.getByRole("button",{name:"Удалить BASIC"}).click();
+ await expect(cart.getByText("Выберите курсы — они появятся здесь.")).toBeVisible();
+});
+test("custom program discount and minimum",async({page})=>{
+ await page.goto("/courses/programs/custom/");
+ const names=["Создание контента","Дизайн и брендинг","Видео и анимация"];
+ for(const name of names)await page.getByRole("button",{name:"Добавить в корзину: "+name}).click();
+ await page.getByRole("button",{name:"Открыть корзину",exact:true}).click();
+ const cart=page.getByRole("dialog",{name:"Корзина"});
+ await expect(cart.getByText("Минимальное количество курсов выбрано.")).toBeVisible();
+ await expect(cart.getByText(/30[\s\u00a0\u202f]420 ₽/)).toBeVisible();
+ await cart.getByRole("button",{name:"Сформировать программу"}).click();
+ await expect(cart.getByText(/Программа собрана/)).toBeVisible();
+ await cart.getByRole("button",{name:"Удалить Видео и анимация"}).click();
+ await expect(cart.getByRole("button",{name:"Сформировать программу"})).toBeDisabled();
+});
+test("registration questionnaire and recovery UI",async({page})=>{
+ await page.goto("/account/");
+ await page.getByRole("button",{name:"Забыли пароль?"}).click();
+ await expect(page.getByRole("heading",{name:"Восстановление пароля"})).toBeVisible();
+ await page.getByRole("button",{name:"Назад",exact:true}).click();
+ await page.getByRole("button",{name:"Регистрация",exact:true}).click();
+ for(let i=0;i<11;i++){
+  const heading=page.locator("#account-title");await expect(heading).toBeVisible();
+  if(i===0||i===1||i===6||i===8){await page.getByRole("textbox").fill(i<2?"Тест":"Дизайн и контент");}
+  else if(i===2){await page.getByRole("spinbutton").fill("24");}
+  else{await page.locator('main button[aria-pressed="false"]').first().click();}
+  await page.getByRole("button",{name:i===10?"Готово":"Далее",exact:true}).click();
+ }
+ await expect(page.getByRole("heading",{name:"Создайте аккаунт"})).toBeVisible();
+ await page.getByRole("button",{name:"Посмотреть мой профиль и рекомендации"}).click();
+ await expect(page.getByRole("heading",{name:"Тест Тест"})).toBeVisible();
+ await expect(page.getByText(/аккаунт ещё не создан/)).toBeVisible();
+});
+test("order form retry, consent and request id with mocked API",async({page})=>{
+ const requests:any[]=[];
+ await page.route("**/functions/v1/submit-order",async route=>{
+  if(route.request().method()==="OPTIONS"){await route.fulfill({status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"POST, OPTIONS","access-control-allow-headers":"content-type"}});return;}
+  requests.push(route.request().postDataJSON());
+  await route.fulfill({status:requests.length===1?503:200,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify(requests.length===1?{ok:false,error:"Тестовый сбой"}:{ok:true,number:"QA-001"})});
+ });
+ await page.goto("/services/project/");
+ await page.getByLabel("Количество базовых пакетов").fill("2");
+ await expect(page.getByText(/1[\s\u00a0\u202f]100 ₽/,{exact:true})).toBeVisible();
+ await page.getByRole("button",{name:/Передать проект менеджеру/}).click();
+ const dialog=page.getByRole("dialog",{name:"Запрос на услугу"});
+ await dialog.getByLabel("Ваше имя").fill("QA Test");
+ await dialog.getByLabel("Телефон или Telegram").fill("@test_only");
+ await dialog.getByLabel("Расскажите о проекте").fill("Тестовая заявка, не отправлять в производство.");
+ await dialog.getByRole("checkbox").check();
+ await dialog.getByRole("button",{name:"Отправить заявку"}).click();
+ await expect(dialog.getByRole("alert")).toHaveText("Тестовый сбой");
+ await dialog.getByRole("button",{name:"Отправить заявку"}).click();
+ await expect(dialog.getByText(/QA-001/)).toBeVisible();
+ expect(requests).toHaveLength(2);expect(requests[0].request_id).toBe(requests[1].request_id);expect(requests[1].consent).toBe(true);
+});
+test("gallery viewer and keyboard navigation",async({page})=>{
+ await page.goto("/portfolio/works/");
+ const card=page.getByRole("link",{name:/^Открыть:/}).first();await card.click();
+ const close=page.getByRole("button",{name:"Закрыть просмотр"});await expect(close).toBeVisible();
+ await page.keyboard.press("ArrowRight");await expect(close).toBeVisible();
+ await page.keyboard.press("Escape");await expect(close).not.toBeVisible();
+});
