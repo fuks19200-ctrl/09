@@ -366,3 +366,24 @@ test("privacy and account disclosure maintain 48px targets at 320px",async({page
  await page.goto("/account/");const disclosure=page.getByText("Сохранённые курсы из AI Lab",{exact:true});expect((await disclosure.boundingBox())?.height).toBeGreaterThanOrEqual(48);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+
+test("editorial rhythm uses shared tokens and consistent form typography",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/courses/");
+ const root=page.locator("main");
+ expect(await root.evaluate(el=>getComputedStyle(el).getPropertyValue("--section-gap-editorial").trim())).toBe("48px");
+ const decision=page.getByRole("heading",{name:"Как записаться на обучение"}).locator("..");
+ await expect(decision).toHaveCSS("padding-top","48px");
+ await page.goto("/services/project/");
+ await page.getByRole("button",{name:/Передать проект менеджеру/}).click();
+ const order=page.getByRole("dialog",{name:"Запрос на услугу"});
+ await expect(order.getByLabel("Ваше имя")).toHaveCSS("font-size","16px");
+ await expect(order.getByLabel("Расскажите о проекте")).toHaveCSS("font-size","16px");
+ const close=order.getByRole("button",{name:"Закрыть",exact:true});
+ await expect(close).toHaveCSS("width","48px");await expect(close).toHaveCSS("min-height","48px");await close.click();
+ await page.goto("/portfolio/works/");await page.getByRole("link",{name:/^Открыть:/}).first().click();
+ await expect(page.getByRole("button",{name:"Закрыть просмотр"})).toHaveCSS("width","48px");
+ await expect(page.getByRole("button",{name:"Следующая работа"})).toHaveCSS("min-height","48px");
+ await page.keyboard.press("Escape");
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
