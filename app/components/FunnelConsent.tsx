@@ -21,7 +21,16 @@ function captureAttribution(){
  }catch{}
 }
 export function readOrderAttribution(){
- try{if(localStorage.getItem(ATTR_KEY)!=="yes")return undefined;captureAttribution();const saved=JSON.parse(sessionStorage.getItem(ATTR_SESSION)||"{}");return {...saved,consent:true};}catch{return undefined;}
+ try{
+  if(localStorage.getItem(ATTR_KEY)!=="yes")return undefined;
+  captureAttribution();
+  const saved:unknown=JSON.parse(sessionStorage.getItem(ATTR_SESSION)||"{}");
+  if(!saved||typeof saved!=="object"||Array.isArray(saved))return undefined;
+  const raw=saved as Record<string,unknown>,clean:Record<string,string>={};
+  for(const key of UTM_KEYS){const value=raw[key];if(typeof value==="string"&&/^[a-zA-Z0-9_-]{1,64}$/.test(value))clean[key]=value.toLowerCase();}
+  if(typeof raw.landing==="string"&&/^\/[a-zA-Z0-9/_-]{0,150}$/.test(raw.landing))clean.landing=raw.landing;
+  return {...clean,consent:true};
+ }catch{return undefined;}
 }
 
 const sent=new Set<EventName>();

@@ -503,3 +503,20 @@ test("malformed success response cannot produce a receipt and retry keeps the or
  await cart.getByRole("button",{name:"Повторить отправку"}).click();await expect.poll(()=>requests.length).toBe(2);await expect(cart.getByRole("alert")).toBeVisible();await expect(cart.getByRole("button",{name:"Скачать подтверждение заявки"})).toHaveCount(0);
  await cart.getByRole("button",{name:"Повторить отправку"}).click();await expect(cart.getByRole("status")).toContainText("123");expect(requests).toHaveLength(3);expect(requests[0]).toEqual(requests[1]);expect(requests[1]).toEqual(requests[2]);
 });
+
+
+test("order rate limit remains recoverable and stored attribution is filtered again before transmission",async({page})=>{
+ const requests:any[]=[];
+ await page.addInitScript(()=>localStorage.setItem("multum_order_attribution_consent_v1","yes"));
+ await page.route("**/functions/v1/submit-order",async route=>{
+  if(route.request().method()==="OPTIONS"){await route.fulfill({status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"POST, OPTIONS","access-control-allow-headers":"content-type"}});return;}
+  requests.push(route.request().postDataJSON());
+  await route.fulfill({status:requests.length===1?429:200,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify(requests.length===1?{error:"Слишком много заявок. Попробуйте позже."}:{ok:true,number:321})});
+ });
+ await page.goto("/courses/programs/basis/");await page.getByRole("button",{name:"Добавить в корзину: BASIC"}).click();await page.getByRole("button",{name:"Корзина, курсов: 1"}).click();
+ const cart=page.getByRole("dialog",{name:"Корзина"});await cart.getByRole("button",{name:"Оформить заявку на обучение"}).click();
+ await cart.getByLabel("Ваше имя (обязательно)").fill("QA Test");await cart.getByLabel("Телефон или Telegram (обязательно)").fill("@test_only");await cart.getByRole("checkbox").check();
+ await page.evaluate(()=>sessionStorage.setItem("multum_order_attribution_session_v1",JSON.stringify({utm_source:"Telegram",utm_campaign:"ok-123",utm_term:"invalid@example.invalid",landing:"/courses/",contact:"synthetic@example.invalid",unexpected:{nested:true},consent:false})));
+ await cart.getByRole("button",{name:"Отправить заявку на обучение"}).click();await expect(cart.getByRole("alert")).toContainText("Слишком много заявок");await expect(cart.getByRole("button",{name:"Скачать подтверждение заявки"})).toHaveCount(0);
+ await cart.getByRole("button",{name:"Повторить отправку"}).click();await expect(cart.getByRole("status")).toContainText("321");expect(requests).toHaveLength(2);expect(requests[0]).toEqual(requests[1]);expect(requests[0].attribution).toEqual({utm_source:"telegram",utm_campaign:"ok-123",landing:"/courses/",consent:true});
+});
