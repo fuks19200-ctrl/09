@@ -1,3 +1,4 @@
+import {seo} from "../../data/seo";
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
 import EditorialShell from "../../components/EditorialShell";
@@ -7,7 +8,7 @@ import {courses,directions,contact,creativeBundle} from "../../data/courses";
 import styles from "../../components/EditorialHome.module.css";
 type Props={params:Promise<{direction:string}>};export const dynamicParams=false;
 export function generateStaticParams(){return directions.map(({slug})=>({direction:slug}));}
-export async function generateMetadata({params}:Props):Promise<Metadata>{const {direction:slug}=await params;const d=directions.find(item=>item.slug===slug);return d?{title:d.name+" | MULTUM AI",description:d.description}:{};}
+export async function generateMetadata({params}:Props):Promise<Metadata>{const {direction:slug}=await params;const d=directions.find(item=>item.slug===slug);return d?seo(d.name+" | MULTUM AI",d.description,"/courses/"+slug+"/"):{};}
 const visuals:Record<string,string>={creative:"/images/multum-portfolio-upload/multum-work-fashion-01.webp",development:"/images/"+encodeURIComponent("Ноутбук с лендингом MULTUM.AI.png"),"3d":"/images/3d-dog.gif"};
 export default async function DirectionPage({params}:Props){const {direction:slug}=await params;const d=directions.find(item=>item.slug===slug);if(!d)notFound();const isCreative=d.slug==="creative";const modules=courses.filter(c=>d.modules.includes(c.name));return <EditorialShell active="courses">
 <section className={styles.pageIntro}><a className={styles.back} href="/courses/">← Все направления</a><span className={styles.eyebrow}>Направление {d.code}</span><h1 className={styles.pageTitle}>{d.name}</h1><p className={styles.intro}>{d.description}</p></section>

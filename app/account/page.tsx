@@ -1,1 +1,2 @@
-import EditorialShell from "../components/EditorialShell";import {AccountPageContent} from "../components/Account";export const metadata={title:"Личный кабинет | MULTUM AI"};export default function AccountPage(){return <EditorialShell active="account"><AccountPageContent/></EditorialShell>}
+import {seo} from "../data/seo";
+import EditorialShell from "../components/EditorialShell";import {AccountPageContent} from "../components/Account";export const metadata={...seo("Личный кабинет | MULTUM AI","Вход, регистрация и личный кабинет MULTUM AI.","/account/"),robots:{index:false,follow:false}};export default function AccountPage(){return <EditorialShell active="account"><AccountPageContent/></EditorialShell>}

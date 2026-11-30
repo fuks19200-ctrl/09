@@ -257,3 +257,5 @@
  .collectionCard>div>.index{grid-column:1/-1;}
  .collectionCard h3{overflow-wrap:anywhere;}
 }
+
+.heroArt picture{display:block;width:100%;height:100%;}.founderPhoto picture{display:block;width:100%;}

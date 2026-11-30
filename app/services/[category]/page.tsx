@@ -1,5 +1,6 @@
+import {seo} from "../../data/seo";
 import type {Metadata} from "next";import {notFound} from "next/navigation";import EditorialShell from "../../components/EditorialShell";import ServicesCatalog from "../../components/ServicesCatalog";import {serviceGroups} from "../../data/services";
 type Props={params:Promise<{category:string}>};export const dynamicParams=false;
 export function generateStaticParams(){return [...serviceGroups.map(g=>({category:g.id})),{category:"all"},{category:"project"}];}
-export async function generateMetadata({params}:Props):Promise<Metadata>{const {category}=await params;return {title:(serviceGroups.find(g=>g.id===category)?.title||(category==="project"?"Конструктор проекта":"Все услуги"))+" | MULTUM AI"};}
+export async function generateMetadata({params}:Props):Promise<Metadata>{const {category}=await params;const g=serviceGroups.find(g=>g.id===category);const title=g?.title||(category==="project"?"Конструктор проекта":"Все услуги");return seo(title+" | MULTUM AI",g?.description||"Услуги MULTUM AI: цены, подбор решения и предварительная смета.","/services/"+category+"/");}
 export default async function ServiceDetail({params}:Props){const {category}=await params;if(!["all","project"].includes(category)&&!serviceGroups.some(g=>g.id===category))notFound();return <EditorialShell active="services"><ServicesCatalog initialCategory={category}/></EditorialShell>}
