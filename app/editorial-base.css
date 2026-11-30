@@ -12,3 +12,14 @@ button:disabled{opacity:.45;cursor:not-allowed;}
 dialog:not([open]){display:none;}
 ::selection{background:#ff5500;color:#111;}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;}}
+
+/* Native cross-document transitions, ignored by browsers without support. */
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto;}
+ ::view-transition-old(root){animation-duration:.15s;animation-timing-function:ease-out;}
+ ::view-transition-new(root){animation-duration:.25s;animation-timing-function:ease-in-out;}
+}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-old(root),::view-transition-new(root){animation:none;}
+}
+html{scroll-padding-top:90px;}
