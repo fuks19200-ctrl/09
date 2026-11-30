@@ -7,3 +7,4 @@ out/
 .env.local
 .env.*.local
 /public/images/optimized/
+/app/data/optimized-images.json
