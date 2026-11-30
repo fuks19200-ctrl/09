@@ -393,7 +393,7 @@ test("advisor explains a budget-safe beginner recommendation and routes to the e
  await page.setViewportSize({width:390,height:844});await page.goto("/courses/advisor/");
  const submit=page.getByRole("button",{name:"Показать рекомендации"});await expect(submit).toBeDisabled();
  for(const name of ["Освоить ИИ с нуля","Не пользовался ИИ","Образование и другие сферы","До 2 часов в неделю","До 15 000 ₽"])await page.getByRole("button",{name,exact:true}).click();
- await submit.click();const result=page.getByLabel("Результат подбора");await expect(result.getByRole("heading",{name:"BASIC",exact:true})).toBeVisible();await expect(result).toContainText("Почему этот вариант");await expect(result).toContainText(/7[\\s\\u00a0\\u202f]900 ₽/);
+ await submit.click();const result=page.getByLabel("Результат подбора");await expect(result.getByRole("heading",{name:"BASIC",exact:true})).toBeVisible();await expect(result).toContainText("Почему этот вариант");await expect(result).toContainText(/7[\s\u00a0\u202f]900 ₽/);
  await result.getByRole("link",{name:"Подробнее: BASIC"}).click();await page.getByRole("button",{name:"Добавить в корзину: BASIC"}).click();await page.getByRole("button",{name:"Корзина, курсов: 1"}).click();await expect(page.getByRole("dialog",{name:"Корзина"})).toContainText("BASIC");
 });
 
@@ -401,4 +401,20 @@ test("advisor does not upsell when no course matches budget and resets answers",
  await page.goto("/courses/advisor/");for(const name of ["Автоматизировать бизнес","Уже применяю ИИ в работе","Бизнес и управление","2–5 часов в неделю","До 15 000 ₽"])await page.getByRole("button",{name,exact:true}).click();
  await page.getByRole("button",{name:"Показать рекомендации"}).click();await expect(page.getByLabel("Результат подбора")).toContainText("нет подходящего варианта");await expect(page.getByRole("link",{name:/Подробнее:/})).toHaveCount(0);
  await page.getByRole("button",{name:"Сбросить ответы"}).click();await expect(page.getByRole("button",{name:"Показать рекомендации"})).toBeDisabled();
+});
+
+
+test("First Success practice opens from a course, requires a draft and supports revision",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/courses/course/video/");
+ await page.getByRole("link",{name:/Попробовать это задание/}).click();
+ const practice=page.getByRole("region",{name:"Ваш первый практический шаг."});
+ await expect(practice.getByLabel("Выберите практику")).toHaveValue("video");
+ const next=practice.getByRole("button",{name:"Перейти к самопроверке"});await expect(next).toBeDisabled();
+ await practice.getByLabel("Ваша самостоятельная попытка").fill("Тестовый сценарий условного ролика: три кадра, один персонаж, последовательное движение.");
+ await next.click();await expect(practice.getByRole("status")).toContainText("0 из 3");
+ for(const box of await practice.getByRole("checkbox").all())await box.check();
+ await expect(practice.getByRole("status")).toContainText("3 из 3");await expect(practice.getByRole("link",{name:/Изучить программу: Видео и анимация/})).toBeVisible();
+ await practice.getByLabel("Ваша самостоятельная попытка").fill("Новая попытка");await expect(practice.getByRole("checkbox")).toHaveCount(0);
+ await page.reload();await expect(practice.getByLabel("Ваша самостоятельная попытка")).toHaveValue("");
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
