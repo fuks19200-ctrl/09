@@ -217,3 +217,15 @@ test("Visual Conversion 4 program comparison and transparent detail",async({page
  await expect(page.getByText("7 900 ₽",{exact:true})).toBeVisible();await expect(page.getByRole("heading",{name:"Как записаться на обучение"})).toBeVisible();await expect(page.getByText("Добавление в корзину не означает оплату.",{exact:false})).toBeVisible();
  await page.getByRole("button",{name:"Добавить в корзину: BASIC"}).click();await expect(page.getByRole("button",{name:"Открыть корзину: BASIC"})).toHaveText("Перейти в корзину ✓");await page.getByRole("button",{name:"Открыть корзину: BASIC"}).click();await expect(page.getByRole("dialog",{name:"Корзина"})).toBeVisible();
 });
+
+
+test("service detail links scope, starting price and request without false case claims",async({page},info)=>{
+ await page.goto("/services/visual/");await expect(page.getByRole("heading",{name:"Как формируется стоимость"})).toBeVisible();
+ await expect(page.getByText("Визуальные концепции MULTUM — примеры возможного оформления, не отчёты о клиентских проектах.")).toBeVisible();
+ const example=page.locator("article").filter({has:page.getByRole("heading",{name:"Предметная съёмка",exact:true})});
+ await expect(example.getByText("Один рекламный кадр товара")).toBeVisible();await expect(example.getByText(/от 1[\s\u00a0\u202f]750 ₽/)).toBeVisible();
+ await example.getByRole("button",{name:"Обсудить идею: Предметная съёмка"}).click();const dialog=page.getByRole("dialog",{name:"Запрос на услугу"});await expect(dialog.getByRole("heading",{name:"Предметная нейрофотография"})).toBeVisible();await expect(dialog.getByText("Один рекламный кадр товара")).toBeVisible();await page.keyboard.press("Escape");
+ await page.goto("/services/design/");await expect(page.getByText("Варианты результата и базовые объёмы из каталога услуг.",{exact:false})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"От задачи к проекту."})).toBeVisible();
+ for(const width of [390,768,1440]){await page.setViewportSize({width,height:900});await page.goto("/services/visual/");await page.screenshot({path:info.outputPath("services-"+width+".png"),fullPage:true});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();}
+});
