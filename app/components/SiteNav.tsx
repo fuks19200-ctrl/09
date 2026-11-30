@@ -23,9 +23,9 @@ export default function SiteNav({active,directionBack=false,editorial=false}:{ac
    <button className={styles.navToggle} type="button" aria-label={open?"Закрыть меню":"Открыть меню"} aria-expanded={open} aria-controls="editorial-site-nav" onClick={()=>setOpen(v=>!v)}>{open?"Закрыть":"Меню"}</button>
    <nav id="editorial-site-nav" className={styles.navLinks} aria-label="Основная навигация" onClick={()=>setOpen(false)}>
     <SiteSearch className={styles.navSearch}/>
-    {links.slice(0,4).map(([id,label,href])=><a key={id} className={styles.navLink} href={href} aria-current={active===id?"page":undefined}>{label}</a>)}
+    {links.slice(0,4).map(([id,label,href])=><a key={id} className={styles.navLink} href={href} lang="en" aria-current={active===id?"page":undefined}>{label}</a>)}
     <a className={styles.navLink} href="/faq/" aria-current={active==="faq"?"page":undefined}>FAQ</a>
-    <a className={styles.navLink} href="/services/" aria-current={active==="services"?"page":undefined}>Services</a>
+    <a className={styles.navLink} href="/services/" lang="en" aria-current={active==="services"?"page":undefined}>Services</a>
     <AccountNavButton className={styles.navLogin}/>
    </nav>
  </header>;

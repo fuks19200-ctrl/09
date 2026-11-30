@@ -2,6 +2,7 @@
 import { useEffect,useRef,useState } from "react";
 import styles from "./EditorialHome.module.css";
 import ResponsiveImage from "./ResponsiveImage";
+import RequestReceiptDownload from "./RequestReceiptDownload";
 import type { CSSProperties, FormEvent } from "react";
 import { serviceGroups } from "../data/services";
 import ProjectLab from "./ProjectLab";
@@ -22,6 +23,7 @@ const readCategory=()=>{const hash=window.location.hash;const id=hash.startsWith
 function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:string;draft?:ProjectDraft}){
  const [state,setState]=useState<"idle"|"sending"|"success"|"error">("idle");
  const [message,setMessage]=useState("");
+ const [receiptNumber,setReceiptNumber]=useState("");
  const requestId=useRef<string|null>(null);
  const submittedPayload=useRef<Record<string,unknown>|null>(null);
  const busy=useRef(false);
@@ -33,13 +35,13 @@ function ProductionOrderForm({item,groupId,draft}:{item:Item|null;groupId?:strin
    const response=await fetch("https://ohroslgdnpxtupwyqfed.supabase.co/functions/v1/submit-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...submittedPayload.current,attribution:readOrderAttribution()}),signal:AbortSignal.timeout(30000)});
    const result=await response.json();
    if(!response.ok||!result.ok||!result.number)throw new Error(typeof result.error==="string"?result.error:"Не удалось отправить заявку.");
-   setMessage("Ваша заявка №"+result.number+" принята. Мы свяжемся с вами для согласования стоимости и сроков.");setState("success");recordEvent("order_confirmed");
+   setReceiptNumber(String(result.number));setMessage("Ваша заявка №"+result.number+" принята. Мы свяжемся с вами для согласования стоимости и сроков.");setState("success");recordEvent("order_confirmed");
   }catch(error){setMessage(error instanceof Error&&error.name!=="TimeoutError"&&error.name!=="TypeError"?error.message:"Не удалось подтвердить отправку. Попробуйте ещё раз.");setState("error");}
   finally{busy.current=false;}
  }
  const fieldStyle:CSSProperties={boxSizing:"border-box",width:"100%",padding:"10px 12px",border:"1px solid var(--multum-line)",borderRadius:"var(--shape-control)",minHeight:"var(--control-height)",background:"var(--multum-white)",color:"var(--multum-ink)",font:"inherit"};
  const labelStyle:CSSProperties={display:"grid",gap:"var(--space-8)",fontSize:14,fontWeight:600};
- if(state==="success")return <div role="status" style={{padding:16,borderRadius:"var(--shape-panel)",background:"var(--multum-sage)",color:"var(--multum-ink)"}}><strong>Заявка принята</strong><p>{message}</p></div>;
+ if(state==="success")return <div role="status" style={{padding:16,borderRadius:"var(--shape-panel)",background:"var(--multum-sage)",color:"var(--multum-ink)"}}><strong>Заявка принята</strong><p>{message}</p><RequestReceiptDownload number={receiptNumber} kind="service"/></div>;
  return <form onSubmit={submit} aria-busy={state==="sending"} style={{display:"grid",gap:"var(--space-24)",marginTop:16}}>
   <p>Заполните заявку. Мы свяжемся с вами лично. Отправка не означает оплату или подтверждение сроков.</p>
   <fieldset disabled={state==="sending"||state==="error"} style={{display:"grid",gap:"var(--space-16)",border:0,padding:0,margin:0,minWidth:0}}>

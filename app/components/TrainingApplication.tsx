@@ -1,6 +1,7 @@
 "use client";
 import {useRef,useState,type FormEvent} from "react";
 import styles from "./EditorialAccount.module.css";
+import RequestReceiptDownload from "./RequestReceiptDownload";
 import {contact} from "../data/courses";
 export type TrainingApplicationSnapshot={mode:"regular"|"custom";items:{id:string;name:string;price:number}[];total:number};
 const money=(v:number)=>new Intl.NumberFormat("ru-RU").format(v)+" ₽";
@@ -27,7 +28,7 @@ export default function TrainingApplication({snapshot,onBack}:{snapshot:Training
   }catch(error){setMessage(error instanceof Error&&error.name!=="TimeoutError"&&error.name!=="TypeError"?error.message:"Не удалось подтвердить отправку. Повторите с тем же номером запроса.");setState("error");}
   finally{busy.current=false;}
  }
- if(state==="success")return <section className={styles.trainingApplication} aria-label="Заявка на обучение"><div className={styles.requestReceipt}><span className={styles.receiptLabel}>Заявка зарегистрирована</span><h3>Заявка принята</h3><p role="status">Номер заявки: {message}. Менеджер свяжется с вами и уточнит условия обучения.</p></div><p>Оплата не проводилась, доступ к курсам пока не предоставлен.</p><button type="button" className={styles["account-secondary"]} onClick={onBack}>Вернуться в корзину</button><a className={styles["account-link"]} href={contact} target="_blank" rel="noopener noreferrer">Связаться с менеджером</a></section>;
+ if(state==="success")return <section className={styles.trainingApplication} aria-label="Заявка на обучение"><div className={styles.requestReceipt}><span className={styles.receiptLabel}>Заявка зарегистрирована</span><h3>Заявка принята</h3><p role="status">Номер заявки: {message}. Менеджер свяжется с вами и уточнит условия обучения.</p><RequestReceiptDownload number={message} kind="training"/></div><p>Оплата не проводилась, доступ к курсам пока не предоставлен.</p><button type="button" className={styles["account-secondary"]} onClick={onBack}>Вернуться в корзину</button><a className={styles["account-link"]} href={contact} target="_blank" rel="noopener noreferrer">Связаться с менеджером</a></section>;
  return <section className={styles.trainingApplication} aria-label="Заявка на обучение"><ol className={styles.checkoutSteps} aria-label="Этапы оформления"><li><b>01</b> Выбор ✓</li><li aria-current="step"><b>02</b> Заявка</li><li><b>03</b> Согласование</li></ol><h3 data-attention="V1">Записаться на обучение</h3><p className="multum-context-help">Без онлайн-оплаты. Менеджер подтвердит программу, стоимость и дату начала.</p>
  <h4 className={styles.formGroupTitle}>Состав программы</h4><ul aria-label="Состав вашей программы">{snapshot.items.map(x=><li key={x.id}><span>{x.name}</span><strong>{money(x.price)}</strong></li>)}</ul>
  <div className={styles["course-cart-total"]}><span>Предварительно</span><strong>{money(snapshot.total)}</strong></div>

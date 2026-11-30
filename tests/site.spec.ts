@@ -96,6 +96,7 @@ test("order form retry, consent and request id with mocked API",async({page})=>{
  await expect(dialog.getByRole("alert")).toHaveText("Тестовый сбой");
  await dialog.getByRole("button",{name:"Отправить заявку"}).click();
  await expect(dialog.getByText(/QA-001/)).toBeVisible();
+ const serviceDownload=page.waitForEvent("download");await dialog.getByRole("button",{name:"Скачать подтверждение заявки"}).click();expect((await serviceDownload).suggestedFilename()).toBe("MULTUM-QA-001.txt");
  expect(requests).toHaveLength(2);expect(requests[0].request_id).toBe(requests[1].request_id);expect(requests[0]).toEqual(requests[1]);expect(requests[1].consent).toBe(true);
 });
 test("gallery viewer and keyboard navigation",async({page})=>{
@@ -125,6 +126,7 @@ test("training application without payment uses existing order endpoint",async({
  await expect(cart.getByRole("alert")).toContainText("Тестовый сбой");
  await cart.getByRole("button",{name:"Повторить отправку"}).click();
  await expect(cart.getByRole("status")).toContainText("QA-TRAINING-001");
+ const trainingDownload=page.waitForEvent("download");await cart.getByRole("button",{name:"Скачать подтверждение заявки"}).click();expect((await trainingDownload).suggestedFilename()).toBe("MULTUM-QA-TRAINING-001.txt");
  expect(requests).toHaveLength(2);expect(requests[0]).toEqual(requests[1]);expect(requests[1].description).toContain("BASIC [basis]");expect(requests[1].consent).toBe(true);
 });
 
@@ -309,6 +311,9 @@ test("essential hero copy never depends on entrance animation",async({page})=>{a
 test("portfolio mobile geometry is correct before hydration",async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},reducedMotion:"reduce"});try{const page=await context.newPage();await page.route("**/*",r=>new URL(r.request().url()).hostname==="127.0.0.1"?r.continue():r.abort());await page.goto("http://127.0.0.1:4173/portfolio/");await expect(page.locator('[data-portfolio-lane]:visible')).toHaveCount(3);await expect(page.getByRole("link",{name:"Все работы"})).toBeVisible();}finally{await context.close();}});
 
 
-test("campaign showcase excludes rural architecture and motion control clears cart",async({page})=>{await page.emulateMedia({reducedMotion:"no-preference"});await page.setViewportSize({width:390,height:844});await page.goto("/portfolio/");const wall=page.locator('[data-attention-scope="portfolio"]');const assets=await wall.locator("[data-showcase-source]").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-showcase-source")));expect(assets.some(s=>s?.includes("architecture-04.webp"))).toBeTruthy();expect(assets.some(s=>/architecture-0[123]\.webp$/.test(s||""))).toBeFalsy();const toggle=wall.getByRole("button",{name:"Остановить движение"});await toggle.scrollIntoViewIfNeeded();const a=await toggle.boundingBox(),b=await page.getByRole("button",{name:/Корзина, курсов:/}).boundingBox();expect(a&&b&&a.x+a.width<=b.x-8).toBeTruthy();await toggle.click();await expect(toggle).toHaveText("Возобновить движение");});
+test("campaign showcase excludes rural architecture and motion control clears cart",async({page})=>{await page.emulateMedia({reducedMotion:"no-preference"});await page.setViewportSize({width:390,height:844});await page.goto("/portfolio/");const wall=page.locator('[data-attention-scope="portfolio"]');const assets=await wall.locator("[data-showcase-source]").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-showcase-source")));expect(assets.some(s=>s?.includes("architecture-04.webp"))).toBeTruthy();expect(assets.some(s=>/architecture-0[123]\.webp$/.test(s||""))).toBeFalsy();const toggle=wall.getByRole("button",{name:"Остановить движение"});await toggle.scrollIntoViewIfNeeded();const a=await toggle.boundingBox(),b=await page.getByRole("button",{name:/Корзина, курсов:/}).boundingBox();expect(a&&b&&a.x+a.width<=b.x-8).toBeTruthy();await toggle.click();await expect(wall.getByRole("button",{name:"Возобновить движение",exact:true})).toBeVisible();});
 
 test("saved courses are visible from account without signing in",async({page})=>{await page.goto("/lab/");await page.getByRole("button",{name:"Сохранить курс: Создание контента"}).click();await page.goto("/account/");await page.getByText("Сохранённые курсы из AI Lab",{exact:true}).click();const saved=page.getByRole("region",{name:"Сохранённые курсы"});await expect(saved.getByRole("link",{name:"Создание контента"})).toBeVisible();await saved.getByRole("button",{name:"Удалить сохранённый курс: Создание контента"}).click();await expect(saved.getByText("Пока нет сохранённых курсов.")).toBeVisible();await page.goto("/lab/");await expect(page.getByRole("button",{name:"Сохранить курс: Создание контента"})).toBeVisible();});
+
+
+test("account semantic heading and canonical production metadata",async({page})=>{await page.goto("/account/");await expect(page.getByRole("heading",{name:"Вход",level:1})).toBeVisible();await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content",/noindex/);await page.goto("/courses/");await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href","https://multum.online/courses/");await page.keyboard.press("Tab");await expect(page.getByRole("link",{name:"К содержанию"})).toBeFocused();await page.keyboard.press("Enter");await expect(page.locator("#page-content")).toBeFocused();});
