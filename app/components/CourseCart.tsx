@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./EditorialAccount.module.css";
+import TrainingApplication,{type TrainingApplicationSnapshot} from "./TrainingApplication";
 import { courses, programs, creativeBundle, customProgramMin, customProgramDiscount, parseCoursePrice, customCoursePrice, contact } from "../data/courses";
 
 const catalogue = [...programs, ...courses, creativeBundle].map((item) => ({
@@ -42,6 +43,7 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const [confirmed, setConfirmed] = useState(false);
+  const [application,setApplication]=useState<TrainingApplicationSnapshot|null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -99,6 +101,7 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
   const total = items.reduce((sum, item) => sum + (custom ? customCoursePrice(item.price) : item.price), 0);
   const remaining = Math.max(0, customProgramMin - customIds.length);
   const canConfirm = custom && remaining === 0;
+  function startApplication(){if(!items.length||(custom&&!canConfirm))return;setApplication({mode,items:items.map(item=>({...item,price:custom?customCoursePrice(item.price):item.price})),total});}
 
   return (
     <CartContext.Provider value={{ ids, regularIds, customIds, mode, ready, add, open, setMode: switchMode }}>
@@ -111,6 +114,7 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
       <dialog className={styles["course-cart-dialog"]} ref={dialog} aria-labelledby="course-cart-title" onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
         <div className={styles["course-cart-panel"]}>
           <div className={styles["course-cart-heading"]}><h2 id="course-cart-title">Корзина</h2><button type="button" className={styles["course-cart-close"]} aria-label="Закрыть корзину" onClick={() => dialog.current?.close()}><CloseIcon /></button></div>
+          {application?<TrainingApplication snapshot={application} onBack={()=>setApplication(null)}/>:<>
           <div className={styles["course-cart-tabs"]} aria-label="Тип корзины">
             <button type="button" aria-pressed={!custom} onClick={() => switchMode("regular")}>Обычная{regularIds.length > 0 ? " · " + regularIds.length : ""}</button>
             <button type="button" aria-pressed={custom} onClick={() => switchMode("custom")}>Своя программа{customIds.length > 0 ? " · " + customIds.length : ""}</button>
@@ -135,8 +139,10 @@ export function CourseCartProvider({ children }: { children: ReactNode }) {
           {custom && items.length > 0 && <div className={styles["custom-cart-savings"]}><span>Экономия при выборе от 3 курсов</span><span>{money(originalTotal-total)}</span></div>}
           <div className={styles["course-cart-total"]} aria-live="polite"><span>{custom && remaining > 0 ? "Предварительно" : "Итого"}</span><strong>{money(total)}</strong></div>
           {custom && <button type="button" className={styles["course-cart-continue"]} disabled={!canConfirm} onClick={() => { if (canConfirm) setConfirmed(true); }}>Сформировать программу</button>}
-          {custom && confirmed && canConfirm && <div className={styles["custom-cart-confirmed"]} role="status">Программа собрана. Для оформления свяжитесь с нами.<a href={contact} target="_blank" rel="noopener noreferrer">Связаться в Telegram</a></div>}
+          {custom && confirmed && canConfirm && <div className={styles["custom-cart-confirmed"]} role="status">Программа собрана. Оформите заявку или свяжитесь с нами.<a href={contact} target="_blank" rel="noopener noreferrer">Связаться в Telegram</a></div>}
+          {(!custom||confirmed)&&items.length>0&&(!custom||canConfirm)&&<button type="button" className={styles["course-cart-continue"]} onClick={startApplication}>Оформить заявку на обучение</button>}
           {custom ? <a className={styles["custom-cart-more"]} href="/courses/programs/custom/" onClick={() => dialog.current?.close()}>Продолжить выбор</a> : <a className={styles["course-cart-continue"]} href="/courses/" onClick={() => dialog.current?.close()}>Продолжить выбор</a>}
+          </>}
         </div>
       </dialog>
     </CartContext.Provider>
