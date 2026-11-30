@@ -7,7 +7,8 @@
     "build": "node scripts/optimize-images.mjs && next build && node scripts/check-export.mjs",
     "start": "next start",
     "check:export": "node scripts/check-export.mjs",
-    "predev": "node scripts/optimize-images.mjs"
+    "predev": "node scripts/optimize-images.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@react-three/fiber": "^9.3.0",
@@ -27,6 +28,7 @@
     "@types/react-dom": "^19.0.2",
     "eslint": "^9.17.0",
     "eslint-config-next": "^15.5.6",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "@playwright/test": "1.56.1"
   }
 }
