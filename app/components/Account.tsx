@@ -6,6 +6,7 @@ import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { createAccountClient, canSignUpWithoutConfirmation } from "../data/account-client";
 import { questions, sanitizeAnswers, recommendations, answerText, optionLabel, type Answers } from "../data/account-questions";
 import { useCart } from "./CourseCart";
+import ApplicationHistory from "./ApplicationHistory";
 import { courses, programs, creativeBundle, customCoursePrice, parseCoursePrice, customProgramMin } from "../data/courses";
 
 type Screen="login"|"forgot"|"reset"|"questions"|"signup"|"confirm"|"account"|"preview";
@@ -40,7 +41,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
   const [client,setClient]=useState<SupabaseClient|null>(null);
   const [user,setUser]=useState<User|null>(null);
   const [screen,setScreen]=useState<Screen>("login");
-  const [accountTab,setAccountTab]=useState<"profile"|"recommendations"|"purchases"|"basket">("profile");
+  const [accountTab,setAccountTab]=useState<"profile"|"recommendations"|"purchases"|"basket"|"applications">("profile");
   const accountBody=useRef<HTMLDivElement>(null);
   const [answers,setAnswers]=useState<Answers>({});
   const [step,setStep]=useState(0);
@@ -65,7 +66,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
     const {data:{subscription}}=auth.auth.onAuthStateChange((event,session)=>{
       setUser(session?.user||null);
       if(event==="PASSWORD_RECOVERY"){setScreen("reset");show();}
-      else if(event==="INITIAL_SESSION"&&session?.user&&standalone){setScreen("account");}
+      else if(event==="INITIAL_SESSION"&&session?.user&&standalone){setScreen("account");if(new URLSearchParams(window.location.search).get("tab")==="applications")setAccountTab("applications");}
       else if(event==="SIGNED_OUT"){setScreen("login");setPurchases([]);setAnswers({});setStep(0);try{sessionStorage.removeItem(draftKey);}catch{}}
     });
     return ()=>subscription.unsubscribe();
@@ -152,7 +153,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
           <div className={styles["account-controls"]}><button type="button" className={styles["account-secondary"]} disabled={busy} onClick={()=>step>0?(setStep(step-1),setNotice("")):change(editing?"account":"login")}>Назад</button><button type="button" className={styles["account-primary"]} disabled={busy||!(Array.isArray(value)?value.length:typeof value==="string"&&value.trim())} onClick={()=>void advance()}>{step===questions.length-1?"Готово":"Далее"}</button></div>
         </>:isProfile?<><p className={styles["account-eyebrow"]}>{screen==="preview"?"Предпросмотр анкеты":"Личный кабинет"}</p><h2 id="account-title">{name||"Ваш профиль"}</h2>{screen==="preview"?<p className={styles["account-muted"]}>Это предварительный профиль, аккаунт ещё не создан.</p>:<p className={styles["account-muted"]}>{user?.email}</p>}
           {screen==="account"&&<nav className={styles["account-profile-tabs"]} aria-label="Разделы личного кабинета">
-            {([{id:"profile",label:"Профиль"},{id:"recommendations",label:"Рекомендации"},{id:"purchases",label:"Мои покупки"},{id:"basket",label:"Корзина"}] as const).map(tab=><button key={tab.id} type="button" aria-pressed={accountTab===tab.id} onClick={()=>setAccountTab(tab.id)}>{tab.label}</button>)}
+            {([{id:"profile",label:"Профиль"},{id:"recommendations",label:"Рекомендации"},{id:"purchases",label:"Мои покупки"},{id:"applications",label:"Мои заявки"},{id:"basket",label:"Корзина"}] as const).map(tab=><button key={tab.id} type="button" aria-pressed={accountTab===tab.id} onClick={()=>setAccountTab(tab.id)}>{tab.label}</button>)}
           </nav>}
           {(screen==="preview"||accountTab==="profile")&&<div className={styles["account-profile-content"]}>
           <div className={styles["account-profile-grid"]}>{[["Уровень","level"],["Сфера","work"],["Цель","goal"],["Желаемый доход","income"],["Интересы","interests"],["Что мешает","barrier"]].map(([label,key])=>answerText(displayProfile,key)?<div key={key}><small>{label}</small><p>{answerText(displayProfile,key)}</p></div>:null)}</div>
@@ -163,6 +164,7 @@ export function AccountProvider({children}:{children:ReactNode}) {
             {recs.map(r=><a className={styles["account-recommendation"]} key={r.id} href={r.href}><div><strong>{r.name}</strong><p>{r.reason}</p></div><span>{r.price} →</span></a>)}
           </section>}
           {screen==="account"&&accountTab==="purchases"&&<section className={styles["account-section"]}><h3>Купленные продукты</h3>{purchaseStatus==="loading"?<p>Загрузка…</p>:purchaseStatus==="error"?<p className={styles["account-muted"]}>Не удалось загрузить покупки.</p>:!purchases.length?<p className={styles["account-muted"]}>Подтверждённых покупок пока нет.</p>:purchases.map(p=><div className={styles["account-line"]} key={p.id}><div><strong>{p.product_name}</strong><p>{p.description}</p></div><span>{money(p.amount)}</span></div>)}</section>}
+          {screen==="account"&&accountTab==="applications"&&user&&<ApplicationHistory key={user.id} client={client} userId={user.id}/>}
           {screen==="account"&&accountTab==="basket"&&<section className={styles["account-section"]}><h3>В корзине</h3><p className={styles["account-muted"]}>Выбранные курсы в этом браузере.</p><CartSummary close={close}/></section>}
           {screen==="preview"&&<button className={styles["account-primary"]} type="button" onClick={()=>change("signup")}>Продолжить регистрацию</button>}
         </>:screen==="confirm"?<><h2 id="account-title">Подтвердите почту</h2><p>Откройте письмо со ссылкой для подтверждения. После этого войдите в кабинет.</p><button type="button" className={styles["account-primary"]} onClick={()=>change("login")}>Ко входу</button></>:<>

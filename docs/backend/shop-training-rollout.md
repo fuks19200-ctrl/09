@@ -1,0 +1,2 @@
+# Shop training history rollout
+Do not merge frontend before backend is installed and validated. Apply additive migration; deploy shop-training from index.ts.txt as index.ts with verify_jwt disabled only because handler explicitly validates every bearer via Auth /user. Keep submit-order unchanged for guests. Verify owner isolation, duplicate protection, catalog prices, CORS, empty history and no-token requests on staging. No purchase entitlements or payments. Existing guest orders must not be attached by number/contact alone. Backend drafts are not active.
