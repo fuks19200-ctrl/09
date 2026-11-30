@@ -104,3 +104,25 @@ test("gallery viewer and keyboard navigation",async({page})=>{
  await page.keyboard.press("ArrowRight");await expect(close).toBeVisible();
  await page.keyboard.press("Escape");await expect(close).not.toBeVisible();
 });
+
+test("training application without payment uses existing order endpoint",async({page})=>{
+ const requests:any[]=[];
+ await page.route("**/functions/v1/submit-order",async route=>{
+  if(route.request().method()==="OPTIONS"){await route.fulfill({status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"POST, OPTIONS","access-control-allow-headers":"content-type"}});return;}
+  requests.push(route.request().postDataJSON());
+  await route.fulfill({status:requests.length===1?503:200,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify(requests.length===1?{ok:false,error:"Тестовый сбой"}:{ok:true,number:"QA-TRAINING-001"})});
+ });
+ await page.goto("/courses/programs/basis/");
+ await page.getByRole("button",{name:"Добавить в корзину: BASIC"}).click();
+ await page.getByRole("button",{name:"Корзина, курсов: 1"}).click();
+ const cart=page.getByRole("dialog",{name:"Корзина"});
+ await cart.getByRole("button",{name:"Оформить заявку на обучение"}).click();
+ await cart.getByLabel("Ваше имя").fill("QA Test");
+ await cart.getByLabel("Телефон или Telegram").fill("@test_only");
+ await cart.getByRole("checkbox").check();
+ await cart.getByRole("button",{name:"Отправить заявку на обучение"}).click();
+ await expect(cart.getByRole("alert")).toContainText("Тестовый сбой");
+ await cart.getByRole("button",{name:"Повторить отправку"}).click();
+ await expect(cart.getByRole("status")).toContainText("QA-TRAINING-001");
+ expect(requests).toHaveLength(2);expect(requests[0]).toEqual(requests[1]);expect(requests[1].description).toContain("BASIC [basis]");expect(requests[1].consent).toBe(true);
+});

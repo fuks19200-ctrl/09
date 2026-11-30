@@ -83,3 +83,16 @@
 .account-panel :is(a,button):focus-visible,.course-cart-panel :is(a,button):focus-visible,.course-cart-trigger:focus-visible{outline:2px solid #ff5500;outline-offset:3px;}
 @media(max-width:600px){.account-page-content{padding:40px 20px;}.account-profile-grid{grid-template-columns:1fr;}.account-profile-tabs{gap:8px 16px;}.account-profile-tabs button{font-size:13px;}.account-line,.account-recommendation{flex-wrap:wrap;gap:8px;}.account-body{gap:16px;}.course-cart-trigger{right:14px;bottom:14px;}}
 @media(prefers-reduced-motion:reduce){.account-panel *, .course-cart-panel *{transition:none;}}
+
+.trainingApplication{display:grid;gap:18px;min-width:0;}
+.trainingApplication h3{font-size:clamp(25px,4vw,38px);line-height:1.1;letter-spacing:-.045em;margin:0;}
+.trainingApplication p{font-size:14px;line-height:1.6;margin:0;}
+.trainingApplication ul{list-style:none;margin:0;padding:0;}
+.trainingApplication li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid #ddd;padding:12px 0;font-size:14px;}
+.trainingApplication li strong{white-space:nowrap;}
+.trainingFields{display:grid;gap:16px;min-width:0;border:0;padding:0;margin:0;}
+.trainingFields textarea{width:100%;min-width:0;border:1px solid #bbb;background:#fff;color:#111;font:inherit;font-size:16px;padding:12px;resize:vertical;}
+.trainingConsent{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.55;}
+.trainingConsent input{flex:none;margin-top:3px;}
+.trainingApplication [role="alert"]{color:#9b251b;}
+.trainingApplication .account-primary{background:#111;color:#fff;}
