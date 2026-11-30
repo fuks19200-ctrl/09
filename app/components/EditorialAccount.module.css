@@ -1,6 +1,6 @@
 
 /* Isolated commerce and account surfaces. Shared neutral editorial palette. */
-.account-page-content,.account-dialog,.course-cart-dialog{--commerce-ink:#111;--commerce-paper:#fff;--commerce-line:#dedede;--commerce-muted:#656565;--commerce-orange:#ff5500;--commerce-space:clamp(20px,4vw,56px);font-family:var(--font-montserrat),Montserrat,sans-serif;color:var(--commerce-ink);}
+.account-page-content,.account-dialog,.course-cart-dialog{--commerce-ink:var(--multum-ink);--commerce-paper:#fff;--commerce-line:#dedede;--commerce-muted:var(--multum-muted);--commerce-orange:var(--multum-signal);--commerce-space:clamp(20px,4vw,56px);font-family:var(--font-montserrat),Montserrat,sans-serif;color:var(--commerce-ink);}
 .account-page-content{width:100%;min-height:calc(100svh - 76px);padding:clamp(32px,6vw,100px) clamp(20px,5.6vw,100px);display:grid;align-items:start;justify-items:center;background:#fff;}
 .account-panel{width:100%;max-width:560px;background:#fff;min-width:0;}
 .account-panel[data-profile="true"]{max-width:1120px;}
@@ -18,12 +18,12 @@
 .account-muted{color:var(--commerce-muted);}
 .account-form,.account-field,.account-section,.account-profile-content,.account-basket,.account-basket-group{display:grid;gap:16px;min-width:0;}
 .account-field span{font-weight:600;font-size:13px;}
-.account-field input{appearance:none;min-width:0;width:100%;min-height:52px;padding:14px 16px;border:1px solid #bbb;border-radius:0;background:#fff;color:#111;font:500 16px/1.4 var(--font-montserrat),sans-serif;box-shadow:none;}
-.account-field input:focus{outline:2px solid #111;outline-offset:2px;}
-.account-primary,.account-secondary,.account-link,.account-close,.account-choices button,.account-profile-tabs button,.course-cart-close,.course-cart-tabs button,.course-cart-remove,.course-cart-continue,.custom-cart-more{font:600 14px/1.4 var(--font-montserrat),sans-serif;min-height:48px;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:12px 22px;border:1px solid #111;border-radius:999px;box-shadow:none;background:#fff;color:#111;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s;}
-.account-panel .account-primary,.course-cart-panel .course-cart-continue{background:#111;color:#fff;border-color:#111;}
+.account-field input{appearance:none;min-width:0;width:100%;min-height:52px;padding:14px 16px;border:1px solid #bbb;border-radius:0;background:#fff;color:var(--multum-ink);font:500 16px/1.4 var(--font-montserrat),sans-serif;box-shadow:none;}
+.account-field input:focus{outline:2px solid var(--multum-ink);outline-offset:2px;}
+.account-primary,.account-secondary,.account-link,.account-close,.account-choices button,.account-profile-tabs button,.course-cart-close,.course-cart-tabs button,.course-cart-remove,.course-cart-continue,.custom-cart-more{font:600 14px/1.4 var(--font-montserrat),sans-serif;min-height:48px;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:12px 22px;border:1px solid var(--multum-ink);border-radius:999px;box-shadow:none;background:#fff;color:var(--multum-ink);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s;}
+.account-panel .account-primary,.course-cart-panel .course-cart-continue{background:var(--multum-ink);color:#fff;border-color:var(--multum-ink);}
 .account-panel .account-primary:hover,.course-cart-panel .course-cart-continue:hover{background:#333;}
-.account-panel .account-secondary:hover,.course-cart-panel .custom-cart-more:hover{background:#f4f4f2;}
+.account-panel .account-secondary:hover,.course-cart-panel .custom-cart-more:hover{background:var(--multum-paper);}
 .account-panel button:disabled,.course-cart-panel button:disabled{opacity:.4;cursor:not-allowed;}
 .account-link{border:0;border-radius:0;padding:6px 0;min-height:44px;text-decoration:underline;text-underline-offset:5px;justify-self:start;background:transparent;}
 .account-auth-links,.account-controls{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;}
@@ -31,31 +31,31 @@
 .account-step{display:flex;justify-content:space-between;gap:20px;font-size:13px;font-weight:650;}
 .account-body progress{width:100%;height:3px;border:0;background:#e6e6e6;appearance:none;}
 .account-body progress::-webkit-progress-bar{background:#e6e6e6;}
-.account-body progress::-webkit-progress-value{background:#ff5500;}
-.account-body progress::-moz-progress-bar{background:#ff5500;}
+.account-body progress::-webkit-progress-value{background:var(--multum-signal);}
+.account-body progress::-moz-progress-bar{background:var(--multum-signal);}
 .account-choices{display:grid;gap:8px;}
 .account-choices button{min-height:54px;border:1px solid #d0d0d0;border-radius:0;text-align:left;justify-content:space-between;white-space:normal;}
-.account-choices button[aria-pressed="true"]{background:#111;color:#fff;border-color:#111;}
+.account-choices button[aria-pressed="true"]{background:var(--multum-ink);color:#fff;border-color:var(--multum-ink);}
 .account-profile-tabs{display:flex;gap:12px 24px;flex-wrap:wrap;border-bottom:1px solid var(--commerce-line);}
 .account-profile-tabs button{border:0;border-radius:0;padding:10px 0;background:transparent;}
-.account-profile-tabs button[aria-pressed="true"]{box-shadow:inset 0 -2px #ff5500;}
+.account-profile-tabs button[aria-pressed="true"]{box-shadow:inset 0 -2px var(--multum-signal);}
 .account-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;}
 .account-profile-grid>div{padding:18px 0;border-bottom:1px solid var(--commerce-line);min-width:0;}
 .account-profile-grid small{display:block;font-size:12px;color:var(--commerce-muted);margin-bottom:8px;}
 .account-profile-grid p{font-size:16px;}
 .account-section{padding-top:12px;}
-.account-recommendation,.account-line{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 0;border-bottom:1px solid var(--commerce-line);color:#111;text-decoration:none;}
+.account-recommendation,.account-line{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 0;border-bottom:1px solid var(--commerce-line);color:var(--multum-ink);text-decoration:none;}
 .account-recommendation>div,.account-line>div{min-width:0;overflow-wrap:anywhere;}
 .account-recommendation>span,.account-line>span{white-space:nowrap;font-size:14px;font-weight:600;}
-.account-recommendation:hover{color:#a93600;}
+.account-recommendation:hover{color:var(--multum-signal-text);}
 .account-basket-group h4{font-size:18px;margin:8px 0;}
-.account-notice{padding:14px 16px;background:#f4f4f2;border-left:2px solid #ff5500;}
+.account-notice{padding:14px 16px;background:var(--multum-paper);border-left:2px solid var(--multum-signal);}
 .account-dialog,.course-cart-dialog{position:fixed;inset:0;margin:auto;width:min(620px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid #ddd;border-radius:12px;background:#fff;box-shadow:0 18px 80px #0003;overflow:auto;}
 .account-dialog--wide{width:min(1000px,calc(100vw - 24px));}
 .account-dialog::backdrop,.course-cart-dialog::backdrop{background:#0006;backdrop-filter:blur(5px);}
 .account-close,.course-cart-close,.course-cart-remove{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-color:#ddd;font-size:22px;}
-.course-cart-trigger{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:45;display:grid;place-items:center;width:54px;height:54px;min-height:54px;padding:0;border-radius:50%;background:#fff;color:#111;border:1px solid #ddd;box-shadow:0 5px 24px #0001;cursor:pointer;}
-.course-cart-badge{position:absolute;right:-3px;top:-3px;min-width:20px;height:20px;padding:2px 4px;border-radius:50%;display:grid;place-items:center;background:#ff5500;color:#111;font-size:11px;font-weight:700;}
+.course-cart-trigger{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:45;display:grid;place-items:center;width:54px;height:54px;min-height:54px;padding:0;border-radius:50%;background:#fff;color:var(--multum-ink);border:1px solid #ddd;box-shadow:0 5px 24px #0001;cursor:pointer;}
+.course-cart-badge{position:absolute;right:-3px;top:-3px;min-width:20px;height:20px;padding:2px 4px;border-radius:50%;display:grid;place-items:center;background:var(--multum-signal);color:var(--multum-ink);font-size:11px;font-weight:700;}
 .course-cart-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 .course-cart-dialog{margin:0 0 0 auto;inset:0 0 0 auto;width:min(520px,100vw);height:100dvh;max-height:none;border:0;border-radius:0;}
 .course-cart-panel{display:grid;align-content:start;gap:24px;padding:clamp(20px,4vw,36px);min-height:100%;box-sizing:border-box;}
@@ -63,24 +63,24 @@
 .course-cart-heading h2{font-size:clamp(32px,4vw,50px);line-height:1;letter-spacing:-.05em;margin:0;}
 .course-cart-tabs{display:flex;flex-wrap:wrap;gap:8px;}
 .course-cart-tabs button{flex:1;min-height:44px;padding:10px 14px;font-size:13px;border-color:#ddd;}
-.course-cart-tabs button[aria-pressed="true"]{background:#111;color:#fff;border-color:#111;}
+.course-cart-tabs button[aria-pressed="true"]{background:var(--multum-ink);color:#fff;border-color:var(--multum-ink);}
 .course-cart-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--commerce-line);}
 .course-cart-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--commerce-line);}
 .course-cart-item>div{min-width:0;}
 .course-cart-item h3{font-size:17px;line-height:1.35;margin:0 0 6px;font-weight:650;}
-.course-cart-item p,.course-cart-empty,.custom-cart-status p,.custom-cart-confirmed{font-size:14px;line-height:1.55;margin:0;color:#555;}
+.course-cart-item p,.course-cart-empty,.custom-cart-status p,.custom-cart-confirmed{font-size:14px;line-height:1.55;margin:0;color:var(--multum-muted);}
 .course-cart-bundle-note{margin-bottom:8px!important;}
 .custom-price{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;}
-.custom-price del{color:#666;font-size:.85em;}
-.custom-cart-status,.custom-cart-confirmed{padding:18px;background:#f4f4f2;display:grid;gap:10px;}
+.custom-price del{color:var(--multum-muted);font-size:.85em;}
+.custom-cart-status,.custom-cart-confirmed{padding:18px;background:var(--multum-paper);display:grid;gap:10px;}
 .custom-cart-progress{height:3px;background:#dedede;}
-.custom-cart-progress span{display:block;height:100%;background:#ff5500;}
+.custom-cart-progress span{display:block;height:100%;background:var(--multum-signal);}
 .custom-cart-savings,.course-cart-total{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:14px;}
 .course-cart-total{padding-top:20px;border-top:1px solid var(--commerce-line);}
 .course-cart-total strong{font-size:clamp(25px,3vw,38px);letter-spacing:-.04em;white-space:nowrap;}
-.custom-cart-confirmed a{color:#111;text-decoration:underline;}
-.course-cart-add[data-selected="true"]{background:#fff;color:#111;border:1px solid #111;}
-.account-panel :is(a,button):focus-visible,.course-cart-panel :is(a,button):focus-visible,.course-cart-trigger:focus-visible{outline:2px solid #ff5500;outline-offset:3px;}
+.custom-cart-confirmed a{color:var(--multum-ink);text-decoration:underline;}
+.course-cart-add[data-selected="true"]{background:#fff;color:var(--multum-ink);border:1px solid var(--multum-ink);}
+.account-panel :is(a,button):focus-visible,.course-cart-panel :is(a,button):focus-visible,.course-cart-trigger:focus-visible{outline:2px solid var(--multum-signal);outline-offset:3px;}
 @media(max-width:600px){.account-page-content{padding:40px 20px;}.account-profile-grid{grid-template-columns:1fr;}.account-profile-tabs{gap:8px 16px;}.account-profile-tabs button{font-size:13px;}.account-line,.account-recommendation{flex-wrap:wrap;gap:8px;}.account-body{gap:16px;}.course-cart-trigger{right:14px;bottom:14px;}}
 @media(prefers-reduced-motion:reduce){.account-panel *, .course-cart-panel *{transition:none;}}
 
@@ -91,8 +91,10 @@
 .trainingApplication li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid #ddd;padding:12px 0;font-size:14px;}
 .trainingApplication li strong{white-space:nowrap;}
 .trainingFields{display:grid;gap:16px;min-width:0;border:0;padding:0;margin:0;}
-.trainingFields textarea{width:100%;min-width:0;border:1px solid #bbb;background:#fff;color:#111;font:inherit;font-size:16px;padding:12px;resize:vertical;}
+.trainingFields textarea{width:100%;min-width:0;border:1px solid #bbb;background:#fff;color:var(--multum-ink);font:inherit;font-size:16px;padding:12px;resize:vertical;}
 .trainingConsent{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.55;}
 .trainingConsent input{flex:none;margin-top:3px;}
 .trainingApplication [role="alert"]{color:#9b251b;}
-.trainingApplication .account-primary{background:#111;color:#fff;}
+.trainingApplication .account-primary{background:var(--multum-ink);color:#fff;}
+
+.account-page-content{background:var(--multum-paper);}.account-page-content .account-panel{background:var(--multum-white);padding:clamp(16px,3vw,36px);border-radius:16px;}.account-panel .account-primary,.course-cart-panel .course-cart-continue,.trainingApplication .account-primary{background:var(--multum-forest);border-color:var(--multum-forest);color:var(--multum-white);}.account-choices button[aria-pressed=true],.course-cart-tabs button[aria-pressed=true]{background:var(--multum-sage);color:var(--multum-ink);border-color:var(--multum-forest);}.account-body progress::-webkit-progress-value,.account-body progress::-moz-progress-bar,.custom-cart-progress span{background:var(--multum-forest);}.account-profile-tabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--multum-forest);}.custom-cart-status,.custom-cart-confirmed{background:var(--multum-sage);color:var(--multum-ink);}.account-panel :is(a,button):focus-visible,.course-cart-panel :is(a,button):focus-visible,.course-cart-trigger:focus-visible{outline-color:var(--multum-focus);}

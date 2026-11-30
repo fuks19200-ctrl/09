@@ -1,0 +1,2 @@
+# MULTUM Neurovisual Lab 01
+Source: user-provided multum-neurovisual-lab(1).html. Paper #F7F5F0, White #FFFFFF, Ink #181B19, Forest #173D32, Signal #F47732, Lavender #D6CBEF, Rose #E8B9C6, Sage #B8C8B0. Attraction: one Signal CTA; exploration: Sage BASIC, Forest ULTRA, Lavender custom; confidence: Forest; concentration: Paper/White, Forest actions and progress, Sage selection; creativity: Lavender with local Rose/Signal accents. Do not treat A/B prototype as validated causal evidence. Preserve existing photos, business logic and accessibility. No experiment telemetry added.

@@ -1,16 +1,17 @@
+@import "./neurovisual-tokens.css";
 
-:root{color-scheme:light;--color-white:#fff;--color-black:#111;--color-orange:#ff5500;--brand-orange:#ff5500;}
+:root{color-scheme:light;--color-white:#fff;--color-black:var(--multum-ink);--color-orange:var(--multum-signal);--brand-orange:var(--multum-signal);}
 *,*::before,*::after{box-sizing:border-box;}
-html,body{margin:0;min-height:100%;background:#fff;color:#111;}
+html,body{margin:0;min-height:100%;background:var(--multum-paper);color:var(--multum-ink);}
 body{font-family:var(--font-montserrat),Montserrat,Arial,sans-serif;}
 a{color:inherit;}
 img{max-width:100%;vertical-align:middle;}
 button,input,select,textarea{font:inherit;}
-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border:1px solid #111;border-radius:999px;background:#111;color:#fff;cursor:pointer;font-size:14px;font-weight:600;}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border:1px solid var(--multum-ink);border-radius:999px;background:var(--multum-forest);color:#fff;cursor:pointer;font-size:14px;font-weight:600;}
 button:disabled{opacity:.45;cursor:not-allowed;}
-:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #ff5500;outline-offset:3px;}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--multum-focus);outline-offset:3px;}
 dialog:not([open]){display:none;}
-::selection{background:#ff5500;color:#111;}
+::selection{background:var(--multum-signal);color:var(--multum-ink);}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;}}
 
 /* Native cross-document transitions, ignored by browsers without support. */
