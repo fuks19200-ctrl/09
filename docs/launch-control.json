@@ -9,8 +9,9 @@
     "lock_sha256": "d2153369a402b0d627f61bf52bac4707dd435184a4b918fab112cc2f5af9e1af",
     "ci": "https://github.com/fuks19200-ctrl/09/actions/runs/46483563277",
     "pull_request": "https://github.com/fuks19200-ctrl/09/pull/13",
-    "acceptance_ci": "https://github.com/fuks19200-ctrl/09/actions/runs/46487763062",
-    "acceptance_commit": "862fa2b4953b3084ba02712928084222fbe87a71"
+    "acceptance_ci": "https://github.com/fuks19200-ctrl/09/actions/runs/46490073471",
+    "acceptance_commit": "b5aa953045d2a893382837890abd3b669bbcb9b8",
+    "contract_ci": "https://github.com/fuks19200-ctrl/09/actions/runs/46490073736"
   },
   "gates": [
     {
@@ -28,7 +29,7 @@
       "status": "PASS",
       "owner": "website",
       "criterion": "65 Chromium + 12 WebKit tests; 224 route/viewport/engine combinations",
-      "evidence": "CI 46487763062; mocked account lifecycle; not native Safari",
+      "evidence": "CI 46490073471: 65 Chromium + 12 WebKit; 224 route/viewport/engine combinations; mocked auth",
       "required": true
     },
     {
@@ -55,7 +56,7 @@
       "status": "PASS",
       "owner": "website",
       "criterion": "359 text files scanned; no matching privileged credential patterns; 0 known npm vulnerabilities",
-      "evidence": "CI 46487763062; 365 text files scanned; no known npm vulnerabilities",
+      "evidence": "CI 46490073471: 367 text files, no matching credential patterns; 0 known npm vulnerabilities",
       "required": true
     },
     {
@@ -82,7 +83,7 @@
       "status": "NOT TESTED",
       "owner": "website + automation",
       "criterion": "Real isolated signup/login/recovery/reset; actual email and session behavior",
-      "evidence": "Mocked browser test passed; isolated writable environment not established",
+      "evidence": "Mock browser auth passed; connected project list has no designated isolated shop project; no real users created",
       "required": true
     },
     {
@@ -91,7 +92,7 @@
       "status": "NOT TESTED",
       "owner": "automation",
       "criterion": "Two isolated users and forbidden cross-user access",
-      "evidence": "Production metadata inspected; no real user rows accessed",
+      "evidence": "PostgreSQL 17 representative fixture passed, production catalog: RLS on all eight scoped tables; 16 role/table combinations, only authenticated purchase SELECT allowed among tested privileges; actual cross-user JWT/RLS not verified",
       "required": true
     },
     {
@@ -100,7 +101,7 @@
       "status": "NOT TESTED",
       "owner": "automation",
       "criterion": "Atomic concurrency, rate limiting, persistence, real receipt with isolated data",
-      "evidence": "7 local handler scenarios with mock RPC/Telegram; SQL implementation inspected",
+      "evidence": "CI 46490073736: 13/13 representative SQL contract checks; earlier 7 handler mocks; deployed schema and actual Edge/database integration not executed",
       "required": true
     },
     {
@@ -136,7 +137,7 @@
       "status": "PASS",
       "owner": "website",
       "criterion": "Fresh clean export, preview/production mode guard, retained route-specific noindex; actual production deployment headers still need verification",
-      "evidence": "Local clean export and CI 46487763062; no publication",
+      "evidence": "CI 46490073471; clean export verified, actual production headers pending approved publication",
       "required": true
     },
     {
