@@ -10,7 +10,7 @@ import {contact} from "./data/courses";
 import styles from "./components/EditorialHome.module.css";
 
 const originalHero="/images/"+encodeURIComponent("Взгляд сквозь оранжевые волны.png");
-const serviceVisual="/images/multum-portfolio-upload/multum-work-architecture-01.webp";
+const serviceVisual="/images/multum-portfolio-upload/multum-work-electronics-02.webp";
 
 export default function Home() {
  return <main className={styles.root+" "+styles.homeRoot}>
@@ -29,9 +29,9 @@ export default function Home() {
   </section>
   <HomeOverview/>
   <PortfolioContent editorial/>
-  <section className={styles.section+" "+styles.split+" "+styles.splitReverse} data-rhythm="proof" data-grid="editorial" aria-labelledby="editorial-services-title">
+  <section className={styles.section+" "+styles.split+" "+styles.splitReverse+" "+styles.servicesTeaser} data-rhythm="proof" data-grid="editorial" aria-labelledby="editorial-services-title">
     <div className={styles.copy}><span className={styles.eyebrow}>Услуги</span><h2 className={styles.title} id="editorial-services-title">Создаём. Воплощаем.</h2><p>От креативного контента до комплексной автоматизации бизнеса.</p><a className={styles.textLink} href="/services/">Подробнее об услугах <span aria-hidden="true">↗</span></a></div>
-    <figure className={styles.photo+" "+styles.photoWide}><ResponsiveImage sizes="(max-width: 767px) 90vw, 42vw" src={serviceVisual} alt="Архитектурный визуал из портфолио MULTUM AI" loading="lazy" decoding="async"/></figure>
+    <figure className={styles.photo+" "+styles.servicesVisual}><ResponsiveImage sizes="(max-width: 767px) 90vw, 42vw" src={serviceVisual} alt="Рекламный AI-визуал: чёрные наушники в оранжевом свете" loading="lazy" decoding="async"/></figure>
   </section>
   <section className={styles.section+" "+styles.contact} data-rhythm="decision" aria-labelledby="editorial-contact-title">
     <h2 className={styles.title} id="editorial-contact-title">Нужна помощь с выбором курса?</h2>

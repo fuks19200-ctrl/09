@@ -290,3 +290,8 @@ test("responsive stills use smaller derivatives while gallery originals remain a
  const original=await card.getAttribute("href");expect(original).not.toContain("/optimized/");await card.click();const dialog=page.locator("dialog[open]");await expect(dialog.getByRole("link",{name:"Открыть оригинал"})).toHaveAttribute("href",original!);
  await page.keyboard.press("Escape");await page.goto("/about/approach/");const portrait=page.locator('img[data-responsive-image="true"]').first();await expect(portrait).toHaveAttribute("srcset",/480w/);
 });
+
+
+test("home services teaser uses compact commercial photography",async({page},info)=>{
+ for(const width of [390,1440]){await page.setViewportSize({width,height:900});await page.goto("/");const teaser=page.getByRole("region",{name:"Создаём. Воплощаем."});const photo=teaser.getByRole("img",{name:"Рекламный AI-визуал: чёрные наушники в оранжевом свете"});await teaser.scrollIntoViewIfNeeded();await expect.poll(()=>photo.evaluate((i:HTMLImageElement)=>i.complete&&i.naturalWidth>0)).toBeTruthy();const box=await photo.boundingBox();expect(box!.height).toBeLessThanOrEqual(width===390?280:380);const section=await teaser.boundingBox();expect(section!.height).toBeLessThan(650);await expect(teaser.getByRole("link",{name:"Подробнее об услугах"})).toHaveAttribute("href","/services/");await teaser.screenshot({path:info.outputPath("compact-services-"+width+".png")});}
+});
