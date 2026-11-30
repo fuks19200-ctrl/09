@@ -1,7 +1,6 @@
 name: Cloudflare preview
 on:
-  push:
-    branches: [deploy/cloudflare-preview]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
