@@ -429,3 +429,9 @@
 
 /* Control boundaries, not decorative dividers: retain the approved neutral token. */
 .root .options button:not([aria-pressed=true]),.root .galleryFilters button:not([aria-pressed=true]){border-color:var(--color-control-border);}
+
+/* Services hero: restore the existing brand portrait, widen the headline without changing type tokens. */
+@media(min-width:1024px){.root .section.serviceHero[data-grid=editorial]>.copy:first-child{grid-column:1/span 7;max-width:none;}.root .section.serviceHero[data-grid=editorial]>.copy:first-child+.photo{grid-column:8/span 5;}}
+.root .section.serviceHero[data-grid=editorial]>.photo{background:var(--multum-paper);}
+.root .section.serviceHero[data-grid=editorial]>.photo img{aspect-ratio:5/4;object-position:right center;max-height:500px;}
+@media(max-width:767px){.root .section.serviceHero[data-grid=editorial]>.photo img{aspect-ratio:4/3;max-height:320px;}}

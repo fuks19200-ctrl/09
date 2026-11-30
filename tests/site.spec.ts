@@ -535,3 +535,18 @@ test("lazy editorial photography loads on actual scroll at mobile and desktop wi
   }
  }
 });
+
+
+test("services hero restores existing brand portrait and gives headline room",async({page},info)=>{
+ for(const width of [390,1440]){
+  await page.setViewportSize({width,height:900});await page.goto("/services/");
+  const heading=page.getByRole("heading",{name:"Создаём будущее вашего бизнеса с помощью AI.",exact:true});
+  const image=page.getByRole("img",{name:"Две девушки на фирменном визуале MULTUM AI",exact:true});
+  await expect(heading).toBeVisible();await expect(image).toBeVisible();
+  await expect.poll(()=>image.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBeTruthy();
+  const h=await heading.boundingBox(),im=await image.boundingBox();expect(h&&im).toBeTruthy();
+  if(width===390)expect(h!.y+h!.height).toBeLessThan(im!.y);else expect(h!.width).toBeGreaterThan(im!.width);
+  await expect(page.getByRole("button",{name:"Обсудить проект",exact:true}).first()).toBeVisible();
+  await page.screenshot({path:info.outputPath("services-hero-"+width+".png")});
+ }
+});
