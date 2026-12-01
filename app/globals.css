@@ -1,10 +1,10 @@
 :root {
   --color-white: #FFFFFF;
-  --color-orange: #EF762B;
-  --color-orange-readable: #CF4A08;
-  --color-green: #BFFF00;
-  --color-black: #17171C;
-  --color-lavender: #CBB7F5;
+  --color-orange: var(--multum-signal,#FF5500);
+  --color-orange-readable: #A43D12;
+  --color-green: var(--multum-forest,#173D32);
+  --color-black: var(--multum-ink,#111111);
+  --color-lavender: var(--multum-paper,#F7F5F0);
   --color-surface: var(--color-white);
   --color-text: var(--color-black);
   --color-primary: var(--color-orange);
@@ -45,7 +45,7 @@ button, .button {
   transition: transform var(--button-motion), box-shadow var(--button-motion), background-color var(--button-motion), opacity var(--button-motion);
 }
 .button--primary { background: var(--color-orange); color: var(--color-black); }
-.button--accent { background: var(--color-green); color: var(--color-black); }
+.button--accent { background: var(--color-green); color: var(--color-white); }
 .button--lavender { background: var(--color-lavender); color: var(--color-black); }
 .button--light { background: var(--color-white); color: var(--color-black); border-color: rgba(23,23,28,.08); }
 .button--glass {
