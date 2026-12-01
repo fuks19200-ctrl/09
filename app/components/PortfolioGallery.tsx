@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent, CSSProperties } from "react";
+import SpatialCarousel from "./SpatialCarousel";
+import {portfolioCollections,collectionById,matchesCollection} from "../data/portfolio-collections";
 
 const categories = [
   {id:"all", label:"Все работы"},
@@ -27,30 +29,24 @@ function scrollEditorial(node:HTMLDivElement,selector:string,direction:number){
   node.scrollTo({left:target??(direction>0?max:0),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
 
-export default function PortfolioGallery({cards}:{cards:Card[]}) {
+export default function PortfolioGallery({cards,initialCollection}:{cards:Card[];initialCollection?:string}) {
   const [filter,setFilter]=useState<(typeof categories)[number]["id"]>("all");
   const [selected,setSelected]=useState<string|null>(null);
-  const [collection,setCollection]=useState<string|null>(null);
-  const collectionTrack=useRef<HTMLDivElement>(null);
-  const [collectionEdges,setCollectionEdges]=useState({prev:false,next:false});
-  useEffect(()=>{const node=collectionTrack.current;if(!node)return;const sync=()=>{const prev=node.scrollLeft>2;const next=node.scrollLeft+node.clientWidth<node.scrollWidth-2;setCollectionEdges(old=>old.prev===prev&&old.next===next?old:{prev,next});};sync();node.addEventListener("scroll",sync,{passive:true});const observer=new ResizeObserver(sync);observer.observe(node);return()=>{node.removeEventListener("scroll",sync);observer.disconnect();};},[cards.length]);
+  const [collection,setCollection]=useState<string|null>(initialCollection||null);
   const worksHeading=useRef<HTMLHeadingElement>(null);
-  const collections=themes.flatMap(([id,label])=>{
-    const items=cards.filter(card=>card.theme===id);
-    const cover=items.find(card=>card.featured)||items[0];
-    return cover?[{id,label,cover}]:[];
+  const collections=portfolioCollections.flatMap(group=>{
+    const items=cards.filter(card=>matchesCollection(group.id,card.theme));
+    const cover=items.find(card=>card.src.endsWith("/"+group.cover))||items.find(card=>card.featured)||items[0];
+    return cover?[{id:group.id,title:group.title,shortTitle:group.shortTitle,description:group.description,src:cover.src,count:items.length}]:[];
   });
   useEffect(()=>{
+    if(initialCollection)return;
     const requested=new URLSearchParams(window.location.search).get("collection");
-    if(requested&&cards.some(card=>card.theme===requested)){setCollection(requested);setFilter("all");}
-  },[cards]);
+    if(requested&&cards.some(card=>matchesCollection(requested,card.theme))){setCollection(requested);setFilter("all");}
+  },[cards,initialCollection]);
   function chooseCollection(id:string|null){
     rememberGuide();setCollection(id);setFilter("all");
     requestAnimationFrame(()=>worksHeading.current?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
-  }
-  function scrollCollections(direction:number){
-    const node=collectionTrack.current;
-    if(node)scrollEditorial(node,".portfolio-collection-card",direction);
   }
   const dialog=useRef<HTMLDialogElement>(null);
   const track=useRef<HTMLDivElement>(null);
@@ -76,7 +72,7 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
   }
   useEffect(()=>{
     try{if(sessionStorage.getItem(guideKey)==="1")seenGuide.current=true;}catch{}
-    if(seenGuide.current||filter!=="all"||collection||!cards.length||new URLSearchParams(window.location.search).has("collection"))return;
+    if(seenGuide.current||filter!=="all"||collection||!cards.length||new URLSearchParams(window.location.search).has("collection")||document.querySelector("[data-spatial-collections]"))return;
     const card=track.current?.querySelector<HTMLAnchorElement>(".portfolio-gallery-card");
     if(!card||!guide.current||typeof guide.current.showModal!=="function")return;
     let timer=0;
@@ -137,7 +133,7 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
   }
   const trigger=useRef<HTMLAnchorElement|null>(null);
   const touchStart=useRef<{x:number;y:number}|null>(null);
-  const visible=cards.filter(card=>(!collection||card.theme===collection)&&(filter==="all"||card.category===filter));
+  const visible=cards.filter(card=>(!collection||matchesCollection(collection,card.theme))&&(filter==="all"||card.category===filter));
   const active=visible.find(card=>card.src===selected);
   const index=visible.findIndex(card=>card.src===selected);
   const previewStart=Math.max(0,Math.min(index-1,visible.length-4));
@@ -171,21 +167,12 @@ export default function PortfolioGallery({cards}:{cards:Card[]}) {
       </div>
       <p>Визуальные истории, созданные с помощью искусственного интеллекта. Выберите коллекцию или исследуйте все работы.</p>
     </header>
-    <section className="portfolio-collections" aria-label="Тематические коллекции">
-      <div className="portfolio-collections-top"><div><p className="portfolio-gallery-kicker">CURATED COLLECTIONS</p><h3>Коллекции</h3></div>
-      <div className="portfolio-gallery-carousel-nav"><button type="button" data-glass="white" disabled={!collectionEdges.prev} onClick={()=>scrollCollections(-1)} aria-label="Предыдущая коллекция">←</button><button type="button" data-glass="white" disabled={!collectionEdges.next} onClick={()=>scrollCollections(1)} aria-label="Следующая коллекция">→</button></div></div>
-      <div className="portfolio-collections-track" ref={collectionTrack} tabIndex={0} aria-label="Листайте коллекции" onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();scrollCollections(e.key==="ArrowLeft"?-1:1);}}}>
-        {collections.map((theme,i)=><button type="button" className="portfolio-collection-card" data-rhythm={i%5} key={theme.id} aria-pressed={collection===theme.id} onClick={()=>chooseCollection(theme.id)}>
-          <div className="portfolio-collection-media"><img src={theme.cover.src} alt="" loading="lazy" decoding="async"/><span className="portfolio-collection-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
-          <div className="portfolio-collection-meta"><span className="portfolio-collection-title">{theme.label}</span><span className="portfolio-collection-caption">Смотреть серию</span></div>
-        </button>)}
-      </div>
-    </section>
-    <div className="portfolio-works-heading"><h3 ref={worksHeading}>{collection?themeLabel(collection):"Все проекты"}</h3>{collection&&<button type="button" data-glass="white" onClick={()=>chooseCollection(null)}>← Все работы</button>}</div>
+    <SpatialCarousel items={collections} initialId={collection||undefined}/>
+    <div className="portfolio-works-heading" id="collection-works"><h3 ref={worksHeading}>{collection?(collectionById(collection)?.title||themeLabel(collection)):"Все проекты"} <small className="spatial-works-count">({visible.length})</small></h3>{collection&&(initialCollection?<a className="spatial-all-link" href="/portfolio/#all-projects">← Все работы</a>:<button type="button" data-glass="white" onClick={()=>chooseCollection(null)}>← Все работы</button>)}</div>
     {!collection&&<nav className="portfolio-gallery-filters" aria-label="Фильтр работ">
       {categories.filter(item=>item.id==="all"||cards.some(card=>card.category===item.id)).map(item=><button key={item.id} type="button" data-glass={filter===item.id?"orange":"white"} aria-pressed={filter===item.id} onClick={()=>{rememberGuide();setFilter(item.id);}}>{item.label}</button>)}
     </nav>}
-    <div className="portfolio-gallery-carousel" role="region" aria-roledescription="карусель" aria-label="Галерея проектов">
+    <div className={"portfolio-gallery-carousel"+(collection?" spatial-collection-grid":"")} role="region" aria-roledescription="карусель" aria-label="Галерея проектов">
       <div className="portfolio-gallery-carousel-nav">
         <button type="button" data-glass="white" aria-label="Листать работы влево" disabled={!edges.prev} onClick={()=>slide(-1)}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
         <button type="button" data-glass="white" aria-label="Листать работы вправо" disabled={!edges.next} onClick={()=>slide(1)}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>

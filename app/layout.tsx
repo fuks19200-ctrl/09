@@ -12,6 +12,7 @@ import './mobile-and-collections.css';
 import './services.css';
 import './portfolio-portrait.css';
 import './editorial-refinement.css';
+import './navigation-fixes.css';
 import SpatialMotion from './components/SpatialMotion';
 import { AccountProvider } from './components/Account';
 import { CourseCartProvider } from './components/CourseCart';

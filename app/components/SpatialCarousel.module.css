@@ -1,0 +1,38 @@
+.root{width:100%;max-width:var(--layout-max,1600px);min-width:0;margin:0 auto clamp(48px,7vw,100px);color:#111;font-family:var(--font-montserrat),Montserrat,sans-serif}
+.header{margin-bottom:8px}.header>span{font-size:11px;letter-spacing:.17em;font-weight:600}.header h3{margin:8px 0 0;font-size:clamp(26px,3vw,42px);font-weight:550;letter-spacing:-.05em}
+.stage{position:relative;isolation:isolate;width:100%;height:clamp(350px,38vw,540px);overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;outline-offset:3px}
+.stage:active{cursor:grabbing}
+.root .card{position:absolute;display:block;left:50%;top:47%;width:clamp(260px,31%,410px);height:clamp(300px,32vw,455px);padding:0;border:0;border-radius:12px;overflow:hidden;background:#262626;color:#fff;text-decoration:none;box-shadow:0 calc(10px + 22px * var(--spatial-depth,.4)) calc(20px + 30px * var(--spatial-depth,.4)) rgba(17,17,17,.24);transform:translate3d(-50%,-50%,0);will-change:transform;backface-visibility:hidden;cursor:pointer;line-height:1.2}
+.root .card[data-slot="-3"]{transform:translate3d(-190%,-50%,0) scale(.54);z-index:40}.root .card[data-slot="-2"]{transform:translate3d(-155%,-50%,0) scale(.63);z-index:60}.root .card[data-slot="-1"]{transform:translate3d(-115%,-50%,0) scale(.76);z-index:80}.root .card[data-slot="0"]{z-index:100}.root .card[data-slot="1"]{transform:translate3d(15%,-50%,0) scale(.76);z-index:80}.root .card[data-slot="2"]{transform:translate3d(55%,-50%,0) scale(.63);z-index:60}.root .card[data-slot="3"]{transform:translate3d(90%,-50%,0) scale(.54);z-index:40}
+.root .card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 28%,rgba(0,0,0,.1) 44%,rgba(0,0,0,.83) 100%)}
+.copy{position:absolute;display:flex;flex-direction:column;gap:8px;left:7%;right:7%;bottom:8%;text-align:left;pointer-events:none;color:#fff}
+.mark{font-size:13px;font-weight:700;color:#ff7634;letter-spacing:.04em}
+.copy strong{font-size:clamp(25px,2.8vw,40px);font-weight:650;letter-spacing:-.045em;line-height:1.02;max-width:100%;overflow-wrap:normal}
+.description{font-size:clamp(13px,1.2vw,17px);max-width:24ch;color:#fff;line-height:1.32}
+.count{font-size:12px;color:#fff;opacity:.8}
+.open{position:absolute;right:6%;top:6%;width:42px;height:42px;display:grid;place-items:center;background:#ff5500;color:#111;font-size:24px;border-radius:8px;opacity:0;transition:opacity .2s}
+.card[data-active="true"] .open,.card:focus-visible .open{opacity:1}
+.card:not([data-active="true"]) .mark,.card:not([data-active="true"]) .count{visibility:hidden}
+.card:not([data-active="true"]) .copy strong{font-size:clamp(23px,2.4vw,32px)}
+.card:focus-visible{outline:3px solid #ff5500;outline-offset:4px}
+.footer{display:grid;grid-template-columns:minmax(115px,.85fr) minmax(100px,1.6fr) auto 34px;align-items:center;gap:clamp(10px,2vw,32px);padding:0 6px}
+.footer>strong{font-size:clamp(15px,1.7vw,24px);font-weight:700;letter-spacing:-.045em;line-height:1.12}
+.progress{height:2px;background:#d7d7d7}.progress>span{display:block;height:100%;background:#ff5500;transition:width .32s ease}
+.pagination{display:flex;align-items:center;gap:2px;min-width:0}
+.root .pagination button,.root .pause{display:grid;place-items:center;min-width:34px;min-height:44px;padding:4px;border:0;border-radius:0;background:transparent;color:#666;box-shadow:none;font:500 14px/1 var(--font-montserrat),Montserrat,sans-serif;cursor:pointer}
+.root .pagination button[aria-pressed=true]{color:#111;font-size:22px;font-weight:750}
+.root .pause{font-size:15px;color:#111;min-width:32px}
+@media(max-width:900px){.root .card{width:36%;min-width:240px;height:clamp(290px,44vw,420px)}.footer{grid-template-columns:1fr auto 34px}.footer>strong{display:none}.stage{height:clamp(350px,51vw,470px)}}
+@media(max-width:620px){.stage{height:clamp(330px,103vw,440px)}.root .card{width:73%;min-width:0;height:clamp(280px,86vw,365px);border-radius:11px;top:48%}.copy strong{font-size:clamp(24px,6.6vw,32px)}.card:not([data-active="true"]) .copy strong{font-size:24px}.description{font-size:13px}.footer{grid-template-columns:minmax(35px,1fr) auto 28px;gap:4px;padding:0}.root .pagination button{min-width:29px;font-size:12px}.root .pagination button[aria-pressed=true]{font-size:19px}.root .pause{min-width:28px}.open{width:36px;height:36px}.header{margin-bottom:0}}
+@media(prefers-reduced-motion:reduce){.root *{transition:none!important}}
+@media(max-width:360px){.root .pagination button{min-width:24px;padding:2px}.root .pause{min-width:24px}.footer{grid-template-columns:minmax(24px,1fr) auto 24px}}
+/* Side-card labels stay inside the exposed area instead of hiding behind the foreground. */
+.card .shortTitle{display:none}
+.card:not([data-active="true"]) .copy{left:var(--label-left,7%);right:var(--label-right,7%);gap:5px}
+.card:not([data-active="true"]) .fullTitle{display:none}
+.card:not([data-active="true"]) .shortTitle{display:block;font-size:clamp(18px,2.1vw,29px);line-height:1.04;overflow-wrap:normal}
+.card:not([data-active="true"])[data-label-size="compact"] .description{display:none}
+.card:not([data-active="true"])[data-label-size="compact"] .shortTitle{font-size:clamp(17px,1.8vw,25px)}
+.card:not([data-active="true"])[data-label-size="none"] .copy{visibility:hidden}
+@media(max-width:620px){.card:not([data-active="true"]) .copy{visibility:hidden}}

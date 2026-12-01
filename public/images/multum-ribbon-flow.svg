@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 6200" preserveAspectRatio="none">
 <defs>
- <linearGradient id="silk" x1="0" y1=".15" x2="1" y2=".72"><stop stop-color="#F6F1ED"/><stop offset=".18" stop-color="#FFFDFB"/><stop offset=".37" stop-color="#EFE7E1"/><stop offset=".56" stop-color="#FFFAF6"/><stop offset=".73" stop-color="#F1E8E1"/><stop offset=".91" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F6F1ED"/></linearGradient>
- <linearGradient id="sheer" x1="0" y1="0" x2="1" y2=".85"><stop stop-color="#FFFDFB" stop-opacity=".91"/><stop offset=".26" stop-color="#F6F1ED" stop-opacity=".80"/><stop offset=".50" stop-color="#FFFFFF" stop-opacity=".96"/><stop offset=".74" stop-color="#EFE7E1" stop-opacity=".72"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".90"/></linearGradient>
- <linearGradient id="warm" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#FF7A1A" stop-opacity=".06"/><stop offset=".22" stop-color="#FFC39C" stop-opacity=".38"/><stop offset=".52" stop-color="#FFFDFB" stop-opacity="0"/><stop offset=".8" stop-color="#FFAD76" stop-opacity=".30"/><stop offset="1" stop-color="#FF7A1A" stop-opacity=".08"/></linearGradient>
+ <linearGradient id="silk" x1="0" y1=".15" x2="1" y2=".72"><stop stop-color="#F7F7F7"/><stop offset=".18" stop-color="#FFFFFF"/><stop offset=".37" stop-color="#EEEEEE"/><stop offset=".56" stop-color="#FFFFFF"/><stop offset=".73" stop-color="#F3F3F3"/><stop offset=".91" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F7F7F7"/></linearGradient>
+ <linearGradient id="sheer" x1="0" y1="0" x2="1" y2=".85"><stop stop-color="#FFFFFF" stop-opacity=".91"/><stop offset=".26" stop-color="#F7F7F7" stop-opacity=".80"/><stop offset=".50" stop-color="#FFFFFF" stop-opacity=".96"/><stop offset=".74" stop-color="#EEEEEE" stop-opacity=".72"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".90"/></linearGradient>
+ <linearGradient id="warm" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#FF7A1A" stop-opacity=".06"/><stop offset=".22" stop-color="#FFC39C" stop-opacity=".38"/><stop offset=".52" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".8" stop-color="#FFAD76" stop-opacity=".30"/><stop offset="1" stop-color="#FF7A1A" stop-opacity=".08"/></linearGradient>
  <linearGradient id="orange" x1="0" y1=".05" x2="1" y2=".8"><stop stop-color="#FF9F55"/><stop offset=".12" stop-color="#FF7A1A"/><stop offset=".25" stop-color="#FF6A00"/><stop offset=".39" stop-color="#FFB17A"/><stop offset=".52" stop-color="#FF8030"/><stop offset=".67" stop-color="#FF6A00"/><stop offset=".84" stop-color="#FF9F55"/><stop offset="1" stop-color="#FFBF8D"/></linearGradient>
  <filter id="shadow" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="19"/></filter>
  <path id="main" d="M-160 -210 C-40 -70 300 45 580 190 C960 390 1660 490 1550 920 C1440 1350 50 1270 -80 1740 C-210 2210 1680 2240 1540 2780 C1400 3320 55 3190 70 3690 C85 4190 1700 4170 1500 4730 C1300 5290 180 5260 350 5760 C450 6070 940 6160 1700 6410 L1770 6580 C920 6320 270 6200 120 5800 C-100 5210 1170 5110 1340 4700 C1510 4290 -95 4300 -110 3700 C-125 3100 1210 3140 1370 2740 C1530 2340 -400 2290 -260 1720 C-120 1150 1250 1190 1380 880 C1510 570 850 550 440 330 C145 170 -120 65 -300 -70 Z"/>
@@ -12,9 +12,9 @@
 <use xlink:href="#main" fill="#111" opacity=".075" transform="translate(0 14)" filter="url(#shadow)"/>
 <use xlink:href="#main" fill="url(#silk)"/>
 <use xlink:href="#main" fill="url(#warm)" opacity=".46"/>
-<use xlink:href="#secondary" fill="url(#orange)" transform="translate(-55 -92)" opacity=".96"/>
+<use xlink:href="#secondary" fill="url(#orange)" transform="translate(-55 -92)" opacity=".24"/>
 <use xlink:href="#secondary" fill="#262626" opacity=".045" transform="translate(0 13)" filter="url(#shadow)"/>
 <use xlink:href="#secondary" fill="url(#sheer)"/>
 <use xlink:href="#secondary" fill="url(#warm)" opacity=".36"/>
-<use xlink:href="#edge" fill="none" stroke="#FFFDFB" stroke-width="3" opacity=".82"/>
+<use xlink:href="#edge" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".82"/>
 </svg>

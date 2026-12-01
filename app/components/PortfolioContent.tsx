@@ -25,7 +25,7 @@ const portfolioAssets = [
 // Temporarily unpublish these collections without removing original assets.
 const hiddenThemes = new Set(["animals","digital","motion","design"]);
 
-export default function PortfolioContent({ standalone = false }: { standalone?: boolean }) {
+export default function PortfolioContent({ standalone = false, initialCollection }: { standalone?: boolean; initialCollection?: string }) {
   const legacyThemes = ["digital","design","architecture","beauty","motion","portrait","portrait","design","fashion","digital","fashion","digital","animals","motion","motion"];
   const existingCards = portfolioAssets.filter(([file])=>existsSync(join(process.cwd(),"public","images",file)))
     .map(([file,title,category])=>({src:"/images/"+encodeURIComponent(file),title,category,theme:legacyThemes[portfolioAssets.findIndex(row=>row[0]===file)]||category,featured:false,moving:file.endsWith(".gif")}));
@@ -55,8 +55,8 @@ export default function PortfolioContent({ standalone = false }: { standalone?: 
   // a complete animated viewport without recycling the same images nearby.
   const coverSet=new Set(covers.map(card=>card.src));
   const showcase=[...covers.filter(card=>!card.moving),...cards.filter(card=>!card.moving&&!coverSet.has(card.src))].slice(0,30);
-  return <section id="portfolio" className={"portfolio-section portfolio-section--live"+(standalone?" portfolio-section--standalone":"")} aria-labelledby="portfolio-title">
-      <PortfolioCarousel cards={showcase} standalone={standalone}/>
-      {standalone && <PortfolioGallery cards={cards}/>}
+  return <section id="portfolio" className={"portfolio-section portfolio-section--live"+(standalone?" portfolio-section--standalone":"")} aria-label={initialCollection?"Коллекция MULTUM":undefined} aria-labelledby={initialCollection?undefined:"portfolio-title"}>
+      {!initialCollection&&<PortfolioCarousel cards={showcase} standalone={standalone}/>}
+      {standalone && <PortfolioGallery cards={cards} initialCollection={initialCollection}/>}
     </section>;
 }

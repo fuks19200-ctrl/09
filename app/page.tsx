@@ -14,8 +14,8 @@ export default function Home() {
             <p className="home-school-label">Школа нейросетей</p>
             <p className="home-hero-description">Образовательная платформа по нейросетям, автоматизациям и AI-продуктам</p>
             <div className="home-hero-actions">
-              <a className="button home-hero-primary" data-glass="orange" href="#programs">Выбрать программу <span className="home-hero-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
-              <a className="button home-hero-secondary" data-glass="white" href="https://multum-ai-platform.vercel.app/" target="_blank" rel="noopener noreferrer"><span className="home-hero-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></svg></span><span>Смотреть<br/> возможности</span></a>
+              <a className="button home-hero-primary" data-glass="orange" href="/courses/">Выбрать обучение <span className="home-hero-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+              <a className="button home-hero-secondary" data-glass="white" href="https://multum-ai-platform.vercel.app/" target="_blank" rel="noopener noreferrer"><span className="home-hero-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></svg></span><span>Платформа</span></a>
             </div>
           </div>
         </div>
