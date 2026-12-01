@@ -1,4 +1,8 @@
-# MULTUM Neurovisual Lab 01
+# MULTUM Neurovisual Color System 6
+
+Approved 2026-12-01. This commercial standard supersedes the earlier eight-color palette and associated color-role assignments in the historical Lab 01 record below. Six brand primitives: Pure White #FFFFFF (40%), Pearl Paper #F7F5F0 (25%), Carbon Black #111111 (15%), Graphite #262626 (5%), Electric Orange #FF5500 (10%), Deep Forest #173D32 (5%). Shares are a communication guideline, not a per-page quota. Primary CTA: orange with carbon text. Forest is secondary, for learning/progress/community/B2B. Lavender and Rose are no longer brand primitives; legacy aliases resolve to Paper. Semantic status, focus, link and border colors are separate accessibility tokens, not additional brand colors. Maintain Montserrat, Liquid Glass, natural photo color and reduced-motion behavior. Verify contrast against actual composed backgrounds, keyboard focus, mobile layouts and conversion metrics; no causal sales guarantee. No product behavior changes.
+
+## Historical record — MULTUM Neurovisual Lab 01
 Source: user-provided multum-neurovisual-lab(1).html. Paper #F7F5F0, White #FFFFFF, Ink #181B19, Forest #173D32, Signal #F47732, Lavender #D6CBEF, Rose #E8B9C6, Sage #B8C8B0. Attraction: one Signal CTA; exploration: Sage BASIC, Forest ULTRA, Lavender custom; confidence: Forest; concentration: Paper/White, Forest actions and progress, Sage selection; creativity: Lavender with local Rose/Signal accents. Do not treat A/B prototype as validated causal evidence. Preserve existing photos, business logic and accessibility. No experiment telemetry added.
 
 ## Shape Lab 02 / Soft Precision
