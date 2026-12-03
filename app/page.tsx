@@ -9,7 +9,7 @@ import PortfolioContent from "./components/PortfolioContent";
 import {contact} from "./data/courses";
 import styles from "./components/EditorialHome.module.css";
 
-const originalHero="/images/"+encodeURIComponent("Взгляд сквозь оранжевые волны.png");
+const originalHero="/images/multum-study-hero.png";
 const serviceVisual="/images/multum-portfolio-upload/multum-work-electronics-02.webp";
 
 export default function Home() {
@@ -25,7 +25,7 @@ export default function Home() {
         <a className={styles.secondary} href="https://multum-ai-platform.vercel.app/" target="_blank" rel="noopener noreferrer">Платформа</a>
       </div>
     </div>
-    <figure className={styles.heroArt} data-attention="V5"><EditorialPhoto variant="hero" sizes="100vw" src={originalHero} alt="Основательницы MULTUM AI" fetchPriority="high" decoding="async"/></figure>
+    <figure className={styles.heroArt} data-attention="V5"><EditorialPhoto variant="study-hero" sizes="100vw" src={originalHero} alt="Рука с ручкой, открытый блокнот и ноутбук в тёплом солнечном свете" fetchPriority="high" decoding="async"/></figure>
   </section>
   <HomeOverview/>
   <PortfolioContent editorial/>

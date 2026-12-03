@@ -7,6 +7,7 @@ await mkdir(output,{recursive:true});
 const manifest={};
 for(const [name,file,widths] of [
  ["hero","Взгляд сквозь оранжевые волны.png",[768,1280,1920,2560]],
+ ["study-hero","multum-study-hero.png",[768,1280,1672]],
  ["founders","Модный дуэт в стиле M.png",[480,800,1280,1920]]
 ]){
  const src=join(dir,file),original=await stat(src),meta=await sharp(src).metadata();
