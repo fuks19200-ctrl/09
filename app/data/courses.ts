@@ -31,7 +31,7 @@ export const creativeBundle = {
   includes: ["creator", "design", "video"],
 };
 
-export const contact = "https://t.me/multumai";
+export const contact = "https://t.me/multum_consult_bot";
 
 
 
